@@ -15,6 +15,7 @@ namespace Haimen_Hospital_System
         public IdentityBlockView()
         {
             InitializeComponent();
+            Theme.Apply(this);
         }
 
         readonly public static Guid _userId = Guid.NewGuid();
@@ -167,6 +168,35 @@ namespace Haimen_Hospital_System
             {
                 picIdentityPhoto.Image = value;
             }
+        }
+
+        [Category("Data")]
+        [Browsable(true)]
+        [DefaultValue("")]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
+        [Description("The short hospital code shown as the user ID, e.g. HMN-20418")]
+        public string UserCode
+        {
+            get => lblIdentityUserId.Text;
+            set => lblIdentityUserId.Text = value;
+        }
+
+        /// <summary>Shows a person's details in one call, so the role home pages can show who is signed in.</summary>
+        public void ShowPerson(string name, string code, string nationalId, string gender, string age, string birthday, string email, string initials)
+        {
+            UserName = name; UserCode = code; NationalID = nationalId; Gender = gender;
+            Age = age; Birthday = birthday; Email = email; Initials = initials;
+        }
+
+        [Category("Appearance")]
+        [Browsable(true)]
+        [DefaultValue("")]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
+        [Description("Initials shown in the round picture when there is no image.")]
+        public string Initials
+        {
+            get => picIdentityPhoto.Initials;
+            set => picIdentityPhoto.Initials = value;
         }
     }
 }

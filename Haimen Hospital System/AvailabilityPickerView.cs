@@ -13,6 +13,17 @@ namespace Haimen_Hospital_System
         public AvailabilityPickerView()
         {
             InitializeComponent();
+            Theme.Apply(this);
+            // Icons (kept out of the designer file on purpose)
+            btnPrevMonth.IconGlyph = "\uE892";
+            btnPrevWeek.IconGlyph = "\uE76B";
+            btnNextWeek.IconGlyph = "\uE76C";
+            btnNextMonth.IconGlyph = "\uE893";
+            picDoctor.Initials = "DR";
+            // Start with the first doctor selected so the card is never empty
+            picDoctor.Image = Properties.Resources.Drake_Remoray;
+            lbldocname.Text = "Drake Remoray";
+            lblprofession.Text = "Surgeon";
         }
     }
 }

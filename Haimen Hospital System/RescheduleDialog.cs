@@ -13,6 +13,9 @@ namespace Haimen_Hospital_System
         public RescheduleDialog()
         {
             InitializeComponent();
+            Theme.Apply(this);
+            btnRescheduleConfirm.IconGlyph = Theme.Glyph.Calendar;
+            Motion.FadeIn(this);
         }
     }
 }

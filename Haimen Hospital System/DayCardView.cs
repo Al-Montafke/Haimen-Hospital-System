@@ -61,6 +61,9 @@ namespace Haimen_Hospital_System
         public DayCardView()
         {
             InitializeComponent();
+            Theme.Apply(this);
+            // A quiet Segoe Fluent clock instead of the heavy black PNG
+            picClock.Image = Theme.GlyphImage(Theme.Glyph.Clock, Theme.TextMuted);
         }
     }
 

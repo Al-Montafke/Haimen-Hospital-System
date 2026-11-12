@@ -13,6 +13,9 @@ namespace Haimen_Hospital_System
         public ReportBugDialog()
         {
             InitializeComponent();
+            Theme.Apply(this);
+            btnSendReport.IconGlyph = Theme.Glyph.Bug;
+            Motion.FadeIn(this);
         }
     }
 }

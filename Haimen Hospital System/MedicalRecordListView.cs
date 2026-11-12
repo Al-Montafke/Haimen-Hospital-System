@@ -13,6 +13,12 @@ namespace Haimen_Hospital_System
         public MedicalRecordListView()
         {
             InitializeComponent();
+            Theme.Apply(this);
+            // Icons (kept out of the designer file on purpose)
+            txtSearch.IconGlyph = Theme.Glyph.Search;
+            picDetailDoctor.Initials = "SH";
+            FlowFit.Apply(flowRecords);
+            ExampleData.Fill(flowRecords.Controls.OfType<RecordCardView>());
         }
     }
 }

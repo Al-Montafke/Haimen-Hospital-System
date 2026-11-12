@@ -13,6 +13,9 @@ namespace Haimen_Hospital_System
         public ReviewDocDialog()
         {
             InitializeComponent();
+            Theme.Apply(this);
+            boxdocimg.Initials = "DR";
+            Motion.FadeIn(this);
         }
     }
 }

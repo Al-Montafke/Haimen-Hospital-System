@@ -13,6 +13,10 @@ namespace Haimen_Hospital_System
         public DoctorTimingsView()
         {
             InitializeComponent();
+            Theme.Apply(this);
+            // Icons (kept out of the designer file on purpose)
+            txtSearch.IconGlyph = Theme.Glyph.Search;
+            FlowFit.Apply(flowDoctors);
         }
     }
 }

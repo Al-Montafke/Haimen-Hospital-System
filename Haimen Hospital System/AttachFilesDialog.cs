@@ -13,6 +13,10 @@ namespace Haimen_Hospital_System
         public AttachFilesDialog()
         {
             InitializeComponent();
+            Theme.Apply(this);
+            txtFilePath.IconGlyph = Theme.Glyph.Document;
+            btnAttachConfirm.IconGlyph = Theme.Glyph.Add;
+            Motion.FadeIn(this);
         }
     }
 }

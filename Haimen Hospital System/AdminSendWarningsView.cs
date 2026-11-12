@@ -13,6 +13,11 @@ namespace Haimen_Hospital_System
         public AdminSendWarningsView()
         {
             InitializeComponent();
+            Theme.Apply(this);
+            // Icons (kept out of the designer file on purpose)
+            txtNationalId.IconGlyph = Theme.Glyph.Contact;
+            btnSearch.IconGlyph = Theme.Glyph.Search;
+            btnSendWarning.IconGlyph = Theme.Glyph.Warning;
         }
     }
 }

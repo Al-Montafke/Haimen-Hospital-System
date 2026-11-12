@@ -5,6 +5,47 @@ namespace Haimen_Hospital_System
         public Login()
         {
             InitializeComponent();
+            Theme.Apply(this);
+
+            // Icons and placeholder text (kept out of the designer file on purpose)
+            txtemaillog.IconGlyph = Theme.Glyph.Mail;
+            txtemaillog.PlaceholderText = "you@example.com";
+            txtpasslog.IconGlyph = Theme.Glyph.Lock;
+            txtpasslog.PlaceholderText = "Your password";
+
+            // Motion: window fades in, the sign-in form rises into place one row after another
+            Motion.FadeIn(this);
+            Motion.Entrance(this, 14, 60, lblSignIn, lblSignInSub, lblMailCaption, txtemaillog,
+                lblPassCaption, txtpasslog, lnklblforgot, btnlogin, tblSignup);
+
+            // ---- UI navigation only (no sign-in logic yet). Remove or replace when real login exists. ----
+            btnlogin.Click += (_, _) => OpenDashboard();
+            lnklblSign.LinkClicked += (_, _) => OpenSignUp();
+            lnklblforgot.LinkClicked += (_, _) =>
+            {
+                using var dialog = new ResetPasswordDialog();
+                dialog.ShowDialog(this);
+            };
+        }
+
+        private void OpenDashboard()
+        {
+            var dashboard = new Dashboard();
+            dashboard.FormClosed += (_, _) =>
+            {
+                if (dashboard.LoggedOut) Show(); // Logout returns here; closing the window ends the app
+                else Close();
+            };
+            Hide();
+            dashboard.Show();
+        }
+
+        private void OpenSignUp()
+        {
+            var signUp = new SignUp();
+            signUp.FormClosed += (_, _) => Show();
+            Hide();
+            signUp.Show();
         }
     }
 }

@@ -13,6 +13,37 @@ namespace Haimen_Hospital_System
         public AppointmentCardView()
         {
             InitializeComponent();
+            Theme.Apply(this);
         }
+
+        // The card's labels keep the designer's names, so these properties are the readable way to fill them.
+        // (lbldate holds the person's name and lbldocname holds the date, a quirk of the original layout.)
+
+        [Category("Data"), DesignerSerializationVisibility(DesignerSerializationVisibility.Visible), Description("The appointment number, e.g. APT-1042")]
+        public string AppointmentNo { get => lblappno.Text; set => lblappno.Text = value; }
+
+        [Category("Data"), DesignerSerializationVisibility(DesignerSerializationVisibility.Visible), Description("Who the appointment is with")]
+        public string PersonName { get => lbldate.Text; set => lbldate.Text = value; }
+
+        [Category("Data"), DesignerSerializationVisibility(DesignerSerializationVisibility.Visible), Description("The caption above the name (Doctor or Patient)")]
+        public string PersonCaption { get => lblDocCaption.Text; set => lblDocCaption.Text = value; }
+
+        [Category("Data"), DesignerSerializationVisibility(DesignerSerializationVisibility.Visible), Description("Date and time of the visit")]
+        public string VisitDate { get => lbldocname.Text; set => lbldocname.Text = value; }
+
+        [Category("Data"), DesignerSerializationVisibility(DesignerSerializationVisibility.Visible), Description("When the appointment was booked")]
+        public string BookedAt { get => lblbookat.Text; set => lblbookat.Text = value; }
+
+        [Category("Data"), DesignerSerializationVisibility(DesignerSerializationVisibility.Visible), Description("Booked, Confirmed, ...")]
+        public string Status { get => lblstatus.Text; set => lblstatus.Text = value; }
+
+        [Category("Data"), DesignerSerializationVisibility(DesignerSerializationVisibility.Visible), Description("Why the visit is happening")]
+        public string Reason { get => lblrsn.Text; set => lblrsn.Text = value; }
+
+        [Category("Data"), DesignerSerializationVisibility(DesignerSerializationVisibility.Visible), Description("Day number on the date badge")]
+        public string BadgeDay { get => lblBadgeDay.Text; set => lblBadgeDay.Text = value; }
+
+        [Category("Data"), DesignerSerializationVisibility(DesignerSerializationVisibility.Visible), Description("Month on the date badge")]
+        public string BadgeMonth { get => lblBadgeMonth.Text; set => lblBadgeMonth.Text = value; }
     }
 }

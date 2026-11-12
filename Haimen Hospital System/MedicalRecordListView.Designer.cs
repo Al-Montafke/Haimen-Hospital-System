@@ -2,12 +2,12 @@
 {
     partial class MedicalRecordListView
     {
-        /// <summary> 
+        /// <summary>
         /// Required designer variable.
         /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary> 
+        /// <summary>
         /// Clean up any resources being used.
         /// </summary>
         /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
@@ -22,493 +22,859 @@
 
         #region Component Designer generated code
 
-        /// <summary> 
-        /// Required method for Designer support - do not modify 
+        /// <summary>
+        /// Required method for Designer support - do not modify
         /// the contents of this method with the code editor.
         /// </summary>
         private void InitializeComponent()
         {
-            ListViewItem listViewItem1 = new ListViewItem(new string[] { "Images.pdf", "PDF", "27.5KB", "..." }, -1);
-            ListViewItem listViewItem2 = new ListViewItem(new string[] { "Xray-result.pdf", "PDF", "21.76KB", "..." }, -1);
+            ListViewItem listViewItem1 = new ListViewItem(new string[] { "Spirometry report.pdf", "PDF", "27.5 KB", "Lung function results" }, -1);
+            ListViewItem listViewItem2 = new ListViewItem(new string[] { "Peak flow chart.pdf", "PDF", "21.8 KB", "Two weeks of readings" }, -1);
+            tblRoot = new TableLayoutPanel();
+            tblHeader = new TableLayoutPanel();
+            flowHeader = new FlowLayoutPanel();
             lblPageTitle = new Label();
+            lblPageSub = new Label();
             pnldivider = new Panel();
+            tblBody = new TableLayoutPanel();
+            tblRecordsCol = new TableLayoutPanel();
+            lblSearchCaption = new Label();
+            cardSearch = new CardPanel();
+            tblSearch = new TableLayoutPanel();
+            lblSearch = new Label();
+            txtSearch = new RoundedInput();
             flowRecords = new FlowLayoutPanel();
             recordCardView1 = new RecordCardView();
             recordCardView2 = new RecordCardView();
             recordCardView3 = new RecordCardView();
             recordCardView4 = new RecordCardView();
-            txtSearch = new TextBox();
-            lblSearch = new Label();
-            lblSearchCaption = new Label();
-            pnlDetails = new Panel();
+            pnlDetails = new CardPanel();
+            tblDetails = new TableLayoutPanel();
             lblDetailsCaption = new Label();
-            picDetailDoctor = new PictureBox();
+            tblDoctorRow = new TableLayoutPanel();
+            picDetailDoctor = new RoundPicture();
+            tblDoctorInfo = new TableLayoutPanel();
             lblDetailNameCaption = new Label();
-            lblDetailProfessionCaption = new Label();
-            lblDetailRoomCaption = new Label();
             lblDetailName = new Label();
+            lblDetailProfessionCaption = new Label();
             lblDetailProfession = new Label();
+            lblDetailRoomCaption = new Label();
             lblDetailRoom = new Label();
             pnlDetailsDivider = new Panel();
-            lblrecId = new Label();
+            tblRecordIds = new TableLayoutPanel();
             lblRecordNo = new Label();
-            lbldate = new Label();
+            lblrecId = new Label();
             lblDateCaption = new Label();
-            lblDetailPresCaption = new Label();
-            lblDiagCaption = new Label();
+            lbldate = new Label();
+            pnlDiagnoses = new Panel();
+            hostDetailDiagnoses = new CardPanel();
             txtDetailDiagnoses = new TextBox();
+            lblDiagCaption = new Label();
+            pnlPrescription = new Panel();
+            hostDetailPrescription = new CardPanel();
             txtDetailPrescription = new TextBox();
-            lblDetailNotesCaption = new Label();
-            lblDetailAttachmentsCaption = new Label();
+            lblDetailPresCaption = new Label();
+            pnlNotes = new Panel();
+            hostDetailNotes = new CardPanel();
             txtDetailNotes = new TextBox();
+            lblDetailNotesCaption = new Label();
+            pnlAttachments = new Panel();
+            hostAttachments = new CardPanel();
             lvDetailAttachments = new ListView();
+            lblDetailAttachmentsCaption = new Label();
             colAttachName = new ColumnHeader();
             colAttachFormat = new ColumnHeader();
             colAttachSize = new ColumnHeader();
             colAttachDescription = new ColumnHeader();
+            tblRoot.SuspendLayout();
+            tblHeader.SuspendLayout();
+            flowHeader.SuspendLayout();
+            tblBody.SuspendLayout();
+            tblRecordsCol.SuspendLayout();
+            cardSearch.SuspendLayout();
+            tblSearch.SuspendLayout();
             flowRecords.SuspendLayout();
             pnlDetails.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)picDetailDoctor).BeginInit();
+            tblDetails.SuspendLayout();
+            tblDoctorRow.SuspendLayout();
+            tblDoctorInfo.SuspendLayout();
+            tblRecordIds.SuspendLayout();
+            pnlDiagnoses.SuspendLayout();
+            hostDetailDiagnoses.SuspendLayout();
+            pnlPrescription.SuspendLayout();
+            hostDetailPrescription.SuspendLayout();
+            pnlNotes.SuspendLayout();
+            hostDetailNotes.SuspendLayout();
+            pnlAttachments.SuspendLayout();
+            hostAttachments.SuspendLayout();
             SuspendLayout();
-            // 
+            //
+            // tblRoot
+            //
+            tblRoot.Dock = DockStyle.Fill;
+            tblRoot.BackColor = Color.Transparent;
+            tblRoot.Margin = new Padding(0, 0, 0, 0);
+            tblRoot.ColumnCount = 1;
+            tblRoot.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            tblRoot.RowCount = 3;
+            tblRoot.RowStyles.Add(new RowStyle(SizeType.Absolute, 60F));
+            tblRoot.RowStyles.Add(new RowStyle(SizeType.Absolute, 1F));
+            tblRoot.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            tblRoot.Controls.Add(tblHeader, 0, 0);
+            tblRoot.Controls.Add(pnldivider, 0, 1);
+            tblRoot.Controls.Add(tblBody, 0, 2);
+            tblRoot.Name = "tblRoot";
+            tblRoot.TabIndex = 0;
+            //
+            // tblHeader
+            //
+            tblHeader.Dock = DockStyle.Fill;
+            tblHeader.BackColor = Color.Transparent;
+            tblHeader.Margin = new Padding(0, 0, 0, 0);
+            tblHeader.ColumnCount = 1;
+            tblHeader.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            tblHeader.RowCount = 1;
+            tblHeader.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            tblHeader.Controls.Add(flowHeader, 0, 0);
+            tblHeader.Name = "tblHeader";
+            tblHeader.TabIndex = 1;
+            //
+            // flowHeader
+            //
+            flowHeader.Dock = DockStyle.Fill;
+            flowHeader.BackColor = Color.Transparent;
+            flowHeader.FlowDirection = FlowDirection.TopDown;
+            flowHeader.Margin = new Padding(0, 0, 0, 0);
+            flowHeader.WrapContents = false;
+            flowHeader.Controls.Add(lblPageTitle);
+            flowHeader.Controls.Add(lblPageSub);
+            flowHeader.Name = "flowHeader";
+            flowHeader.TabIndex = 2;
+            //
             // lblPageTitle
-            // 
+            //
             lblPageTitle.AutoSize = true;
             lblPageTitle.BackColor = Color.Transparent;
-            lblPageTitle.Font = new Font("Segoe UI", 21F, FontStyle.Bold);
-            lblPageTitle.ForeColor = SystemColors.ActiveCaption;
-            lblPageTitle.Location = new Point(24, 16);
+            lblPageTitle.Font = new Font("Segoe UI Variable Display", 18F, FontStyle.Bold);
+            lblPageTitle.ForeColor = Color.FromArgb(43, 45, 66);
+            lblPageTitle.Margin = new Padding(0, 0, 0, 2);
+            lblPageTitle.Text = "Medical record";
             lblPageTitle.Name = "lblPageTitle";
-            lblPageTitle.Size = new Size(218, 38);
-            lblPageTitle.TabIndex = 0;
-            lblPageTitle.Text = "Medical Record";
-            // 
+            lblPageTitle.TabIndex = 3;
+            //
+            // lblPageSub
+            //
+            lblPageSub.AutoSize = true;
+            lblPageSub.BackColor = Color.Transparent;
+            lblPageSub.Font = new Font("Segoe UI Variable Text", 10.5F);
+            lblPageSub.ForeColor = Color.FromArgb(102, 106, 126);
+            lblPageSub.Margin = new Padding(2, 0, 0, 0);
+            lblPageSub.Text = "Look a record up by its ID and read the full details.";
+            lblPageSub.Name = "lblPageSub";
+            lblPageSub.TabIndex = 4;
+            //
             // pnldivider
-            // 
-            pnldivider.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            pnldivider.BackColor = Color.FromArgb(200, 209, 218);
-            pnldivider.ForeColor = Color.White;
-            pnldivider.Location = new Point(24, 60);
-            pnldivider.MinimumSize = new Size(400, 1);
+            //
+            pnldivider.Dock = DockStyle.Top;
+            pnldivider.BackColor = Color.FromArgb(236, 229, 220);
+            pnldivider.Margin = new Padding(0, 0, 0, 0);
+            pnldivider.Size = new Size(100, 1);
             pnldivider.Name = "pnldivider";
-            pnldivider.Size = new Size(1464, 10);
-            pnldivider.TabIndex = 4;
-            // 
+            pnldivider.TabIndex = 5;
+            //
+            // tblBody
+            //
+            tblBody.Dock = DockStyle.Fill;
+            tblBody.BackColor = Color.Transparent;
+            tblBody.Margin = new Padding(0, 12, 0, 0);
+            tblBody.ColumnCount = 2;
+            tblBody.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 540F));
+            tblBody.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            tblBody.RowCount = 1;
+            tblBody.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            tblBody.Controls.Add(tblRecordsCol, 0, 0);
+            tblBody.Controls.Add(pnlDetails, 1, 0);
+            tblBody.Name = "tblBody";
+            tblBody.TabIndex = 6;
+            //
+            // tblRecordsCol
+            //
+            tblRecordsCol.Dock = DockStyle.Fill;
+            tblRecordsCol.BackColor = Color.Transparent;
+            tblRecordsCol.Margin = new Padding(0, 0, 8, 0);
+            tblRecordsCol.ColumnCount = 1;
+            tblRecordsCol.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            tblRecordsCol.RowCount = 3;
+            tblRecordsCol.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            tblRecordsCol.RowStyles.Add(new RowStyle(SizeType.Absolute, 100F));
+            tblRecordsCol.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            tblRecordsCol.Controls.Add(lblSearchCaption, 0, 0);
+            tblRecordsCol.Controls.Add(cardSearch, 0, 1);
+            tblRecordsCol.Controls.Add(flowRecords, 0, 2);
+            tblRecordsCol.Name = "tblRecordsCol";
+            tblRecordsCol.TabIndex = 7;
+            //
+            // lblSearchCaption
+            //
+            lblSearchCaption.Anchor = AnchorStyles.Left;
+            lblSearchCaption.AutoSize = true;
+            lblSearchCaption.BackColor = Color.Transparent;
+            lblSearchCaption.Font = new Font("Segoe UI Variable Display", 11.25F, FontStyle.Bold);
+            lblSearchCaption.ForeColor = Color.FromArgb(43, 45, 66);
+            lblSearchCaption.Margin = new Padding(2, 0, 0, 8);
+            lblSearchCaption.Text = "Record lookup (ID)";
+            lblSearchCaption.Name = "lblSearchCaption";
+            lblSearchCaption.TabIndex = 8;
+            //
+            // cardSearch
+            //
+            cardSearch.Dock = DockStyle.Fill;
+            cardSearch.BackColor = Color.Transparent;
+            cardSearch.Margin = new Padding(0, 0, 0, 0);
+            cardSearch.Padding = new Padding(14, 10, 12, 14);
+            cardSearch.Controls.Add(tblSearch);
+            cardSearch.Name = "cardSearch";
+            cardSearch.TabIndex = 9;
+            //
+            // tblSearch
+            //
+            tblSearch.Dock = DockStyle.Fill;
+            tblSearch.BackColor = Color.Transparent;
+            tblSearch.Margin = new Padding(0, 0, 0, 0);
+            tblSearch.ColumnCount = 1;
+            tblSearch.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            tblSearch.RowCount = 2;
+            tblSearch.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
+            tblSearch.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            tblSearch.Controls.Add(lblSearch, 0, 0);
+            tblSearch.Controls.Add(txtSearch, 0, 1);
+            tblSearch.Name = "tblSearch";
+            tblSearch.TabIndex = 10;
+            //
+            // lblSearch
+            //
+            lblSearch.Anchor = AnchorStyles.Left;
+            lblSearch.AutoSize = true;
+            lblSearch.BackColor = Color.Transparent;
+            lblSearch.Font = new Font("Segoe UI Variable Text", 9F, FontStyle.Bold);
+            lblSearch.ForeColor = Color.FromArgb(102, 106, 126);
+            lblSearch.Margin = new Padding(6, 0, 0, 0);
+            lblSearch.Text = "Search";
+            lblSearch.Name = "lblSearch";
+            lblSearch.TabIndex = 11;
+            //
+            // txtSearch
+            //
+            txtSearch.Dock = DockStyle.Fill;
+            txtSearch.Margin = new Padding(0, 0, 0, 0);
+            txtSearch.MinimumSize = new Size(60, 48);
+            txtSearch.PlaceholderText = "ex: 12-040-2144...";
+            txtSearch.Size = new Size(240, 48);
+            txtSearch.Name = "txtSearch";
+            txtSearch.TabIndex = 12;
+            //
             // flowRecords
-            // 
+            //
+            flowRecords.Dock = DockStyle.Fill;
+            flowRecords.BackColor = Color.Transparent;
             flowRecords.AutoScroll = true;
+            flowRecords.FlowDirection = FlowDirection.TopDown;
+            flowRecords.Margin = new Padding(0, 4, 0, 0);
+            flowRecords.WrapContents = false;
             flowRecords.Controls.Add(recordCardView1);
             flowRecords.Controls.Add(recordCardView2);
             flowRecords.Controls.Add(recordCardView3);
             flowRecords.Controls.Add(recordCardView4);
-            flowRecords.FlowDirection = FlowDirection.TopDown;
-            flowRecords.Location = new Point(24, 144);
             flowRecords.Name = "flowRecords";
-            flowRecords.Size = new Size(560, 544);
-            flowRecords.TabIndex = 1;
-            flowRecords.WrapContents = false;
-            // 
+            flowRecords.TabIndex = 13;
+            //
             // recordCardView1
-            // 
-            recordCardView1.Diagnoses = "-";
-            recordCardView1.DoctorId = new Guid("2db4f6cc-3f94-4b7b-af56-7ffcf2cf6e76");
-            recordCardView1.Location = new Point(0, 0);
-            recordCardView1.Margin = new Padding(0, 0, 0, 6);
+            //
+            recordCardView1.Margin = new Padding(0, 0, 0, 4);
+            recordCardView1.Size = new Size(478, 132);
             recordCardView1.Name = "recordCardView1";
-            recordCardView1.Prescription = "-";
-            recordCardView1.RecordDate = "07/12/2026";
-            recordCardView1.RecordId = new Guid("ed089bd6-7193-4646-a81e-9019e1b2033b");
-            recordCardView1.Size = new Size(526, 130);
-            recordCardView1.TabIndex = 0;
-            // 
+            recordCardView1.TabIndex = 14;
+            //
             // recordCardView2
-            // 
-            recordCardView2.Diagnoses = "Lung Cancer - stage 4";
-            recordCardView2.DoctorId = new Guid("8a353ceb-9e75-44c9-8a77-7b83bd35d09b");
-            recordCardView2.Location = new Point(0, 136);
-            recordCardView2.Margin = new Padding(0, 0, 0, 6);
+            //
+            recordCardView2.Margin = new Padding(0, 0, 0, 4);
+            recordCardView2.Size = new Size(478, 132);
             recordCardView2.Name = "recordCardView2";
-            recordCardView2.Prescription = "Advanced Chemical Operations";
-            recordCardView2.RecordDate = "05/12/2024";
-            recordCardView2.RecordId = new Guid("ad9f4b2d-c4fe-4d0c-bd30-cc260ec647d0");
-            recordCardView2.Size = new Size(526, 130);
-            recordCardView2.TabIndex = 1;
-            // 
+            recordCardView2.TabIndex = 15;
+            //
             // recordCardView3
-            // 
-            recordCardView3.Diagnoses = "Cold";
-            recordCardView3.DoctorId = new Guid("c309ad5f-3bdf-4521-8fcb-58da50841f11");
-            recordCardView3.Location = new Point(0, 272);
-            recordCardView3.Margin = new Padding(0, 0, 0, 6);
+            //
+            recordCardView3.Margin = new Padding(0, 0, 0, 4);
+            recordCardView3.Size = new Size(478, 132);
             recordCardView3.Name = "recordCardView3";
-            recordCardView3.Prescription = "Medicine";
-            recordCardView3.RecordDate = "07/04/2021";
-            recordCardView3.RecordId = new Guid("1f3b2b44-5077-4041-a9bb-447779df2362");
-            recordCardView3.Size = new Size(526, 130);
-            recordCardView3.TabIndex = 2;
-            // 
+            recordCardView3.TabIndex = 16;
+            //
             // recordCardView4
-            // 
-            recordCardView4.Diagnoses = "Iron deficiency";
-            recordCardView4.DoctorId = new Guid("a1ed908c-3071-47b8-8f7c-8076c1ac7792");
-            recordCardView4.Location = new Point(0, 408);
-            recordCardView4.Margin = new Padding(0, 0, 0, 6);
+            //
+            recordCardView4.Margin = new Padding(0, 0, 0, 4);
+            recordCardView4.Size = new Size(478, 132);
             recordCardView4.Name = "recordCardView4";
-            recordCardView4.Prescription = "Iron-rich pills";
-            recordCardView4.RecordDate = "24/01/2016";
-            recordCardView4.RecordId = new Guid("53d1ced0-5412-4712-8e27-f9d31dd973b1");
-            recordCardView4.Size = new Size(526, 130);
-            recordCardView4.TabIndex = 3;
-            // 
-            // txtSearch
-            // 
-            txtSearch.BackColor = Color.White;
-            txtSearch.BorderStyle = BorderStyle.FixedSingle;
-            txtSearch.Font = new Font("Segoe UI", 10.5F, FontStyle.Italic);
-            txtSearch.ForeColor = Color.FromArgb(31, 41, 51);
-            txtSearch.Location = new Point(80, 108);
-            txtSearch.Margin = new Padding(0);
-            txtSearch.Name = "txtSearch";
-            txtSearch.PlaceholderText = "ex: 12-040-2144...";
-            txtSearch.Size = new Size(199, 26);
-            txtSearch.TabIndex = 0;
-            // 
-            // lblSearch
-            // 
-            lblSearch.AutoSize = true;
-            lblSearch.Font = new Font("Segoe UI", 10.5F, FontStyle.Italic);
-            lblSearch.Location = new Point(24, 112);
-            lblSearch.Name = "lblSearch";
-            lblSearch.Size = new Size(53, 19);
-            lblSearch.TabIndex = 0;
-            lblSearch.Text = "Search:";
-            // 
-            // lblSearchCaption
-            // 
-            lblSearchCaption.AutoSize = true;
-            lblSearchCaption.Font = new Font("Segoe UI Variable Text Semibold", 13.5F, FontStyle.Bold);
-            lblSearchCaption.Location = new Point(24, 76);
-            lblSearchCaption.Name = "lblSearchCaption";
-            lblSearchCaption.Size = new Size(169, 24);
-            lblSearchCaption.TabIndex = 5;
-            lblSearchCaption.Text = "Record Lookup (ID)";
-            // 
+            recordCardView4.TabIndex = 17;
+            //
             // pnlDetails
-            // 
-            pnlDetails.BackColor = Color.White;
-            pnlDetails.BorderStyle = BorderStyle.FixedSingle;
-            pnlDetails.Controls.Add(txtDetailNotes);
-            pnlDetails.Controls.Add(txtDetailPrescription);
-            pnlDetails.Controls.Add(txtDetailDiagnoses);
-            pnlDetails.Controls.Add(lblDetailAttachmentsCaption);
-            pnlDetails.Controls.Add(lblDetailNotesCaption);
-            pnlDetails.Controls.Add(lblDetailPresCaption);
-            pnlDetails.Controls.Add(lblDiagCaption);
-            pnlDetails.Controls.Add(lbldate);
-            pnlDetails.Controls.Add(lblDateCaption);
-            pnlDetails.Controls.Add(lblrecId);
-            pnlDetails.Controls.Add(lblRecordNo);
-            pnlDetails.Controls.Add(lblDetailRoomCaption);
-            pnlDetails.Controls.Add(lblDetailProfessionCaption);
-            pnlDetails.Controls.Add(lblDetailRoom);
-            pnlDetails.Controls.Add(lblDetailProfession);
-            pnlDetails.Controls.Add(lblDetailName);
-            pnlDetails.Controls.Add(lblDetailNameCaption);
-            pnlDetails.Controls.Add(pnlDetailsDivider);
-            pnlDetails.Controls.Add(picDetailDoctor);
-            pnlDetails.Controls.Add(lvDetailAttachments);
-            pnlDetails.Location = new Point(596, 144);
+            //
+            pnlDetails.Dock = DockStyle.Fill;
+            pnlDetails.BackColor = Color.Transparent;
+            pnlDetails.Margin = new Padding(0, 0, 0, 0);
+            pnlDetails.Padding = new Padding(22, 16, 22, 18);
+            pnlDetails.Controls.Add(tblDetails);
             pnlDetails.Name = "pnlDetails";
-            pnlDetails.Size = new Size(892, 544);
-            pnlDetails.TabIndex = 2;
-            // 
+            pnlDetails.TabIndex = 18;
+            //
+            // tblDetails
+            //
+            tblDetails.Dock = DockStyle.Fill;
+            tblDetails.BackColor = Color.Transparent;
+            tblDetails.Margin = new Padding(0, 0, 0, 0);
+            tblDetails.ColumnCount = 1;
+            tblDetails.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            tblDetails.RowCount = 8;
+            tblDetails.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            tblDetails.RowStyles.Add(new RowStyle(SizeType.Absolute, 84F));
+            tblDetails.RowStyles.Add(new RowStyle(SizeType.Absolute, 1F));
+            tblDetails.RowStyles.Add(new RowStyle(SizeType.Absolute, 44F));
+            tblDetails.RowStyles.Add(new RowStyle(SizeType.Percent, 20F));
+            tblDetails.RowStyles.Add(new RowStyle(SizeType.Percent, 20F));
+            tblDetails.RowStyles.Add(new RowStyle(SizeType.Percent, 20F));
+            tblDetails.RowStyles.Add(new RowStyle(SizeType.Percent, 40F));
+            tblDetails.Controls.Add(lblDetailsCaption, 0, 0);
+            tblDetails.Controls.Add(tblDoctorRow, 0, 1);
+            tblDetails.Controls.Add(pnlDetailsDivider, 0, 2);
+            tblDetails.Controls.Add(tblRecordIds, 0, 3);
+            tblDetails.Controls.Add(pnlDiagnoses, 0, 4);
+            tblDetails.Controls.Add(pnlPrescription, 0, 5);
+            tblDetails.Controls.Add(pnlNotes, 0, 6);
+            tblDetails.Controls.Add(pnlAttachments, 0, 7);
+            tblDetails.Name = "tblDetails";
+            tblDetails.TabIndex = 19;
+            //
             // lblDetailsCaption
-            // 
+            //
+            lblDetailsCaption.Anchor = AnchorStyles.Left;
             lblDetailsCaption.AutoSize = true;
-            lblDetailsCaption.Font = new Font("Segoe UI Variable Text Semibold", 13.5F, FontStyle.Bold);
-            lblDetailsCaption.Location = new Point(596, 76);
+            lblDetailsCaption.BackColor = Color.Transparent;
+            lblDetailsCaption.Font = new Font("Segoe UI Variable Display", 11.25F, FontStyle.Bold);
+            lblDetailsCaption.ForeColor = Color.FromArgb(43, 45, 66);
+            lblDetailsCaption.Margin = new Padding(0, 0, 0, 10);
+            lblDetailsCaption.Text = "Record details";
             lblDetailsCaption.Name = "lblDetailsCaption";
-            lblDetailsCaption.Size = new Size(129, 24);
-            lblDetailsCaption.TabIndex = 5;
-            lblDetailsCaption.Text = "Record Details";
-            // 
+            lblDetailsCaption.TabIndex = 20;
+            //
+            // tblDoctorRow
+            //
+            tblDoctorRow.Dock = DockStyle.Fill;
+            tblDoctorRow.BackColor = Color.Transparent;
+            tblDoctorRow.Margin = new Padding(0, 0, 0, 0);
+            tblDoctorRow.ColumnCount = 2;
+            tblDoctorRow.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 80F));
+            tblDoctorRow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            tblDoctorRow.RowCount = 1;
+            tblDoctorRow.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            tblDoctorRow.Controls.Add(picDetailDoctor, 0, 0);
+            tblDoctorRow.Controls.Add(tblDoctorInfo, 1, 0);
+            tblDoctorRow.Name = "tblDoctorRow";
+            tblDoctorRow.TabIndex = 21;
+            //
             // picDetailDoctor
-            // 
-            picDetailDoctor.Location = new Point(12, 12);
+            //
+            picDetailDoctor.Anchor = AnchorStyles.Left;
+            picDetailDoctor.Circle = false;
+            picDetailDoctor.Radius = 16;
+            picDetailDoctor.Size = new Size(64, 64);
             picDetailDoctor.Name = "picDetailDoctor";
-            picDetailDoctor.Size = new Size(64, 78);
-            picDetailDoctor.SizeMode = PictureBoxSizeMode.Zoom;
-            picDetailDoctor.TabIndex = 0;
-            picDetailDoctor.TabStop = false;
-            // 
+            picDetailDoctor.TabIndex = 22;
+            //
+            // tblDoctorInfo
+            //
+            tblDoctorInfo.Dock = DockStyle.Fill;
+            tblDoctorInfo.BackColor = Color.Transparent;
+            tblDoctorInfo.Margin = new Padding(8, 0, 0, 0);
+            tblDoctorInfo.ColumnCount = 2;
+            tblDoctorInfo.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 96F));
+            tblDoctorInfo.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            tblDoctorInfo.RowCount = 3;
+            tblDoctorInfo.RowStyles.Add(new RowStyle(SizeType.Absolute, 26F));
+            tblDoctorInfo.RowStyles.Add(new RowStyle(SizeType.Absolute, 26F));
+            tblDoctorInfo.RowStyles.Add(new RowStyle(SizeType.Absolute, 26F));
+            tblDoctorInfo.Controls.Add(lblDetailNameCaption, 0, 0);
+            tblDoctorInfo.Controls.Add(lblDetailName, 1, 0);
+            tblDoctorInfo.Controls.Add(lblDetailProfessionCaption, 0, 1);
+            tblDoctorInfo.Controls.Add(lblDetailProfession, 1, 1);
+            tblDoctorInfo.Controls.Add(lblDetailRoomCaption, 0, 2);
+            tblDoctorInfo.Controls.Add(lblDetailRoom, 1, 2);
+            tblDoctorInfo.Name = "tblDoctorInfo";
+            tblDoctorInfo.TabIndex = 23;
+            //
             // lblDetailNameCaption
-            // 
+            //
+            lblDetailNameCaption.Anchor = AnchorStyles.Left;
             lblDetailNameCaption.AutoSize = true;
-            lblDetailNameCaption.Font = new Font("Segoe UI Semibold", 10.5F, FontStyle.Bold);
-            lblDetailNameCaption.Location = new Point(92, 12);
+            lblDetailNameCaption.BackColor = Color.Transparent;
+            lblDetailNameCaption.Font = new Font("Segoe UI Variable Text", 8.25F, FontStyle.Bold);
+            lblDetailNameCaption.ForeColor = Color.FromArgb(102, 106, 126);
+            lblDetailNameCaption.Text = "NAME";
             lblDetailNameCaption.Name = "lblDetailNameCaption";
-            lblDetailNameCaption.Size = new Size(49, 19);
-            lblDetailNameCaption.TabIndex = 1;
-            lblDetailNameCaption.Text = "Name:";
-            // 
-            // lblDetailProfessionCaption
-            // 
-            lblDetailProfessionCaption.AutoSize = true;
-            lblDetailProfessionCaption.Font = new Font("Segoe UI Semibold", 10.5F, FontStyle.Bold);
-            lblDetailProfessionCaption.Location = new Point(92, 38);
-            lblDetailProfessionCaption.Name = "lblDetailProfessionCaption";
-            lblDetailProfessionCaption.Size = new Size(77, 19);
-            lblDetailProfessionCaption.TabIndex = 1;
-            lblDetailProfessionCaption.Text = "Profession:";
-            // 
-            // lblDetailRoomCaption
-            // 
-            lblDetailRoomCaption.AutoSize = true;
-            lblDetailRoomCaption.Font = new Font("Segoe UI Semibold", 10.5F, FontStyle.Bold);
-            lblDetailRoomCaption.Location = new Point(92, 64);
-            lblDetailRoomCaption.Name = "lblDetailRoomCaption";
-            lblDetailRoomCaption.Size = new Size(49, 19);
-            lblDetailRoomCaption.TabIndex = 1;
-            lblDetailRoomCaption.Text = "Room:";
-            // 
+            lblDetailNameCaption.TabIndex = 24;
+            //
             // lblDetailName
-            // 
+            //
+            lblDetailName.Anchor = AnchorStyles.Left;
             lblDetailName.AutoSize = true;
-            lblDetailName.Font = new Font("Segoe UI", 10.5F);
-            lblDetailName.Location = new Point(200, 12);
+            lblDetailName.BackColor = Color.Transparent;
+            lblDetailName.Font = new Font("Segoe UI Variable Text", 10.5F, FontStyle.Bold);
+            lblDetailName.ForeColor = Color.FromArgb(43, 45, 66);
+            lblDetailName.Text = "Dr. Samir Haddad";
             lblDetailName.Name = "lblDetailName";
-            lblDetailName.Size = new Size(0, 19);
-            lblDetailName.TabIndex = 1;
-            // 
+            lblDetailName.TabIndex = 25;
+            //
+            // lblDetailProfessionCaption
+            //
+            lblDetailProfessionCaption.Anchor = AnchorStyles.Left;
+            lblDetailProfessionCaption.AutoSize = true;
+            lblDetailProfessionCaption.BackColor = Color.Transparent;
+            lblDetailProfessionCaption.Font = new Font("Segoe UI Variable Text", 8.25F, FontStyle.Bold);
+            lblDetailProfessionCaption.ForeColor = Color.FromArgb(102, 106, 126);
+            lblDetailProfessionCaption.Text = "PROFESSION";
+            lblDetailProfessionCaption.Name = "lblDetailProfessionCaption";
+            lblDetailProfessionCaption.TabIndex = 26;
+            //
             // lblDetailProfession
-            // 
+            //
+            lblDetailProfession.Anchor = AnchorStyles.Left;
             lblDetailProfession.AutoSize = true;
-            lblDetailProfession.Font = new Font("Segoe UI", 10.5F);
-            lblDetailProfession.Location = new Point(200, 38);
+            lblDetailProfession.BackColor = Color.Transparent;
+            lblDetailProfession.Font = new Font("Segoe UI Variable Text", 10.5F);
+            lblDetailProfession.ForeColor = Color.FromArgb(43, 45, 66);
+            lblDetailProfession.Text = "General Practitioner";
             lblDetailProfession.Name = "lblDetailProfession";
-            lblDetailProfession.Size = new Size(0, 19);
-            lblDetailProfession.TabIndex = 1;
-            // 
+            lblDetailProfession.TabIndex = 27;
+            //
+            // lblDetailRoomCaption
+            //
+            lblDetailRoomCaption.Anchor = AnchorStyles.Left;
+            lblDetailRoomCaption.AutoSize = true;
+            lblDetailRoomCaption.BackColor = Color.Transparent;
+            lblDetailRoomCaption.Font = new Font("Segoe UI Variable Text", 8.25F, FontStyle.Bold);
+            lblDetailRoomCaption.ForeColor = Color.FromArgb(102, 106, 126);
+            lblDetailRoomCaption.Text = "ROOM";
+            lblDetailRoomCaption.Name = "lblDetailRoomCaption";
+            lblDetailRoomCaption.TabIndex = 28;
+            //
             // lblDetailRoom
-            // 
+            //
+            lblDetailRoom.Anchor = AnchorStyles.Left;
             lblDetailRoom.AutoSize = true;
-            lblDetailRoom.Font = new Font("Segoe UI", 10.5F);
-            lblDetailRoom.Location = new Point(200, 64);
+            lblDetailRoom.BackColor = Color.Transparent;
+            lblDetailRoom.Font = new Font("Segoe UI Variable Text", 10.5F);
+            lblDetailRoom.ForeColor = Color.FromArgb(43, 45, 66);
+            lblDetailRoom.Text = "R214";
             lblDetailRoom.Name = "lblDetailRoom";
-            lblDetailRoom.Size = new Size(0, 19);
-            lblDetailRoom.TabIndex = 1;
-            // 
+            lblDetailRoom.TabIndex = 29;
+            //
             // pnlDetailsDivider
-            // 
-            pnlDetailsDivider.BackColor = Color.FromArgb(200, 209, 218);
-            pnlDetailsDivider.ForeColor = Color.White;
-            pnlDetailsDivider.Location = new Point(12, 100);
-            pnlDetailsDivider.Margin = new Padding(4);
-            pnlDetailsDivider.MinimumSize = new Size(343, 1);
+            //
+            pnlDetailsDivider.Dock = DockStyle.Fill;
+            pnlDetailsDivider.BackColor = Color.FromArgb(236, 229, 220);
+            pnlDetailsDivider.Margin = new Padding(0, 0, 0, 0);
+            pnlDetailsDivider.Size = new Size(100, 1);
             pnlDetailsDivider.Name = "pnlDetailsDivider";
-            pnlDetailsDivider.Size = new Size(866, 4);
-            pnlDetailsDivider.TabIndex = 11;
-            // 
-            // lblrecId
-            // 
-            lblrecId.AutoSize = true;
-            lblrecId.Font = new Font("Segoe UI", 10.5F);
-            lblrecId.Location = new Point(100, 112);
-            lblrecId.Name = "lblrecId";
-            lblrecId.Size = new Size(0, 19);
-            lblrecId.TabIndex = 13;
-            // 
+            pnlDetailsDivider.TabIndex = 30;
+            //
+            // tblRecordIds
+            //
+            tblRecordIds.Dock = DockStyle.Fill;
+            tblRecordIds.BackColor = Color.Transparent;
+            tblRecordIds.Margin = new Padding(0, 0, 0, 0);
+            tblRecordIds.ColumnCount = 4;
+            tblRecordIds.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 84F));
+            tblRecordIds.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            tblRecordIds.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 56F));
+            tblRecordIds.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 110F));
+            tblRecordIds.RowCount = 1;
+            tblRecordIds.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            tblRecordIds.Controls.Add(lblRecordNo, 0, 0);
+            tblRecordIds.Controls.Add(lblrecId, 1, 0);
+            tblRecordIds.Controls.Add(lblDateCaption, 2, 0);
+            tblRecordIds.Controls.Add(lbldate, 3, 0);
+            tblRecordIds.Name = "tblRecordIds";
+            tblRecordIds.TabIndex = 31;
+            //
             // lblRecordNo
-            // 
+            //
+            lblRecordNo.Anchor = AnchorStyles.Left;
             lblRecordNo.AutoSize = true;
-            lblRecordNo.Font = new Font("Segoe UI Semibold", 10.5F, FontStyle.Bold);
-            lblRecordNo.Location = new Point(12, 112);
+            lblRecordNo.BackColor = Color.Transparent;
+            lblRecordNo.Font = new Font("Segoe UI Variable Text", 8.25F, FontStyle.Bold);
+            lblRecordNo.ForeColor = Color.FromArgb(102, 106, 126);
+            lblRecordNo.Text = "RECORD ID";
             lblRecordNo.Name = "lblRecordNo";
-            lblRecordNo.Size = new Size(74, 19);
-            lblRecordNo.TabIndex = 12;
-            lblRecordNo.Text = "Record ID:";
-            // 
-            // lbldate
-            // 
-            lbldate.AutoSize = true;
-            lbldate.Font = new Font("Segoe UI", 10.5F);
-            lbldate.Location = new Point(570, 112);
-            lbldate.Name = "lbldate";
-            lbldate.Size = new Size(0, 19);
-            lbldate.TabIndex = 15;
-            // 
+            lblRecordNo.TabIndex = 32;
+            //
+            // lblrecId
+            //
+            lblrecId.Anchor = AnchorStyles.Left;
+            lblrecId.AutoEllipsis = true;
+            lblrecId.BackColor = Color.Transparent;
+            lblrecId.Dock = DockStyle.Fill;
+            lblrecId.Font = new Font("Segoe UI Variable Text", 10.5F);
+            lblrecId.ForeColor = Color.FromArgb(43, 45, 66);
+            lblrecId.Text = "3f2a9c1e-7b4d-4e8a-9c15-2d6e0b8f41aa";
+            lblrecId.TextAlign = ContentAlignment.MiddleLeft;
+            lblrecId.Name = "lblrecId";
+            lblrecId.TabIndex = 33;
+            //
             // lblDateCaption
-            // 
+            //
+            lblDateCaption.Anchor = AnchorStyles.Left;
             lblDateCaption.AutoSize = true;
-            lblDateCaption.Font = new Font("Segoe UI Semibold", 10.5F, FontStyle.Bold);
-            lblDateCaption.Location = new Point(520, 112);
+            lblDateCaption.BackColor = Color.Transparent;
+            lblDateCaption.Font = new Font("Segoe UI Variable Text", 8.25F, FontStyle.Bold);
+            lblDateCaption.ForeColor = Color.FromArgb(102, 106, 126);
+            lblDateCaption.Margin = new Padding(14, 0, 0, 0);
+            lblDateCaption.Text = "DATE";
             lblDateCaption.Name = "lblDateCaption";
-            lblDateCaption.Size = new Size(41, 19);
-            lblDateCaption.TabIndex = 14;
-            lblDateCaption.Text = "Date:";
-            // 
-            // lblDetailPresCaption
-            // 
-            lblDetailPresCaption.AutoSize = true;
-            lblDetailPresCaption.Font = new Font("Segoe UI Semibold", 10.5F, FontStyle.Bold);
-            lblDetailPresCaption.Location = new Point(12, 234);
-            lblDetailPresCaption.Name = "lblDetailPresCaption";
-            lblDetailPresCaption.Size = new Size(87, 19);
-            lblDetailPresCaption.TabIndex = 16;
-            lblDetailPresCaption.Text = "Prescription:";
-            // 
-            // lblDiagCaption
-            // 
-            lblDiagCaption.AutoSize = true;
-            lblDiagCaption.Font = new Font("Segoe UI Semibold", 10.5F, FontStyle.Bold);
-            lblDiagCaption.Location = new Point(12, 140);
-            lblDiagCaption.Name = "lblDiagCaption";
-            lblDiagCaption.Size = new Size(132, 19);
-            lblDiagCaption.TabIndex = 2;
-            lblDiagCaption.Text = "Detailed Diagnoses:";
-            // 
+            lblDateCaption.TabIndex = 34;
+            //
+            // lbldate
+            //
+            lbldate.Anchor = AnchorStyles.Left;
+            lbldate.AutoSize = true;
+            lbldate.BackColor = Color.Transparent;
+            lbldate.Font = new Font("Segoe UI Variable Text", 10.5F);
+            lbldate.ForeColor = Color.FromArgb(43, 45, 66);
+            lbldate.Text = "03 Nov 2026";
+            lbldate.Name = "lbldate";
+            lbldate.TabIndex = 35;
+            //
+            // pnlDiagnoses
+            //
+            pnlDiagnoses.Dock = DockStyle.Fill;
+            pnlDiagnoses.BackColor = Color.Transparent;
+            pnlDiagnoses.Margin = new Padding(0, 0, 0, 6);
+            pnlDiagnoses.Controls.Add(hostDetailDiagnoses);
+            pnlDiagnoses.Controls.Add(lblDiagCaption);
+            pnlDiagnoses.Name = "pnlDiagnoses";
+            pnlDiagnoses.TabIndex = 36;
+            //
+            // hostDetailDiagnoses
+            //
+            hostDetailDiagnoses.Dock = DockStyle.Fill;
+            hostDetailDiagnoses.BackColor = Color.Transparent;
+            hostDetailDiagnoses.BorderColor = Color.FromArgb(236, 229, 220);
+            hostDetailDiagnoses.CardColor = Color.FromArgb(250, 247, 242);
+            hostDetailDiagnoses.Margin = new Padding(4, 4, 4, 4);
+            hostDetailDiagnoses.Padding = new Padding(14, 10, 10, 10);
+            hostDetailDiagnoses.Radius = 11;
+            hostDetailDiagnoses.Shadow = false;
+            hostDetailDiagnoses.Controls.Add(txtDetailDiagnoses);
+            hostDetailDiagnoses.Name = "hostDetailDiagnoses";
+            hostDetailDiagnoses.TabIndex = 37;
+            //
             // txtDetailDiagnoses
-            // 
-            txtDetailDiagnoses.BackColor = Color.White;
-            txtDetailDiagnoses.BorderStyle = BorderStyle.FixedSingle;
-            txtDetailDiagnoses.Font = new Font("Segoe UI", 10.5F, FontStyle.Italic);
-            txtDetailDiagnoses.Location = new Point(12, 162);
+            //
+            txtDetailDiagnoses.BackColor = Color.FromArgb(250, 247, 242);
+            txtDetailDiagnoses.BorderStyle = BorderStyle.None;
+            txtDetailDiagnoses.Dock = DockStyle.Fill;
+            txtDetailDiagnoses.Font = new Font("Segoe UI Variable Text", 10.5F);
+            txtDetailDiagnoses.ForeColor = Color.FromArgb(43, 45, 66);
             txtDetailDiagnoses.Multiline = true;
-            txtDetailDiagnoses.Name = "txtDetailDiagnoses";
             txtDetailDiagnoses.ReadOnly = true;
-            txtDetailDiagnoses.Size = new Size(866, 64);
-            txtDetailDiagnoses.TabIndex = 3;
-            // 
+            txtDetailDiagnoses.Text = "Asthma review. Mild persistent symptoms, no acute episode.";
+            txtDetailDiagnoses.Name = "txtDetailDiagnoses";
+            txtDetailDiagnoses.TabIndex = 38;
+            //
+            // lblDiagCaption
+            //
+            lblDiagCaption.Dock = DockStyle.Top;
+            lblDiagCaption.BackColor = Color.Transparent;
+            lblDiagCaption.Font = new Font("Segoe UI Variable Text", 9F, FontStyle.Bold);
+            lblDiagCaption.ForeColor = Color.FromArgb(102, 106, 126);
+            lblDiagCaption.Size = new Size(100, 22);
+            lblDiagCaption.TextAlign = ContentAlignment.BottomLeft;
+            lblDiagCaption.Text = "Detailed diagnoses";
+            lblDiagCaption.Name = "lblDiagCaption";
+            lblDiagCaption.TabIndex = 39;
+            //
+            // pnlPrescription
+            //
+            pnlPrescription.Dock = DockStyle.Fill;
+            pnlPrescription.BackColor = Color.Transparent;
+            pnlPrescription.Margin = new Padding(0, 0, 0, 6);
+            pnlPrescription.Controls.Add(hostDetailPrescription);
+            pnlPrescription.Controls.Add(lblDetailPresCaption);
+            pnlPrescription.Name = "pnlPrescription";
+            pnlPrescription.TabIndex = 40;
+            //
+            // hostDetailPrescription
+            //
+            hostDetailPrescription.Dock = DockStyle.Fill;
+            hostDetailPrescription.BackColor = Color.Transparent;
+            hostDetailPrescription.BorderColor = Color.FromArgb(236, 229, 220);
+            hostDetailPrescription.CardColor = Color.FromArgb(250, 247, 242);
+            hostDetailPrescription.Margin = new Padding(4, 4, 4, 4);
+            hostDetailPrescription.Padding = new Padding(14, 10, 10, 10);
+            hostDetailPrescription.Radius = 11;
+            hostDetailPrescription.Shadow = false;
+            hostDetailPrescription.Controls.Add(txtDetailPrescription);
+            hostDetailPrescription.Name = "hostDetailPrescription";
+            hostDetailPrescription.TabIndex = 41;
+            //
             // txtDetailPrescription
-            // 
-            txtDetailPrescription.BackColor = Color.White;
-            txtDetailPrescription.BorderStyle = BorderStyle.FixedSingle;
-            txtDetailPrescription.Font = new Font("Segoe UI", 10.5F, FontStyle.Italic);
-            txtDetailPrescription.Location = new Point(12, 256);
+            //
+            txtDetailPrescription.BackColor = Color.FromArgb(250, 247, 242);
+            txtDetailPrescription.BorderStyle = BorderStyle.None;
+            txtDetailPrescription.Dock = DockStyle.Fill;
+            txtDetailPrescription.Font = new Font("Segoe UI Variable Text", 10.5F);
+            txtDetailPrescription.ForeColor = Color.FromArgb(43, 45, 66);
             txtDetailPrescription.Multiline = true;
-            txtDetailPrescription.Name = "txtDetailPrescription";
             txtDetailPrescription.ReadOnly = true;
-            txtDetailPrescription.Size = new Size(866, 64);
-            txtDetailPrescription.TabIndex = 4;
-            // 
-            // lblDetailNotesCaption
-            // 
-            lblDetailNotesCaption.AutoSize = true;
-            lblDetailNotesCaption.Font = new Font("Segoe UI Semibold", 10.5F, FontStyle.Bold);
-            lblDetailNotesCaption.Location = new Point(12, 328);
-            lblDetailNotesCaption.Name = "lblDetailNotesCaption";
-            lblDetailNotesCaption.Size = new Size(105, 19);
-            lblDetailNotesCaption.TabIndex = 16;
-            lblDetailNotesCaption.Text = "Detailed Notes:";
-            // 
-            // lblDetailAttachmentsCaption
-            // 
-            lblDetailAttachmentsCaption.AutoSize = true;
-            lblDetailAttachmentsCaption.Font = new Font("Segoe UI Semibold", 10.5F, FontStyle.Bold);
-            lblDetailAttachmentsCaption.Location = new Point(12, 422);
-            lblDetailAttachmentsCaption.Name = "lblDetailAttachmentsCaption";
-            lblDetailAttachmentsCaption.Size = new Size(91, 19);
-            lblDetailAttachmentsCaption.TabIndex = 16;
-            lblDetailAttachmentsCaption.Text = "Attachments:";
-            // 
+            txtDetailPrescription.Text = "Salbutamol inhaler, two puffs when needed.";
+            txtDetailPrescription.Name = "txtDetailPrescription";
+            txtDetailPrescription.TabIndex = 42;
+            //
+            // lblDetailPresCaption
+            //
+            lblDetailPresCaption.Dock = DockStyle.Top;
+            lblDetailPresCaption.BackColor = Color.Transparent;
+            lblDetailPresCaption.Font = new Font("Segoe UI Variable Text", 9F, FontStyle.Bold);
+            lblDetailPresCaption.ForeColor = Color.FromArgb(102, 106, 126);
+            lblDetailPresCaption.Size = new Size(100, 22);
+            lblDetailPresCaption.TextAlign = ContentAlignment.BottomLeft;
+            lblDetailPresCaption.Text = "Prescription";
+            lblDetailPresCaption.Name = "lblDetailPresCaption";
+            lblDetailPresCaption.TabIndex = 43;
+            //
+            // pnlNotes
+            //
+            pnlNotes.Dock = DockStyle.Fill;
+            pnlNotes.BackColor = Color.Transparent;
+            pnlNotes.Margin = new Padding(0, 0, 0, 6);
+            pnlNotes.Controls.Add(hostDetailNotes);
+            pnlNotes.Controls.Add(lblDetailNotesCaption);
+            pnlNotes.Name = "pnlNotes";
+            pnlNotes.TabIndex = 44;
+            //
+            // hostDetailNotes
+            //
+            hostDetailNotes.Dock = DockStyle.Fill;
+            hostDetailNotes.BackColor = Color.Transparent;
+            hostDetailNotes.BorderColor = Color.FromArgb(236, 229, 220);
+            hostDetailNotes.CardColor = Color.FromArgb(250, 247, 242);
+            hostDetailNotes.Margin = new Padding(4, 4, 4, 4);
+            hostDetailNotes.Padding = new Padding(14, 10, 10, 10);
+            hostDetailNotes.Radius = 11;
+            hostDetailNotes.Shadow = false;
+            hostDetailNotes.Controls.Add(txtDetailNotes);
+            hostDetailNotes.Name = "hostDetailNotes";
+            hostDetailNotes.TabIndex = 45;
+            //
             // txtDetailNotes
-            // 
-            txtDetailNotes.BackColor = Color.White;
-            txtDetailNotes.BorderStyle = BorderStyle.FixedSingle;
-            txtDetailNotes.Font = new Font("Segoe UI", 10.5F, FontStyle.Italic);
-            txtDetailNotes.Location = new Point(12, 350);
+            //
+            txtDetailNotes.BackColor = Color.FromArgb(250, 247, 242);
+            txtDetailNotes.BorderStyle = BorderStyle.None;
+            txtDetailNotes.Dock = DockStyle.Fill;
+            txtDetailNotes.Font = new Font("Segoe UI Variable Text", 10.5F);
+            txtDetailNotes.ForeColor = Color.FromArgb(43, 45, 66);
             txtDetailNotes.Multiline = true;
-            txtDetailNotes.Name = "txtDetailNotes";
             txtDetailNotes.ReadOnly = true;
-            txtDetailNotes.Size = new Size(866, 64);
-            txtDetailNotes.TabIndex = 5;
-            // 
+            txtDetailNotes.Text = "Review again in six weeks. Keep the inhaler close and avoid known triggers.";
+            txtDetailNotes.Name = "txtDetailNotes";
+            txtDetailNotes.TabIndex = 46;
+            //
+            // lblDetailNotesCaption
+            //
+            lblDetailNotesCaption.Dock = DockStyle.Top;
+            lblDetailNotesCaption.BackColor = Color.Transparent;
+            lblDetailNotesCaption.Font = new Font("Segoe UI Variable Text", 9F, FontStyle.Bold);
+            lblDetailNotesCaption.ForeColor = Color.FromArgb(102, 106, 126);
+            lblDetailNotesCaption.Size = new Size(100, 22);
+            lblDetailNotesCaption.TextAlign = ContentAlignment.BottomLeft;
+            lblDetailNotesCaption.Text = "Detailed notes";
+            lblDetailNotesCaption.Name = "lblDetailNotesCaption";
+            lblDetailNotesCaption.TabIndex = 47;
+            //
+            // pnlAttachments
+            //
+            pnlAttachments.Dock = DockStyle.Fill;
+            pnlAttachments.BackColor = Color.Transparent;
+            pnlAttachments.Margin = new Padding(0, 0, 0, 0);
+            pnlAttachments.Controls.Add(hostAttachments);
+            pnlAttachments.Controls.Add(lblDetailAttachmentsCaption);
+            pnlAttachments.Name = "pnlAttachments";
+            pnlAttachments.TabIndex = 48;
+            //
+            // hostAttachments
+            //
+            hostAttachments.Dock = DockStyle.Fill;
+            hostAttachments.BackColor = Color.Transparent;
+            hostAttachments.BorderColor = Color.FromArgb(236, 229, 220);
+            hostAttachments.CardColor = Color.White;
+            hostAttachments.Margin = new Padding(0, 0, 0, 0);
+            hostAttachments.Radius = 11;
+            hostAttachments.Shadow = false;
+            hostAttachments.Padding = new Padding(6, 6, 6, 6);
+            hostAttachments.Controls.Add(lvDetailAttachments);
+            hostAttachments.Name = "hostAttachments";
+            hostAttachments.TabIndex = 49;
+            //
             // lvDetailAttachments
-            // 
+            //
             lvDetailAttachments.Columns.AddRange(new ColumnHeader[] { colAttachName, colAttachFormat, colAttachSize, colAttachDescription });
+            lvDetailAttachments.Dock = DockStyle.Fill;
+            lvDetailAttachments.Font = new Font("Segoe UI Variable Text", 10.5F);
+            lvDetailAttachments.FullRowSelect = true;
+            lvDetailAttachments.HeaderStyle = ColumnHeaderStyle.Nonclickable;
             lvDetailAttachments.Items.AddRange(new ListViewItem[] { listViewItem1, listViewItem2 });
-            lvDetailAttachments.Location = new Point(12, 444);
-            lvDetailAttachments.Name = "lvDetailAttachments";
-            lvDetailAttachments.Size = new Size(866, 88);
-            lvDetailAttachments.TabIndex = 6;
             lvDetailAttachments.UseCompatibleStateImageBehavior = false;
             lvDetailAttachments.View = View.Details;
-            // 
+            lvDetailAttachments.Name = "lvDetailAttachments";
+            lvDetailAttachments.TabIndex = 50;
+            //
+            // lblDetailAttachmentsCaption
+            //
+            lblDetailAttachmentsCaption.Dock = DockStyle.Top;
+            lblDetailAttachmentsCaption.BackColor = Color.Transparent;
+            lblDetailAttachmentsCaption.Font = new Font("Segoe UI Variable Text", 9F, FontStyle.Bold);
+            lblDetailAttachmentsCaption.ForeColor = Color.FromArgb(102, 106, 126);
+            lblDetailAttachmentsCaption.Size = new Size(100, 22);
+            lblDetailAttachmentsCaption.TextAlign = ContentAlignment.BottomLeft;
+            lblDetailAttachmentsCaption.Text = "Attachments";
+            lblDetailAttachmentsCaption.Name = "lblDetailAttachmentsCaption";
+            lblDetailAttachmentsCaption.TabIndex = 51;
+            //
             // colAttachName
-            // 
+            //
             colAttachName.Text = "Name";
-            colAttachName.Width = 300;
-            // 
+            colAttachName.Width = 200;
+            //
             // colAttachFormat
-            // 
+            //
             colAttachFormat.Text = "Format";
-            colAttachFormat.Width = 100;
-            // 
+            colAttachFormat.Width = 96;
+            //
             // colAttachSize
-            // 
+            //
             colAttachSize.Text = "Size";
-            colAttachSize.Width = 100;
-            // 
+            colAttachSize.Width = 96;
+            //
             // colAttachDescription
-            // 
+            //
             colAttachDescription.Text = "Description";
-            colAttachDescription.Width = 346;
-            // 
+            colAttachDescription.Width = 200;
+            //
             // MedicalRecordListView
-            // 
+            //
             AutoScaleMode = AutoScaleMode.Inherit;
-            Controls.Add(pnlDetails);
-            Controls.Add(flowRecords);
-            Controls.Add(pnldivider);
-            Controls.Add(lblPageTitle);
-            Controls.Add(lblSearch);
-            Controls.Add(txtSearch);
-            Controls.Add(lblDetailsCaption);
-            Controls.Add(lblSearchCaption);
+            AutoScroll = true;
+            BackColor = Color.FromArgb(250, 247, 242);
+            Size = new Size(1324, 808);
+            Controls.Add(tblRoot);
             Name = "MedicalRecordListView";
-            Size = new Size(1512, 712);
+            tblRoot.ResumeLayout(false);
+            tblHeader.ResumeLayout(false);
+            flowHeader.ResumeLayout(false);
+            tblBody.ResumeLayout(false);
+            tblRecordsCol.ResumeLayout(false);
+            cardSearch.ResumeLayout(false);
+            tblSearch.ResumeLayout(false);
             flowRecords.ResumeLayout(false);
             pnlDetails.ResumeLayout(false);
+            tblDetails.ResumeLayout(false);
+            tblDoctorRow.ResumeLayout(false);
+            tblDoctorInfo.ResumeLayout(false);
+            tblRecordIds.ResumeLayout(false);
+            pnlDiagnoses.ResumeLayout(false);
+            hostDetailDiagnoses.ResumeLayout(false);
+            pnlPrescription.ResumeLayout(false);
+            hostDetailPrescription.ResumeLayout(false);
+            pnlNotes.ResumeLayout(false);
+            hostDetailNotes.ResumeLayout(false);
+            pnlAttachments.ResumeLayout(false);
+            hostAttachments.ResumeLayout(false);
+            tblRoot.PerformLayout();
+            tblHeader.PerformLayout();
+            flowHeader.PerformLayout();
+            tblBody.PerformLayout();
+            tblRecordsCol.PerformLayout();
+            cardSearch.PerformLayout();
+            tblSearch.PerformLayout();
+            flowRecords.PerformLayout();
             pnlDetails.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)picDetailDoctor).EndInit();
+            tblDetails.PerformLayout();
+            tblDoctorRow.PerformLayout();
+            tblDoctorInfo.PerformLayout();
+            tblRecordIds.PerformLayout();
+            pnlDiagnoses.PerformLayout();
+            hostDetailDiagnoses.PerformLayout();
+            pnlPrescription.PerformLayout();
+            hostDetailPrescription.PerformLayout();
+            pnlNotes.PerformLayout();
+            hostDetailNotes.PerformLayout();
+            pnlAttachments.PerformLayout();
+            hostAttachments.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
 
+        private TableLayoutPanel tblRoot;
+        private TableLayoutPanel tblHeader;
+        private FlowLayoutPanel flowHeader;
         private Label lblPageTitle;
+        private Label lblPageSub;
         private Panel pnldivider;
-        private FlowLayoutPanel flowRecords;
-        private TextBox txtSearch;
-        private Label lblSearch;
+        private TableLayoutPanel tblBody;
+        private TableLayoutPanel tblRecordsCol;
         private Label lblSearchCaption;
-        private Panel pnlDetails;
-        private Label lblDetailsCaption;
+        private CardPanel cardSearch;
+        private TableLayoutPanel tblSearch;
+        private Label lblSearch;
+        private RoundedInput txtSearch;
+        private FlowLayoutPanel flowRecords;
         private RecordCardView recordCardView1;
         private RecordCardView recordCardView2;
         private RecordCardView recordCardView3;
         private RecordCardView recordCardView4;
-        private PictureBox picDetailDoctor;
+        private CardPanel pnlDetails;
+        private TableLayoutPanel tblDetails;
+        private Label lblDetailsCaption;
+        private TableLayoutPanel tblDoctorRow;
+        private RoundPicture picDetailDoctor;
+        private TableLayoutPanel tblDoctorInfo;
         private Label lblDetailNameCaption;
-        private Label lblDetailRoomCaption;
-        private Label lblDetailProfessionCaption;
-        private Label lblDetailRoom;
-        private Label lblDetailProfession;
         private Label lblDetailName;
+        private Label lblDetailProfessionCaption;
+        private Label lblDetailProfession;
+        private Label lblDetailRoomCaption;
+        private Label lblDetailRoom;
         private Panel pnlDetailsDivider;
-        private Label lblrecId;
+        private TableLayoutPanel tblRecordIds;
         private Label lblRecordNo;
-        private Label lbldate;
+        private Label lblrecId;
         private Label lblDateCaption;
-        private Label lblDetailPresCaption;
-        private Label lblDiagCaption;
-        private TextBox txtDetailPrescription;
+        private Label lbldate;
+        private Panel pnlDiagnoses;
+        private CardPanel hostDetailDiagnoses;
         private TextBox txtDetailDiagnoses;
-        private Label lblDetailAttachmentsCaption;
-        private Label lblDetailNotesCaption;
+        private Label lblDiagCaption;
+        private Panel pnlPrescription;
+        private CardPanel hostDetailPrescription;
+        private TextBox txtDetailPrescription;
+        private Label lblDetailPresCaption;
+        private Panel pnlNotes;
+        private CardPanel hostDetailNotes;
         private TextBox txtDetailNotes;
+        private Label lblDetailNotesCaption;
+        private Panel pnlAttachments;
+        private CardPanel hostAttachments;
         private ListView lvDetailAttachments;
+        private Label lblDetailAttachmentsCaption;
         private ColumnHeader colAttachName;
         private ColumnHeader colAttachFormat;
         private ColumnHeader colAttachSize;

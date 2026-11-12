@@ -13,6 +13,11 @@ namespace Haimen_Hospital_System
         public BookAppointmentView()
         {
             InitializeComponent();
+            Theme.Apply(this);
+            // Icons and motion (kept out of the designer file on purpose)
+            txtSearch.IconGlyph = Theme.Glyph.Search;
+            btnBookConfirm.IconGlyph = Theme.Glyph.Check;
+            FlowFit.Apply(flowDoctors);
         }
     }
 }

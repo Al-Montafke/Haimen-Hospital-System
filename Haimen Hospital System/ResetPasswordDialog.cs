@@ -13,6 +13,12 @@ namespace Haimen_Hospital_System
         public ResetPasswordDialog()
         {
             InitializeComponent();
+            Theme.Apply(this);
+            // Icons (kept out of the designer file on purpose)
+            txtResetEmail.IconGlyph = Theme.Glyph.Mail;
+            txtNewPassword.IconGlyph = Theme.Glyph.Lock;
+            txtConfirmPassword.IconGlyph = Theme.Glyph.Lock;
+            Motion.FadeIn(this);
         }
     }
 }

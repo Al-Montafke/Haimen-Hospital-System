@@ -2,12 +2,12 @@
 {
     partial class AdminRequestInformationUpdateView
     {
-        /// <summary> 
+        /// <summary>
         /// Required designer variable.
         /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary> 
+        /// <summary>
         /// Clean up any resources being used.
         /// </summary>
         /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
@@ -22,254 +22,461 @@
 
         #region Component Designer generated code
 
-        /// <summary> 
-        /// Required method for Designer support - do not modify 
+        /// <summary>
+        /// Required method for Designer support - do not modify
         /// the contents of this method with the code editor.
         /// </summary>
         private void InitializeComponent()
         {
+            tblRoot = new TableLayoutPanel();
+            tblHeader = new TableLayoutPanel();
+            flowHeader = new FlowLayoutPanel();
             lblPageTitle = new Label();
+            lblPageSubTitle = new Label();
             pnldivider = new Panel();
+            cardFind = new CardPanel();
+            tblFind = new TableLayoutPanel();
             lblAdminFindCaption = new Label();
             lblAdminNationalId = new Label();
-            txtNationalId = new TextBox();
-            btnSearch = new Button();
+            txtNationalId = new RoundedInput();
+            btnSearch = new ModernButton();
             identityBlockTarget = new IdentityBlockView();
+            cardRequest = new CardPanel();
+            tblRequest = new TableLayoutPanel();
             lblRequestCaption = new Label();
-            txtRequestSubject = new TextBox();
+            pnlRequestSubject = new Panel();
+            txtRequestSubject = new RoundedInput();
             lblSubjectCaption = new Label();
+            pnlRequestDue = new Panel();
+            hostRequestDue = new CardPanel();
             dtpRequestDue = new DateTimePicker();
             lblDueCaption = new Label();
+            pnlSpacer = new Panel();
+            noticeRequestInfo = new NoticeCard();
             pnlDividerBottom = new Panel();
-            btnSendRequest = new Button();
-            btnRequestCancel = new Button();
-            lblPageSubTitle = new Label();
+            flowFooterButtons = new FlowLayoutPanel();
+            btnSendRequest = new ModernButton();
+            btnRequestCancel = new ModernButton();
+            tblRoot.SuspendLayout();
+            tblHeader.SuspendLayout();
+            flowHeader.SuspendLayout();
+            cardFind.SuspendLayout();
+            tblFind.SuspendLayout();
+            cardRequest.SuspendLayout();
+            tblRequest.SuspendLayout();
+            pnlRequestSubject.SuspendLayout();
+            pnlRequestDue.SuspendLayout();
+            hostRequestDue.SuspendLayout();
+            flowFooterButtons.SuspendLayout();
             SuspendLayout();
-            // 
+            //
+            // tblRoot
+            //
+            tblRoot.Dock = DockStyle.Fill;
+            tblRoot.BackColor = Color.Transparent;
+            tblRoot.Margin = new Padding(0, 0, 0, 0);
+            tblRoot.ColumnCount = 1;
+            tblRoot.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            tblRoot.RowCount = 8;
+            tblRoot.RowStyles.Add(new RowStyle(SizeType.Absolute, 60F));
+            tblRoot.RowStyles.Add(new RowStyle(SizeType.Absolute, 1F));
+            tblRoot.RowStyles.Add(new RowStyle(SizeType.Absolute, 158F));
+            tblRoot.RowStyles.Add(new RowStyle(SizeType.Absolute, 206F));
+            tblRoot.RowStyles.Add(new RowStyle(SizeType.Absolute, 152F));
+            tblRoot.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            tblRoot.RowStyles.Add(new RowStyle(SizeType.Absolute, 1F));
+            tblRoot.RowStyles.Add(new RowStyle(SizeType.Absolute, 64F));
+            tblRoot.Controls.Add(tblHeader, 0, 0);
+            tblRoot.Controls.Add(pnldivider, 0, 1);
+            tblRoot.Controls.Add(cardFind, 0, 2);
+            tblRoot.Controls.Add(identityBlockTarget, 0, 3);
+            tblRoot.Controls.Add(cardRequest, 0, 4);
+            tblRoot.Controls.Add(pnlSpacer, 0, 5);
+            tblRoot.Controls.Add(pnlDividerBottom, 0, 6);
+            tblRoot.Controls.Add(flowFooterButtons, 0, 7);
+            tblRoot.Name = "tblRoot";
+            tblRoot.TabIndex = 0;
+            //
+            // tblHeader
+            //
+            tblHeader.Dock = DockStyle.Fill;
+            tblHeader.BackColor = Color.Transparent;
+            tblHeader.Margin = new Padding(0, 0, 0, 0);
+            tblHeader.ColumnCount = 1;
+            tblHeader.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            tblHeader.RowCount = 1;
+            tblHeader.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            tblHeader.Controls.Add(flowHeader, 0, 0);
+            tblHeader.Name = "tblHeader";
+            tblHeader.TabIndex = 1;
+            //
+            // flowHeader
+            //
+            flowHeader.Dock = DockStyle.Fill;
+            flowHeader.BackColor = Color.Transparent;
+            flowHeader.FlowDirection = FlowDirection.TopDown;
+            flowHeader.Margin = new Padding(0, 0, 0, 0);
+            flowHeader.WrapContents = false;
+            flowHeader.Controls.Add(lblPageTitle);
+            flowHeader.Controls.Add(lblPageSubTitle);
+            flowHeader.Name = "flowHeader";
+            flowHeader.TabIndex = 2;
+            //
             // lblPageTitle
-            // 
+            //
             lblPageTitle.AutoSize = true;
-            lblPageTitle.BackColor = Color.FromArgb(243, 246, 249);
-            lblPageTitle.Font = new Font("Segoe UI", 21F, FontStyle.Bold);
-            lblPageTitle.ForeColor = SystemColors.ActiveCaption;
-            lblPageTitle.Location = new Point(24, 16);
+            lblPageTitle.BackColor = Color.Transparent;
+            lblPageTitle.Font = new Font("Segoe UI Variable Display", 18F, FontStyle.Bold);
+            lblPageTitle.ForeColor = Color.FromArgb(43, 45, 66);
+            lblPageTitle.Margin = new Padding(0, 0, 0, 2);
+            lblPageTitle.Text = "Request an information update";
             lblPageTitle.Name = "lblPageTitle";
-            lblPageTitle.Size = new Size(211, 38);
-            lblPageTitle.TabIndex = 0;
-            lblPageTitle.Text = "Admin Control";
-            // 
-            // pnldivider
-            // 
-            pnldivider.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            pnldivider.BackColor = Color.FromArgb(200, 209, 218);
-            pnldivider.ForeColor = Color.White;
-            pnldivider.Location = new Point(24, 60);
-            pnldivider.MinimumSize = new Size(400, 1);
-            pnldivider.Name = "pnldivider";
-            pnldivider.Size = new Size(1464, 10);
-            pnldivider.TabIndex = 7;
-            // 
-            // lblAdminFindCaption
-            // 
-            lblAdminFindCaption.AutoSize = true;
-            lblAdminFindCaption.Font = new Font("Segoe UI Semibold", 13.5F, FontStyle.Bold);
-            lblAdminFindCaption.Location = new Point(24, 76);
-            lblAdminFindCaption.Name = "lblAdminFindCaption";
-            lblAdminFindCaption.Size = new Size(91, 25);
-            lblAdminFindCaption.TabIndex = 8;
-            lblAdminFindCaption.Text = "Find User";
-            // 
-            // lblAdminNationalId
-            // 
-            lblAdminNationalId.AutoSize = true;
-            lblAdminNationalId.Font = new Font("Segoe UI", 10.5F, FontStyle.Italic);
-            lblAdminNationalId.Location = new Point(24, 112);
-            lblAdminNationalId.Name = "lblAdminNationalId";
-            lblAdminNationalId.Size = new Size(86, 19);
-            lblAdminNationalId.TabIndex = 9;
-            lblAdminNationalId.Text = "National ID:";
-            // 
-            // txtNationalId
-            // 
-            txtNationalId.Font = new Font("Segoe UI", 10.5F);
-            txtNationalId.Location = new Point(116, 108);
-            txtNationalId.Name = "txtNationalId";
-            txtNationalId.PlaceholderText = "ex: 241-21443553423-11212-44";
-            txtNationalId.Size = new Size(240, 26);
-            txtNationalId.TabIndex = 0;
-            // 
-            // btnSearch
-            // 
-            btnSearch.FlatStyle = FlatStyle.System;
-            btnSearch.Font = new Font("Segoe UI Semibold", 10.5F, FontStyle.Bold);
-            btnSearch.Location = new Point(368, 106);
-            btnSearch.Name = "btnSearch";
-            btnSearch.Size = new Size(104, 30);
-            btnSearch.TabIndex = 1;
-            btnSearch.Text = "Search";
-            btnSearch.UseVisualStyleBackColor = true;
-            // 
-            // identityBlockTarget
-            // 
-            identityBlockTarget.Age = "26";
-            identityBlockTarget.Birthday = "14/04/1999";
-            identityBlockTarget.Email = "example@gmail.com";
-            identityBlockTarget.Ethnicity = "European";
-            identityBlockTarget.Gender = "Male";
-            identityBlockTarget.Location = new Point(24, 152);
-            identityBlockTarget.Name = "identityBlockTarget";
-            identityBlockTarget.NationalID = "241-21443553423-11212-42";
-            identityBlockTarget.Size = new Size(1464, 266);
-            identityBlockTarget.TabIndex = 12;
-            identityBlockTarget.UserId = new Guid("661736b1-3d79-4664-9601-fa05e3871d56");
-            identityBlockTarget.UserImage = Properties.Resources.Gemini_Generated_Image_5o38gp5o38gp5o38;
-            identityBlockTarget.UserName = "Jacob";
-            // 
-            // lblRequestCaption
-            // 
-            lblRequestCaption.AutoSize = true;
-            lblRequestCaption.Font = new Font("Segoe UI Semibold", 13.5F, FontStyle.Bold);
-            lblRequestCaption.Location = new Point(24, 434);
-            lblRequestCaption.Name = "lblRequestCaption";
-            lblRequestCaption.Size = new Size(84, 25);
-            lblRequestCaption.TabIndex = 9;
-            lblRequestCaption.Text = "Request:";
-            // 
-            // txtRequestSubject
-            // 
-            txtRequestSubject.Font = new Font("Segoe UI", 10.5F);
-            txtRequestSubject.Location = new Point(116, 466);
-            txtRequestSubject.Name = "txtRequestSubject";
-            txtRequestSubject.PlaceholderText = "ex: 241-21443553423-11212-44";
-            txtRequestSubject.Size = new Size(500, 26);
-            txtRequestSubject.TabIndex = 2;
-            // 
-            // lblSubjectCaption
-            // 
-            lblSubjectCaption.AutoSize = true;
-            lblSubjectCaption.Font = new Font("Segoe UI", 10.5F);
-            lblSubjectCaption.Location = new Point(24, 470);
-            lblSubjectCaption.Name = "lblSubjectCaption";
-            lblSubjectCaption.Size = new Size(56, 19);
-            lblSubjectCaption.TabIndex = 9;
-            lblSubjectCaption.Text = "Subject:";
-            // 
-            // dtpRequestDue
-            // 
-            dtpRequestDue.Font = new Font("Segoe UI", 10.5F);
-            dtpRequestDue.Location = new Point(116, 502);
-            dtpRequestDue.Name = "dtpRequestDue";
-            dtpRequestDue.Size = new Size(200, 26);
-            dtpRequestDue.TabIndex = 3;
-            // 
-            // lblDueCaption
-            // 
-            lblDueCaption.AutoSize = true;
-            lblDueCaption.Font = new Font("Segoe UI", 10.5F);
-            lblDueCaption.Location = new Point(24, 506);
-            lblDueCaption.Name = "lblDueCaption";
-            lblDueCaption.Size = new Size(90, 19);
-            lblDueCaption.TabIndex = 9;
-            lblDueCaption.Text = "Request Due:";
-            // 
-            // pnlDividerBottom
-            // 
-            pnlDividerBottom.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            pnlDividerBottom.BackColor = Color.FromArgb(200, 209, 218);
-            pnlDividerBottom.ForeColor = Color.White;
-            pnlDividerBottom.Location = new Point(24, 639);
-            pnlDividerBottom.MinimumSize = new Size(400, 1);
-            pnlDividerBottom.Name = "pnlDividerBottom";
-            pnlDividerBottom.Size = new Size(1464, 4);
-            pnlDividerBottom.TabIndex = 7;
-            // 
-            // btnSendRequest
-            // 
-            btnSendRequest.BackColor = Color.FromArgb(15, 108, 189);
-            btnSendRequest.FlatAppearance.BorderSize = 0;
-            btnSendRequest.FlatAppearance.MouseDownBackColor = Color.FromArgb(11, 83, 148);
-            btnSendRequest.FlatAppearance.MouseOverBackColor = Color.FromArgb(9, 68, 120);
-            btnSendRequest.FlatStyle = FlatStyle.Flat;
-            btnSendRequest.Font = new Font("Segoe UI Semibold", 10.5F, FontStyle.Bold);
-            btnSendRequest.ForeColor = Color.White;
-            btnSendRequest.Location = new Point(1358, 651);
-            btnSendRequest.Name = "btnSendRequest";
-            btnSendRequest.Size = new Size(130, 37);
-            btnSendRequest.TabIndex = 4;
-            btnSendRequest.Text = "Send Request";
-            btnSendRequest.UseVisualStyleBackColor = false;
-            // 
-            // btnRequestCancel
-            // 
-            btnRequestCancel.BackColor = Color.White;
-            btnRequestCancel.FlatAppearance.BorderColor = Color.FromArgb(123, 135, 148);
-            btnRequestCancel.FlatAppearance.MouseDownBackColor = Color.FromArgb(11, 83, 148);
-            btnRequestCancel.FlatAppearance.MouseOverBackColor = Color.FromArgb(228, 235, 242);
-            btnRequestCancel.FlatStyle = FlatStyle.Flat;
-            btnRequestCancel.Font = new Font("Segoe UI Semibold", 10.5F, FontStyle.Bold);
-            btnRequestCancel.ForeColor = Color.FromArgb(31, 41, 51);
-            btnRequestCancel.Location = new Point(1242, 651);
-            btnRequestCancel.Name = "btnRequestCancel";
-            btnRequestCancel.Size = new Size(104, 37);
-            btnRequestCancel.TabIndex = 5;
-            btnRequestCancel.Text = "Cancel";
-            btnRequestCancel.UseVisualStyleBackColor = false;
-            // 
+            lblPageTitle.TabIndex = 3;
+            //
             // lblPageSubTitle
-            // 
+            //
             lblPageSubTitle.AutoSize = true;
-            lblPageSubTitle.BackColor = Color.FromArgb(243, 246, 249);
-            lblPageSubTitle.Font = new Font("Segoe UI", 13.5F, FontStyle.Bold);
-            lblPageSubTitle.ForeColor = SystemColors.ActiveCaption;
-            lblPageSubTitle.Location = new Point(241, 27);
+            lblPageSubTitle.BackColor = Color.Transparent;
+            lblPageSubTitle.Font = new Font("Segoe UI Variable Text", 10.5F);
+            lblPageSubTitle.ForeColor = Color.FromArgb(102, 106, 126);
+            lblPageSubTitle.Margin = new Padding(2, 0, 0, 0);
+            lblPageSubTitle.Text = "Ask a user to update the information we hold about them.";
             lblPageSubTitle.Name = "lblPageSubTitle";
-            lblPageSubTitle.Size = new Size(255, 25);
-            lblPageSubTitle.TabIndex = 0;
-            lblPageSubTitle.Text = "Request Information Update";
-            // 
+            lblPageSubTitle.TabIndex = 4;
+            //
+            // pnldivider
+            //
+            pnldivider.Dock = DockStyle.Top;
+            pnldivider.BackColor = Color.FromArgb(236, 229, 220);
+            pnldivider.Margin = new Padding(0, 0, 0, 0);
+            pnldivider.Size = new Size(100, 1);
+            pnldivider.Name = "pnldivider";
+            pnldivider.TabIndex = 5;
+            //
+            // cardFind
+            //
+            cardFind.Dock = DockStyle.Fill;
+            cardFind.BackColor = Color.Transparent;
+            cardFind.Margin = new Padding(0, 8, 0, 0);
+            cardFind.Padding = new Padding(22, 16, 22, 20);
+            cardFind.Controls.Add(tblFind);
+            cardFind.Name = "cardFind";
+            cardFind.TabIndex = 6;
+            //
+            // tblFind
+            //
+            tblFind.Dock = DockStyle.Fill;
+            tblFind.BackColor = Color.Transparent;
+            tblFind.Margin = new Padding(0, 0, 0, 0);
+            tblFind.ColumnCount = 2;
+            tblFind.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            tblFind.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 140F));
+            tblFind.RowCount = 3;
+            tblFind.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            tblFind.RowStyles.Add(new RowStyle(SizeType.Absolute, 22F));
+            tblFind.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            tblFind.Controls.Add(lblAdminFindCaption, 0, 0);
+            tblFind.SetColumnSpan(lblAdminFindCaption, 2);
+            tblFind.Controls.Add(lblAdminNationalId, 0, 1);
+            tblFind.Controls.Add(txtNationalId, 0, 2);
+            tblFind.Controls.Add(btnSearch, 1, 2);
+            tblFind.Name = "tblFind";
+            tblFind.TabIndex = 7;
+            //
+            // lblAdminFindCaption
+            //
+            lblAdminFindCaption.Anchor = AnchorStyles.Left;
+            lblAdminFindCaption.AutoSize = true;
+            lblAdminFindCaption.BackColor = Color.Transparent;
+            lblAdminFindCaption.Font = new Font("Segoe UI Variable Display", 11.25F, FontStyle.Bold);
+            lblAdminFindCaption.ForeColor = Color.FromArgb(43, 45, 66);
+            lblAdminFindCaption.Margin = new Padding(0, 0, 0, 8);
+            lblAdminFindCaption.Text = "Find user";
+            lblAdminFindCaption.Name = "lblAdminFindCaption";
+            lblAdminFindCaption.TabIndex = 8;
+            //
+            // lblAdminNationalId
+            //
+            lblAdminNationalId.Anchor = AnchorStyles.Left;
+            lblAdminNationalId.AutoSize = true;
+            lblAdminNationalId.BackColor = Color.Transparent;
+            lblAdminNationalId.Font = new Font("Segoe UI Variable Text", 9F, FontStyle.Bold);
+            lblAdminNationalId.ForeColor = Color.FromArgb(102, 106, 126);
+            lblAdminNationalId.Margin = new Padding(4, 0, 0, 0);
+            lblAdminNationalId.Text = "NATIONAL ID";
+            lblAdminNationalId.Name = "lblAdminNationalId";
+            lblAdminNationalId.TabIndex = 9;
+            //
+            // txtNationalId
+            //
+            txtNationalId.Dock = DockStyle.Fill;
+            txtNationalId.Margin = new Padding(0, 0, 12, 0);
+            txtNationalId.MinimumSize = new Size(60, 50);
+            txtNationalId.PlaceholderText = "ex: 241-21443553423-11212-44";
+            txtNationalId.Size = new Size(240, 50);
+            txtNationalId.Name = "txtNationalId";
+            txtNationalId.TabIndex = 10;
+            //
+            // btnSearch
+            //
+            btnSearch.Dock = DockStyle.Fill;
+            btnSearch.Font = new Font("Segoe UI Variable Text", 10.5F, FontStyle.Bold);
+            btnSearch.Margin = new Padding(0, 4, 0, 2);
+            btnSearch.Size = new Size(130, 44);
+            btnSearch.Text = "Search";
+            btnSearch.Name = "btnSearch";
+            btnSearch.TabIndex = 11;
+            //
+            // identityBlockTarget
+            //
+            identityBlockTarget.Dock = DockStyle.Fill;
+            identityBlockTarget.Margin = new Padding(0, 8, 0, 0);
+            identityBlockTarget.Size = new Size(980, 190);
+            identityBlockTarget.Name = "identityBlockTarget";
+            identityBlockTarget.UserImage = Properties.Resources.Gemini_Generated_Image_5o38gp5o38gp5o38;
+            identityBlockTarget.TabIndex = 12;
+            //
+            // cardRequest
+            //
+            cardRequest.Dock = DockStyle.Fill;
+            cardRequest.BackColor = Color.Transparent;
+            cardRequest.Margin = new Padding(0, 0, 0, 0);
+            cardRequest.Padding = new Padding(22, 16, 22, 20);
+            cardRequest.Controls.Add(tblRequest);
+            cardRequest.Name = "cardRequest";
+            cardRequest.TabIndex = 13;
+            //
+            // tblRequest
+            //
+            tblRequest.Dock = DockStyle.Fill;
+            tblRequest.BackColor = Color.Transparent;
+            tblRequest.Margin = new Padding(0, 0, 0, 0);
+            tblRequest.ColumnCount = 2;
+            tblRequest.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            tblRequest.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 300F));
+            tblRequest.RowCount = 2;
+            tblRequest.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            tblRequest.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            tblRequest.Controls.Add(lblRequestCaption, 0, 0);
+            tblRequest.SetColumnSpan(lblRequestCaption, 2);
+            tblRequest.Controls.Add(pnlRequestSubject, 0, 1);
+            tblRequest.Controls.Add(pnlRequestDue, 1, 1);
+            tblRequest.Name = "tblRequest";
+            tblRequest.TabIndex = 14;
+            //
+            // lblRequestCaption
+            //
+            lblRequestCaption.Anchor = AnchorStyles.Left;
+            lblRequestCaption.AutoSize = true;
+            lblRequestCaption.BackColor = Color.Transparent;
+            lblRequestCaption.Font = new Font("Segoe UI Variable Display", 11.25F, FontStyle.Bold);
+            lblRequestCaption.ForeColor = Color.FromArgb(43, 45, 66);
+            lblRequestCaption.Margin = new Padding(0, 0, 0, 8);
+            lblRequestCaption.Text = "Request";
+            lblRequestCaption.Name = "lblRequestCaption";
+            lblRequestCaption.TabIndex = 15;
+            //
+            // pnlRequestSubject
+            //
+            pnlRequestSubject.Dock = DockStyle.Fill;
+            pnlRequestSubject.BackColor = Color.Transparent;
+            pnlRequestSubject.Margin = new Padding(0, 0, 12, 0);
+            pnlRequestSubject.Controls.Add(txtRequestSubject);
+            pnlRequestSubject.Controls.Add(lblSubjectCaption);
+            pnlRequestSubject.Name = "pnlRequestSubject";
+            pnlRequestSubject.TabIndex = 16;
+            //
+            // txtRequestSubject
+            //
+            txtRequestSubject.Dock = DockStyle.Fill;
+            txtRequestSubject.Margin = new Padding(0, 0, 0, 0);
+            txtRequestSubject.MinimumSize = new Size(60, 50);
+            txtRequestSubject.PlaceholderText = "ex: Updated insurance details";
+            txtRequestSubject.Size = new Size(240, 50);
+            txtRequestSubject.Name = "txtRequestSubject";
+            txtRequestSubject.TabIndex = 17;
+            //
+            // lblSubjectCaption
+            //
+            lblSubjectCaption.Dock = DockStyle.Top;
+            lblSubjectCaption.BackColor = Color.Transparent;
+            lblSubjectCaption.Font = new Font("Segoe UI Variable Text", 9F, FontStyle.Bold);
+            lblSubjectCaption.ForeColor = Color.FromArgb(102, 106, 126);
+            lblSubjectCaption.Size = new Size(100, 22);
+            lblSubjectCaption.TextAlign = ContentAlignment.BottomLeft;
+            lblSubjectCaption.Text = "SUBJECT";
+            lblSubjectCaption.Name = "lblSubjectCaption";
+            lblSubjectCaption.TabIndex = 18;
+            //
+            // pnlRequestDue
+            //
+            pnlRequestDue.Dock = DockStyle.Fill;
+            pnlRequestDue.BackColor = Color.Transparent;
+            pnlRequestDue.Margin = new Padding(0, 0, 0, 0);
+            pnlRequestDue.Controls.Add(hostRequestDue);
+            pnlRequestDue.Controls.Add(lblDueCaption);
+            pnlRequestDue.Name = "pnlRequestDue";
+            pnlRequestDue.TabIndex = 19;
+            //
+            // hostRequestDue
+            //
+            hostRequestDue.Dock = DockStyle.Fill;
+            hostRequestDue.BackColor = Color.Transparent;
+            hostRequestDue.BorderColor = Color.FromArgb(236, 229, 220);
+            hostRequestDue.CardColor = Color.FromArgb(250, 247, 242);
+            hostRequestDue.Margin = new Padding(4, 4, 4, 4);
+            hostRequestDue.Padding = new Padding(14, 11, 12, 0);
+            hostRequestDue.Radius = 11;
+            hostRequestDue.Shadow = false;
+            hostRequestDue.Size = new Size(240, 50);
+            hostRequestDue.MinimumSize = new Size(60, 50);
+            hostRequestDue.Controls.Add(dtpRequestDue);
+            hostRequestDue.Name = "hostRequestDue";
+            hostRequestDue.TabIndex = 20;
+            //
+            // dtpRequestDue
+            //
+            dtpRequestDue.Dock = DockStyle.Top;
+            dtpRequestDue.Font = new Font("Segoe UI Variable Text", 10.5F);
+            dtpRequestDue.Format = DateTimePickerFormat.Short;
+            dtpRequestDue.Name = "dtpRequestDue";
+            dtpRequestDue.TabIndex = 21;
+            //
+            // lblDueCaption
+            //
+            lblDueCaption.Dock = DockStyle.Top;
+            lblDueCaption.BackColor = Color.Transparent;
+            lblDueCaption.Font = new Font("Segoe UI Variable Text", 9F, FontStyle.Bold);
+            lblDueCaption.ForeColor = Color.FromArgb(102, 106, 126);
+            lblDueCaption.Size = new Size(100, 22);
+            lblDueCaption.TextAlign = ContentAlignment.BottomLeft;
+            lblDueCaption.Text = "REQUEST DUE";
+            lblDueCaption.Name = "lblDueCaption";
+            lblDueCaption.TabIndex = 22;
+            //
+            // noticeRequestInfo
+            //
+            noticeRequestInfo.Dock = DockStyle.Top;
+            noticeRequestInfo.IconGlyph = "";
+            noticeRequestInfo.Message = "The request is emailed to the user and stays on their home page until they answer it.";
+            noticeRequestInfo.Margin = new Padding(0, 0, 0, 0);
+            noticeRequestInfo.Size = new Size(980, 86);
+            noticeRequestInfo.Name = "noticeRequestInfo";
+            noticeRequestInfo.TabIndex = 70;
+            //
+            // pnlSpacer
+            //
+            pnlSpacer.Dock = DockStyle.Fill;
+            pnlSpacer.BackColor = Color.Transparent;
+            pnlSpacer.Margin = new Padding(0, 0, 0, 0);
+            pnlSpacer.Controls.Add(noticeRequestInfo);
+            pnlSpacer.Name = "pnlSpacer";
+            pnlSpacer.TabIndex = 23;
+            //
+            // pnlDividerBottom
+            //
+            pnlDividerBottom.Dock = DockStyle.Fill;
+            pnlDividerBottom.BackColor = Color.FromArgb(236, 229, 220);
+            pnlDividerBottom.Margin = new Padding(0, 0, 0, 0);
+            pnlDividerBottom.Size = new Size(100, 1);
+            pnlDividerBottom.Name = "pnlDividerBottom";
+            pnlDividerBottom.TabIndex = 24;
+            //
+            // flowFooterButtons
+            //
+            flowFooterButtons.Dock = DockStyle.Fill;
+            flowFooterButtons.BackColor = Color.Transparent;
+            flowFooterButtons.FlowDirection = FlowDirection.RightToLeft;
+            flowFooterButtons.Margin = new Padding(0, 0, 0, 0);
+            flowFooterButtons.WrapContents = false;
+            flowFooterButtons.Controls.Add(btnSendRequest);
+            flowFooterButtons.Controls.Add(btnRequestCancel);
+            flowFooterButtons.Name = "flowFooterButtons";
+            flowFooterButtons.TabIndex = 25;
+            //
+            // btnSendRequest
+            //
+            btnSendRequest.Font = new Font("Segoe UI Variable Text", 10.5F, FontStyle.Bold);
+            btnSendRequest.Margin = new Padding(8, 10, 6, 0);
+            btnSendRequest.Size = new Size(160, 44);
+            btnSendRequest.Text = "Send request";
+            btnSendRequest.Name = "btnSendRequest";
+            btnSendRequest.TabIndex = 26;
+            //
+            // btnRequestCancel
+            //
+            btnRequestCancel.Font = new Font("Segoe UI Variable Text", 10.5F, FontStyle.Bold);
+            btnRequestCancel.Margin = new Padding(8, 10, 6, 0);
+            btnRequestCancel.Size = new Size(110, 44);
+            btnRequestCancel.Text = "Cancel";
+            btnRequestCancel.Variant = ButtonVariant.Ghost;
+            btnRequestCancel.Name = "btnRequestCancel";
+            btnRequestCancel.TabIndex = 27;
+            //
             // AdminRequestInformationUpdateView
-            // 
+            //
             AutoScaleMode = AutoScaleMode.Inherit;
-            BackColor = Color.FromArgb(243, 246, 249);
-            Controls.Add(btnSendRequest);
-            Controls.Add(btnRequestCancel);
-            Controls.Add(dtpRequestDue);
-            Controls.Add(identityBlockTarget);
-            Controls.Add(btnSearch);
-            Controls.Add(txtRequestSubject);
-            Controls.Add(txtNationalId);
-            Controls.Add(lblRequestCaption);
-            Controls.Add(lblDueCaption);
-            Controls.Add(lblSubjectCaption);
-            Controls.Add(lblAdminNationalId);
-            Controls.Add(lblAdminFindCaption);
-            Controls.Add(pnlDividerBottom);
-            Controls.Add(pnldivider);
-            Controls.Add(lblPageSubTitle);
-            Controls.Add(lblPageTitle);
+            AutoScroll = true;
+            BackColor = Color.FromArgb(250, 247, 242);
+            Size = new Size(1324, 808);
+            Controls.Add(tblRoot);
             Name = "AdminRequestInformationUpdateView";
-            Size = new Size(1512, 712);
+            tblRoot.ResumeLayout(false);
+            tblHeader.ResumeLayout(false);
+            flowHeader.ResumeLayout(false);
+            cardFind.ResumeLayout(false);
+            tblFind.ResumeLayout(false);
+            cardRequest.ResumeLayout(false);
+            tblRequest.ResumeLayout(false);
+            pnlRequestSubject.ResumeLayout(false);
+            pnlRequestDue.ResumeLayout(false);
+            hostRequestDue.ResumeLayout(false);
+            flowFooterButtons.ResumeLayout(false);
+            tblRoot.PerformLayout();
+            tblHeader.PerformLayout();
+            flowHeader.PerformLayout();
+            cardFind.PerformLayout();
+            tblFind.PerformLayout();
+            cardRequest.PerformLayout();
+            tblRequest.PerformLayout();
+            pnlRequestSubject.PerformLayout();
+            pnlRequestDue.PerformLayout();
+            hostRequestDue.PerformLayout();
+            flowFooterButtons.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
 
+        private TableLayoutPanel tblRoot;
+        private TableLayoutPanel tblHeader;
+        private FlowLayoutPanel flowHeader;
         private Label lblPageTitle;
+        private Label lblPageSubTitle;
         private Panel pnldivider;
+        private CardPanel cardFind;
+        private TableLayoutPanel tblFind;
         private Label lblAdminFindCaption;
         private Label lblAdminNationalId;
-        private TextBox txtNationalId;
-        private Button btnSearch;
+        private RoundedInput txtNationalId;
+        private ModernButton btnSearch;
         private IdentityBlockView identityBlockTarget;
+        private CardPanel cardRequest;
+        private TableLayoutPanel tblRequest;
         private Label lblRequestCaption;
-        private TextBox txtRequestSubject;
+        private Panel pnlRequestSubject;
+        private RoundedInput txtRequestSubject;
         private Label lblSubjectCaption;
+        private Panel pnlRequestDue;
+        private CardPanel hostRequestDue;
         private DateTimePicker dtpRequestDue;
         private Label lblDueCaption;
+        private Panel pnlSpacer;
         private Panel pnlDividerBottom;
-        private Button btnSendRequest;
-        private Button btnRequestCancel;
-        private Label lblPageSubTitle;
+        private FlowLayoutPanel flowFooterButtons;
+        private ModernButton btnSendRequest;
+        private ModernButton btnRequestCancel;
+        private NoticeCard noticeRequestInfo;
     }
 }

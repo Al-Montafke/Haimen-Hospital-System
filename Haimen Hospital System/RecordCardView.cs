@@ -22,6 +22,9 @@ namespace Haimen_Hospital_System
         public RecordCardView()
         {
             InitializeComponent();
+            Theme.Apply(this);
+            // A Segoe Fluent folder in the accent colour instead of the heavy black PNG
+            picFolderIcon.Image = Theme.GlyphImage("", Theme.Accent);
         }
 
         [Category("Data")]

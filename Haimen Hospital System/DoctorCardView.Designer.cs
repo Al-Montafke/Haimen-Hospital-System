@@ -2,12 +2,12 @@
 {
     partial class DoctorCardView
     {
-        /// <summary> 
+        /// <summary>
         /// Required designer variable.
         /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary> 
+        /// <summary>
         /// Clean up any resources being used.
         /// </summary>
         /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
@@ -22,85 +22,115 @@
 
         #region Component Designer generated code
 
-        /// <summary> 
-        /// Required method for Designer support - do not modify 
+        /// <summary>
+        /// Required method for Designer support - do not modify
         /// the contents of this method with the code editor.
         /// </summary>
         private void InitializeComponent()
         {
-            picDoctor = new PictureBox();
-            lblDoctorName = new Label();
+            cardRoot = new CardPanel();
+            btnChooseDoctor = new ModernButton();
+            lblRoom = new ChipLabel();
             lblProfession = new Label();
-            lblRoom = new Label();
-            btnChooseDoctor = new Button();
-            ((System.ComponentModel.ISupportInitialize)picDoctor).BeginInit();
+            lblDoctorName = new Label();
+            picDoctor = new RoundPicture();
+            cardRoot.SuspendLayout();
             SuspendLayout();
-            // 
+            //
+            // cardRoot
+            //
+            cardRoot.BackColor = Color.White;
+            cardRoot.Controls.Add(btnChooseDoctor);
+            cardRoot.Controls.Add(lblRoom);
+            cardRoot.Controls.Add(lblProfession);
+            cardRoot.Controls.Add(lblDoctorName);
+            cardRoot.Controls.Add(picDoctor);
+            cardRoot.Dock = DockStyle.Fill;
+            cardRoot.HoverLift = true;
+            cardRoot.Location = new Point(0, 0);
+            cardRoot.Name = "cardRoot";
+            cardRoot.Size = new Size(494, 94);
+            cardRoot.TabIndex = 0;
+            //
+            // btnChooseDoctor
+            //
+            btnChooseDoctor.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnChooseDoctor.Font = new Font("Segoe UI Variable Text", 9.75F, FontStyle.Bold);
+            btnChooseDoctor.Location = new Point(380, 26);
+            btnChooseDoctor.Name = "btnChooseDoctor";
+            btnChooseDoctor.Size = new Size(88, 36);
+            btnChooseDoctor.TabIndex = 4;
+            btnChooseDoctor.Text = "Select";
+            //
+            // lblRoom
+            //
+            lblRoom.AutoSize = true;
+            lblRoom.BackColor = Color.Transparent;
+            lblRoom.Font = new Font("Segoe UI Variable Text", 9F, FontStyle.Bold);
+            lblRoom.Location = new Point(96, 55);
+            lblRoom.Name = "lblRoom";
+            lblRoom.ShowDot = false;
+            lblRoom.Size = new Size(54, 25);
+            lblRoom.TabIndex = 3;
+            lblRoom.Text = "R301";
+            lblRoom.Tone = ChipTone.Muted;
+            //
+            // lblProfession
+            //
+            lblProfession.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            lblProfession.AutoEllipsis = true;
+            lblProfession.BackColor = Color.Transparent;
+            lblProfession.Font = new Font("Segoe UI Variable Text", 10F);
+            lblProfession.ForeColor = Color.FromArgb(102, 106, 126);
+            lblProfession.Location = new Point(96, 32);
+            lblProfession.Name = "lblProfession";
+            lblProfession.Size = new Size(260, 20);
+            lblProfession.TabIndex = 2;
+            lblProfession.Text = "Surgeon";
+            //
+            // lblDoctorName
+            //
+            lblDoctorName.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            lblDoctorName.AutoEllipsis = true;
+            lblDoctorName.BackColor = Color.Transparent;
+            lblDoctorName.Font = new Font("Segoe UI Variable Text", 11F, FontStyle.Bold);
+            lblDoctorName.ForeColor = Color.FromArgb(43, 45, 66);
+            lblDoctorName.Location = new Point(96, 9);
+            lblDoctorName.Name = "lblDoctorName";
+            lblDoctorName.Size = new Size(260, 24);
+            lblDoctorName.TabIndex = 1;
+            lblDoctorName.Text = "Drake Remoray";
+            //
             // picDoctor
-            // 
-            picDoctor.Location = new Point(8, 8);
+            //
+            picDoctor.BackColor = Color.Transparent;
+            picDoctor.Location = new Point(24, 14);
             picDoctor.Name = "picDoctor";
-            picDoctor.Size = new Size(64, 78);
-            picDoctor.SizeMode = PictureBoxSizeMode.Zoom;
+            picDoctor.Size = new Size(60, 60);
             picDoctor.TabIndex = 0;
             picDoctor.TabStop = false;
-            // 
-            // lblDoctorName
-            // 
-            lblDoctorName.Font = new Font("Segoe UI Semibold", 10.5F, FontStyle.Bold);
-            lblDoctorName.Location = new Point(80, 10);
-            lblDoctorName.Name = "lblDoctorName";
-            lblDoctorName.Size = new Size(290, 22);
-            lblDoctorName.TabIndex = 1;
-            // 
-            // lblProfession
-            // 
-            lblProfession.Font = new Font("Segoe UI", 10.5F);
-            lblProfession.Location = new Point(80, 36);
-            lblProfession.Name = "lblProfession";
-            lblProfession.Size = new Size(290, 19);
-            lblProfession.TabIndex = 1;
-            // 
-            // lblRoom
-            // 
-            lblRoom.Font = new Font("Segoe UI", 10.5F);
-            lblRoom.Location = new Point(80, 60);
-            lblRoom.Name = "lblRoom";
-            lblRoom.Size = new Size(290, 19);
-            lblRoom.TabIndex = 1;
-            // 
-            // btnChooseDoctor
-            // 
-            btnChooseDoctor.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnChooseDoctor.Location = new Point(386, 28);
-            btnChooseDoctor.Name = "btnChooseDoctor";
-            btnChooseDoctor.Size = new Size(96, 34);
-            btnChooseDoctor.TabIndex = 2;
-            btnChooseDoctor.Text = "Select";
-            btnChooseDoctor.UseVisualStyleBackColor = true;
-            // 
+            //
             // DoctorCardView
-            // 
-            AutoScaleMode = AutoScaleMode.Inherit;
-            BackColor = Color.White;
-            BorderStyle = BorderStyle.FixedSingle;
-            Controls.Add(btnChooseDoctor);
-            Controls.Add(lblProfession);
-            Controls.Add(lblRoom);
-            Controls.Add(lblDoctorName);
-            Controls.Add(picDoctor);
+            //
+            AutoScaleDimensions = new SizeF(96F, 96F);
+            AutoScaleMode = AutoScaleMode.Dpi;
+            BackColor = Color.Transparent;
+            Controls.Add(cardRoot);
+            Font = new Font("Segoe UI Variable Text", 9F);
             Name = "DoctorCardView";
             Size = new Size(494, 94);
-            ((System.ComponentModel.ISupportInitialize)picDoctor).EndInit();
+            cardRoot.ResumeLayout(false);
+            cardRoot.PerformLayout();
             ResumeLayout(false);
         }
 
         #endregion
 
-        private PictureBox picDoctor;
-        private Label lblDoctorName;
+        private CardPanel cardRoot;
+        private ModernButton btnChooseDoctor;
+        private ChipLabel lblRoom;
         private Label lblProfession;
-        private Label lblRoom;
-        private Button btnChooseDoctor;
+        private Label lblDoctorName;
+        private RoundPicture picDoctor;
     }
 }

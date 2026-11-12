@@ -14,6 +14,9 @@ namespace Haimen_Hospital_System
         public DoctorCardView()
         {
             InitializeComponent();
+            Theme.Apply(this);
+            // A new card starts with a real photo; the lists assign each doctor's own
+            picDoctor.Image = Properties.Resources.Drake_Remoray;
         }
 
         private string _doctorName = "Drake Remoray";

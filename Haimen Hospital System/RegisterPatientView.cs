@@ -13,6 +13,11 @@ namespace Haimen_Hospital_System
         public RegisterPatientView()
         {
             InitializeComponent();
+            Theme.Apply(this);
+            // Icons (kept out of the designer file on purpose)
+            txtNationalId.IconGlyph = Theme.Glyph.Contact;
+            txtEmail.IconGlyph = Theme.Glyph.Mail;
+            btnRegisterConfirm.IconGlyph = Theme.Glyph.Add;
         }
     }
 }

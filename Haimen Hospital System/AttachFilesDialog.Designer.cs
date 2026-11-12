@@ -28,258 +28,435 @@
         /// </summary>
         private void InitializeComponent()
         {
+            tblRoot = new TableLayoutPanel();
+            flowDialogHeader = new FlowLayoutPanel();
             lblAttachTitle = new Label();
-            pnlAttachBottomDivider = new Panel();
+            lblAttachSub = new Label();
             pnlAttachTopDivider = new Panel();
+            tblFile = new TableLayoutPanel();
             lblFileCaption = new Label();
-            txtFilePath = new TextBox();
+            txtFilePath = new RoundedInput();
+            btnBrowse = new ModernButton();
+            pnlFileName = new Panel();
+            txtFileName = new RoundedInput();
             lblNameCaption = new Label();
-            txtFileName = new TextBox();
+            tblFormatSize = new TableLayoutPanel();
+            pnlFileFormat = new Panel();
+            txtFileFormat = new RoundedInput();
             lblFormatCaption = new Label();
-            txtFileFormat = new TextBox();
+            pnlFileSize = new Panel();
+            txtFileSize = new RoundedInput();
             lblSizeCaption = new Label();
-            txtFileSize = new TextBox();
-            lblFileDescCaption = new Label();
+            pnlFileDescription = new Panel();
+            hostFileDescription = new CardPanel();
             txtFileDescription = new TextBox();
-            btnAttachConfirm = new Button();
-            btnAttachCancel = new Button();
-            btnBrowse = new Button();
+            lblFileDescCaption = new Label();
+            pnlAttachBottomDivider = new Panel();
+            flowDialogButtons = new FlowLayoutPanel();
+            btnAttachConfirm = new ModernButton();
+            btnAttachCancel = new ModernButton();
+            tblRoot.SuspendLayout();
+            flowDialogHeader.SuspendLayout();
+            tblFile.SuspendLayout();
+            pnlFileName.SuspendLayout();
+            tblFormatSize.SuspendLayout();
+            pnlFileFormat.SuspendLayout();
+            pnlFileSize.SuspendLayout();
+            pnlFileDescription.SuspendLayout();
+            hostFileDescription.SuspendLayout();
+            flowDialogButtons.SuspendLayout();
             SuspendLayout();
-            // 
+            //
+            // tblRoot
+            //
+            tblRoot.Dock = DockStyle.Fill;
+            tblRoot.BackColor = Color.White;
+            tblRoot.Margin = new Padding(0, 0, 0, 0);
+            tblRoot.Padding = new Padding(32, 26, 32, 20);
+            tblRoot.ColumnCount = 1;
+            tblRoot.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            tblRoot.RowCount = 8;
+            tblRoot.RowStyles.Add(new RowStyle(SizeType.Absolute, 72F));
+            tblRoot.RowStyles.Add(new RowStyle(SizeType.Absolute, 1F));
+            tblRoot.RowStyles.Add(new RowStyle(SizeType.Absolute, 78F));
+            tblRoot.RowStyles.Add(new RowStyle(SizeType.Absolute, 78F));
+            tblRoot.RowStyles.Add(new RowStyle(SizeType.Absolute, 78F));
+            tblRoot.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            tblRoot.RowStyles.Add(new RowStyle(SizeType.Absolute, 1F));
+            tblRoot.RowStyles.Add(new RowStyle(SizeType.Absolute, 56F));
+            tblRoot.Controls.Add(flowDialogHeader, 0, 0);
+            tblRoot.Controls.Add(pnlAttachTopDivider, 0, 1);
+            tblRoot.Controls.Add(tblFile, 0, 2);
+            tblRoot.Controls.Add(pnlFileName, 0, 3);
+            tblRoot.Controls.Add(tblFormatSize, 0, 4);
+            tblRoot.Controls.Add(pnlFileDescription, 0, 5);
+            tblRoot.Controls.Add(pnlAttachBottomDivider, 0, 6);
+            tblRoot.Controls.Add(flowDialogButtons, 0, 7);
+            tblRoot.Name = "tblRoot";
+            tblRoot.TabIndex = 0;
+            //
+            // flowDialogHeader
+            //
+            flowDialogHeader.Dock = DockStyle.Fill;
+            flowDialogHeader.BackColor = Color.Transparent;
+            flowDialogHeader.FlowDirection = FlowDirection.TopDown;
+            flowDialogHeader.Margin = new Padding(0, 0, 0, 0);
+            flowDialogHeader.WrapContents = false;
+            flowDialogHeader.Controls.Add(lblAttachTitle);
+            flowDialogHeader.Controls.Add(lblAttachSub);
+            flowDialogHeader.Name = "flowDialogHeader";
+            flowDialogHeader.TabIndex = 1;
+            //
             // lblAttachTitle
-            // 
+            //
             lblAttachTitle.AutoSize = true;
-            lblAttachTitle.BackColor = Color.FromArgb(243, 246, 249);
-            lblAttachTitle.Font = new Font("Segoe UI", 21F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblAttachTitle.ForeColor = Color.FromArgb(31, 41, 51);
-            lblAttachTitle.Location = new Point(24, 16);
+            lblAttachTitle.BackColor = Color.Transparent;
+            lblAttachTitle.Font = new Font("Segoe UI Variable Display", 20F, FontStyle.Bold);
+            lblAttachTitle.ForeColor = Color.FromArgb(43, 45, 66);
+            lblAttachTitle.Margin = new Padding(-3, 0, 0, 2);
+            lblAttachTitle.Text = "Attach a file";
             lblAttachTitle.Name = "lblAttachTitle";
-            lblAttachTitle.Size = new Size(180, 38);
-            lblAttachTitle.TabIndex = 0;
-            lblAttachTitle.Text = "Attach a File";
-            // 
-            // pnlAttachBottomDivider
-            // 
-            pnlAttachBottomDivider.BackColor = Color.FromArgb(200, 209, 218);
-            pnlAttachBottomDivider.ForeColor = Color.White;
-            pnlAttachBottomDivider.Location = new Point(24, 326);
-            pnlAttachBottomDivider.Name = "pnlAttachBottomDivider";
-            pnlAttachBottomDivider.Size = new Size(512, 4);
-            pnlAttachBottomDivider.TabIndex = 19;
-            // 
+            lblAttachTitle.TabIndex = 2;
+            //
+            // lblAttachSub
+            //
+            lblAttachSub.AutoSize = true;
+            lblAttachSub.BackColor = Color.Transparent;
+            lblAttachSub.Font = new Font("Segoe UI Variable Text", 10.5F);
+            lblAttachSub.ForeColor = Color.FromArgb(102, 106, 126);
+            lblAttachSub.Margin = new Padding(0, 0, 0, 0);
+            lblAttachSub.Text = "Choose a file and add a short description.";
+            lblAttachSub.Name = "lblAttachSub";
+            lblAttachSub.TabIndex = 3;
+            //
             // pnlAttachTopDivider
-            // 
-            pnlAttachTopDivider.BackColor = Color.FromArgb(200, 209, 218);
-            pnlAttachTopDivider.ForeColor = Color.White;
-            pnlAttachTopDivider.Location = new Point(24, 60);
+            //
+            pnlAttachTopDivider.Dock = DockStyle.Fill;
+            pnlAttachTopDivider.BackColor = Color.FromArgb(236, 229, 220);
+            pnlAttachTopDivider.Margin = new Padding(0, 0, 0, 0);
+            pnlAttachTopDivider.Size = new Size(100, 1);
             pnlAttachTopDivider.Name = "pnlAttachTopDivider";
-            pnlAttachTopDivider.Size = new Size(512, 10);
-            pnlAttachTopDivider.TabIndex = 20;
-            // 
+            pnlAttachTopDivider.TabIndex = 4;
+            //
+            // tblFile
+            //
+            tblFile.Dock = DockStyle.Fill;
+            tblFile.BackColor = Color.Transparent;
+            tblFile.Margin = new Padding(0, 0, 0, 0);
+            tblFile.ColumnCount = 2;
+            tblFile.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            tblFile.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 120F));
+            tblFile.RowCount = 2;
+            tblFile.RowStyles.Add(new RowStyle(SizeType.Absolute, 22F));
+            tblFile.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            tblFile.Controls.Add(lblFileCaption, 0, 0);
+            tblFile.Controls.Add(txtFilePath, 0, 1);
+            tblFile.Controls.Add(btnBrowse, 1, 1);
+            tblFile.Name = "tblFile";
+            tblFile.TabIndex = 5;
+            //
             // lblFileCaption
-            // 
+            //
+            lblFileCaption.Anchor = AnchorStyles.Left;
             lblFileCaption.AutoSize = true;
-            lblFileCaption.Font = new Font("Segoe UI Semibold", 10.5F, FontStyle.Bold);
-            lblFileCaption.Location = new Point(24, 84);
+            lblFileCaption.BackColor = Color.Transparent;
+            lblFileCaption.Font = new Font("Segoe UI Variable Text", 9F, FontStyle.Bold);
+            lblFileCaption.ForeColor = Color.FromArgb(102, 106, 126);
+            lblFileCaption.Margin = new Padding(4, 0, 0, 0);
+            lblFileCaption.Text = "File";
             lblFileCaption.Name = "lblFileCaption";
-            lblFileCaption.Size = new Size(34, 19);
-            lblFileCaption.TabIndex = 21;
-            lblFileCaption.Text = "File:";
-            // 
+            lblFileCaption.TabIndex = 6;
+            //
             // txtFilePath
-            // 
-            txtFilePath.BorderStyle = BorderStyle.FixedSingle;
-            txtFilePath.Font = new Font("Segoe UI", 10.5F);
-            txtFilePath.Location = new Point(100, 80);
+            //
+            txtFilePath.Dock = DockStyle.Fill;
+            txtFilePath.Margin = new Padding(0, 0, 12, 0);
+            txtFilePath.MinimumSize = new Size(60, 50);
+            txtFilePath.PlaceholderText = "Choose a file to attach";
+            txtFilePath.Size = new Size(240, 50);
             txtFilePath.Name = "txtFilePath";
-            txtFilePath.Size = new Size(332, 26);
-            txtFilePath.TabIndex = 0;
-            // 
-            // lblNameCaption
-            // 
-            lblNameCaption.AutoSize = true;
-            lblNameCaption.Font = new Font("Segoe UI Semibold", 10.5F, FontStyle.Bold);
-            lblNameCaption.Location = new Point(24, 124);
-            lblNameCaption.Name = "lblNameCaption";
-            lblNameCaption.Size = new Size(49, 19);
-            lblNameCaption.TabIndex = 24;
-            lblNameCaption.Text = "Name:";
-            // 
+            txtFilePath.TabIndex = 7;
+            //
+            // btnBrowse
+            //
+            btnBrowse.Dock = DockStyle.Fill;
+            btnBrowse.Font = new Font("Segoe UI Variable Text", 10.5F, FontStyle.Bold);
+            btnBrowse.Margin = new Padding(0, 4, 0, 2);
+            btnBrowse.Size = new Size(110, 44);
+            btnBrowse.Text = "Browse...";
+            btnBrowse.Variant = ButtonVariant.Soft;
+            btnBrowse.Name = "btnBrowse";
+            btnBrowse.TabIndex = 8;
+            //
+            // pnlFileName
+            //
+            pnlFileName.Dock = DockStyle.Fill;
+            pnlFileName.BackColor = Color.Transparent;
+            pnlFileName.Margin = new Padding(0, 0, 0, 8);
+            pnlFileName.Controls.Add(txtFileName);
+            pnlFileName.Controls.Add(lblNameCaption);
+            pnlFileName.Name = "pnlFileName";
+            pnlFileName.TabIndex = 9;
+            //
             // txtFileName
-            // 
-            txtFileName.BorderStyle = BorderStyle.FixedSingle;
-            txtFileName.Font = new Font("Segoe UI", 10.5F);
-            txtFileName.Location = new Point(100, 120);
-            txtFileName.Name = "txtFileName";
+            //
+            txtFileName.Margin = new Padding(0, 0, 0, 0);
+            txtFileName.MinimumSize = new Size(60, 50);
             txtFileName.PlaceholderText = "P3423-26-0231.png";
             txtFileName.ReadOnly = true;
-            txtFileName.Size = new Size(436, 26);
-            txtFileName.TabIndex = 22;
-            txtFileName.TabStop = false;
-            // 
-            // lblFormatCaption
-            // 
-            lblFormatCaption.AutoSize = true;
-            lblFormatCaption.Font = new Font("Segoe UI Semibold", 10.5F, FontStyle.Bold);
-            lblFormatCaption.Location = new Point(24, 160);
-            lblFormatCaption.Name = "lblFormatCaption";
-            lblFormatCaption.Size = new Size(56, 19);
-            lblFormatCaption.TabIndex = 24;
-            lblFormatCaption.Text = "Format:";
-            // 
+            txtFileName.Size = new Size(240, 50);
+            txtFileName.Dock = DockStyle.Fill;
+            txtFileName.Name = "txtFileName";
+            txtFileName.TabIndex = 10;
+            //
+            // lblNameCaption
+            //
+            lblNameCaption.Dock = DockStyle.Top;
+            lblNameCaption.BackColor = Color.Transparent;
+            lblNameCaption.Font = new Font("Segoe UI Variable Text", 9F, FontStyle.Bold);
+            lblNameCaption.ForeColor = Color.FromArgb(102, 106, 126);
+            lblNameCaption.Size = new Size(100, 22);
+            lblNameCaption.TextAlign = ContentAlignment.BottomLeft;
+            lblNameCaption.Text = "Name";
+            lblNameCaption.Name = "lblNameCaption";
+            lblNameCaption.TabIndex = 11;
+            //
+            // tblFormatSize
+            //
+            tblFormatSize.Dock = DockStyle.Fill;
+            tblFormatSize.BackColor = Color.Transparent;
+            tblFormatSize.Margin = new Padding(0, 0, 0, 0);
+            tblFormatSize.ColumnCount = 2;
+            tblFormatSize.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            tblFormatSize.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            tblFormatSize.RowCount = 1;
+            tblFormatSize.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            tblFormatSize.Controls.Add(pnlFileFormat, 0, 0);
+            tblFormatSize.Controls.Add(pnlFileSize, 1, 0);
+            tblFormatSize.Name = "tblFormatSize";
+            tblFormatSize.TabIndex = 12;
+            //
+            // pnlFileFormat
+            //
+            pnlFileFormat.Dock = DockStyle.Fill;
+            pnlFileFormat.BackColor = Color.Transparent;
+            pnlFileFormat.Margin = new Padding(0, 0, 8, 8);
+            pnlFileFormat.Controls.Add(txtFileFormat);
+            pnlFileFormat.Controls.Add(lblFormatCaption);
+            pnlFileFormat.Name = "pnlFileFormat";
+            pnlFileFormat.TabIndex = 13;
+            //
             // txtFileFormat
-            // 
-            txtFileFormat.BorderStyle = BorderStyle.FixedSingle;
-            txtFileFormat.Font = new Font("Segoe UI", 10.5F);
-            txtFileFormat.Location = new Point(100, 156);
-            txtFileFormat.Name = "txtFileFormat";
+            //
+            txtFileFormat.Margin = new Padding(0, 0, 0, 0);
+            txtFileFormat.MinimumSize = new Size(60, 50);
             txtFileFormat.PlaceholderText = "PNG";
             txtFileFormat.ReadOnly = true;
-            txtFileFormat.Size = new Size(150, 26);
-            txtFileFormat.TabIndex = 22;
-            txtFileFormat.TabStop = false;
-            // 
-            // lblSizeCaption
-            // 
-            lblSizeCaption.AutoSize = true;
-            lblSizeCaption.Font = new Font("Segoe UI Semibold", 10.5F, FontStyle.Bold);
-            lblSizeCaption.Location = new Point(270, 160);
-            lblSizeCaption.Name = "lblSizeCaption";
-            lblSizeCaption.Size = new Size(38, 19);
-            lblSizeCaption.TabIndex = 24;
-            lblSizeCaption.Text = "Size:";
-            // 
+            txtFileFormat.Size = new Size(240, 50);
+            txtFileFormat.Dock = DockStyle.Fill;
+            txtFileFormat.Name = "txtFileFormat";
+            txtFileFormat.TabIndex = 14;
+            //
+            // lblFormatCaption
+            //
+            lblFormatCaption.Dock = DockStyle.Top;
+            lblFormatCaption.BackColor = Color.Transparent;
+            lblFormatCaption.Font = new Font("Segoe UI Variable Text", 9F, FontStyle.Bold);
+            lblFormatCaption.ForeColor = Color.FromArgb(102, 106, 126);
+            lblFormatCaption.Size = new Size(100, 22);
+            lblFormatCaption.TextAlign = ContentAlignment.BottomLeft;
+            lblFormatCaption.Text = "Format";
+            lblFormatCaption.Name = "lblFormatCaption";
+            lblFormatCaption.TabIndex = 15;
+            //
+            // pnlFileSize
+            //
+            pnlFileSize.Dock = DockStyle.Fill;
+            pnlFileSize.BackColor = Color.Transparent;
+            pnlFileSize.Margin = new Padding(8, 0, 0, 8);
+            pnlFileSize.Controls.Add(txtFileSize);
+            pnlFileSize.Controls.Add(lblSizeCaption);
+            pnlFileSize.Name = "pnlFileSize";
+            pnlFileSize.TabIndex = 16;
+            //
             // txtFileSize
-            // 
-            txtFileSize.BorderStyle = BorderStyle.FixedSingle;
-            txtFileSize.Font = new Font("Segoe UI", 10.5F);
-            txtFileSize.Location = new Point(320, 156);
-            txtFileSize.Name = "txtFileSize";
+            //
+            txtFileSize.Margin = new Padding(0, 0, 0, 0);
+            txtFileSize.MinimumSize = new Size(60, 50);
             txtFileSize.PlaceholderText = "24.1KB";
             txtFileSize.ReadOnly = true;
-            txtFileSize.Size = new Size(120, 26);
-            txtFileSize.TabIndex = 22;
-            txtFileSize.TabStop = false;
-            // 
-            // lblFileDescCaption
-            // 
-            lblFileDescCaption.AutoSize = true;
-            lblFileDescCaption.Font = new Font("Segoe UI Semibold", 10.5F, FontStyle.Bold);
-            lblFileDescCaption.Location = new Point(24, 196);
-            lblFileDescCaption.Name = "lblFileDescCaption";
-            lblFileDescCaption.Size = new Size(84, 19);
-            lblFileDescCaption.TabIndex = 24;
-            lblFileDescCaption.Text = "Description:";
-            // 
+            txtFileSize.Size = new Size(240, 50);
+            txtFileSize.Dock = DockStyle.Fill;
+            txtFileSize.Name = "txtFileSize";
+            txtFileSize.TabIndex = 17;
+            //
+            // lblSizeCaption
+            //
+            lblSizeCaption.Dock = DockStyle.Top;
+            lblSizeCaption.BackColor = Color.Transparent;
+            lblSizeCaption.Font = new Font("Segoe UI Variable Text", 9F, FontStyle.Bold);
+            lblSizeCaption.ForeColor = Color.FromArgb(102, 106, 126);
+            lblSizeCaption.Size = new Size(100, 22);
+            lblSizeCaption.TextAlign = ContentAlignment.BottomLeft;
+            lblSizeCaption.Text = "Size";
+            lblSizeCaption.Name = "lblSizeCaption";
+            lblSizeCaption.TabIndex = 18;
+            //
+            // pnlFileDescription
+            //
+            pnlFileDescription.Dock = DockStyle.Fill;
+            pnlFileDescription.BackColor = Color.Transparent;
+            pnlFileDescription.Margin = new Padding(0, 0, 0, 0);
+            pnlFileDescription.Controls.Add(hostFileDescription);
+            pnlFileDescription.Controls.Add(lblFileDescCaption);
+            pnlFileDescription.Name = "pnlFileDescription";
+            pnlFileDescription.TabIndex = 19;
+            //
+            // hostFileDescription
+            //
+            hostFileDescription.BackColor = Color.Transparent;
+            hostFileDescription.BorderColor = Color.FromArgb(236, 229, 220);
+            hostFileDescription.CardColor = Color.FromArgb(250, 247, 242);
+            hostFileDescription.Margin = new Padding(4, 4, 4, 4);
+            hostFileDescription.Padding = new Padding(14, 10, 10, 10);
+            hostFileDescription.Radius = 11;
+            hostFileDescription.Shadow = false;
+            hostFileDescription.Dock = DockStyle.Fill;
+            hostFileDescription.Controls.Add(txtFileDescription);
+            hostFileDescription.Name = "hostFileDescription";
+            hostFileDescription.TabIndex = 20;
+            //
             // txtFileDescription
-            // 
-            txtFileDescription.BorderStyle = BorderStyle.FixedSingle;
-            txtFileDescription.Font = new Font("Segoe UI", 10.5F);
-            txtFileDescription.Location = new Point(24, 220);
+            //
+            txtFileDescription.BackColor = Color.FromArgb(250, 247, 242);
+            txtFileDescription.BorderStyle = BorderStyle.None;
+            txtFileDescription.Dock = DockStyle.Fill;
+            txtFileDescription.Font = new Font("Segoe UI Variable Text", 10.5F);
+            txtFileDescription.ForeColor = Color.FromArgb(43, 45, 66);
             txtFileDescription.Multiline = true;
+            txtFileDescription.PlaceholderText = "What is in this file?";
             txtFileDescription.Name = "txtFileDescription";
-            txtFileDescription.Size = new Size(512, 90);
-            txtFileDescription.TabIndex = 2;
-            // 
+            txtFileDescription.TabIndex = 21;
+            //
+            // lblFileDescCaption
+            //
+            lblFileDescCaption.Dock = DockStyle.Top;
+            lblFileDescCaption.BackColor = Color.Transparent;
+            lblFileDescCaption.Font = new Font("Segoe UI Variable Text", 9F, FontStyle.Bold);
+            lblFileDescCaption.ForeColor = Color.FromArgb(102, 106, 126);
+            lblFileDescCaption.Size = new Size(100, 22);
+            lblFileDescCaption.TextAlign = ContentAlignment.BottomLeft;
+            lblFileDescCaption.Text = "Description";
+            lblFileDescCaption.Name = "lblFileDescCaption";
+            lblFileDescCaption.TabIndex = 22;
+            //
+            // pnlAttachBottomDivider
+            //
+            pnlAttachBottomDivider.Dock = DockStyle.Fill;
+            pnlAttachBottomDivider.BackColor = Color.FromArgb(236, 229, 220);
+            pnlAttachBottomDivider.Margin = new Padding(0, 0, 0, 0);
+            pnlAttachBottomDivider.Size = new Size(100, 1);
+            pnlAttachBottomDivider.Name = "pnlAttachBottomDivider";
+            pnlAttachBottomDivider.TabIndex = 23;
+            //
+            // flowDialogButtons
+            //
+            flowDialogButtons.Dock = DockStyle.Fill;
+            flowDialogButtons.BackColor = Color.Transparent;
+            flowDialogButtons.FlowDirection = FlowDirection.RightToLeft;
+            flowDialogButtons.Margin = new Padding(0, 0, 0, 0);
+            flowDialogButtons.WrapContents = false;
+            flowDialogButtons.Controls.Add(btnAttachConfirm);
+            flowDialogButtons.Controls.Add(btnAttachCancel);
+            flowDialogButtons.Name = "flowDialogButtons";
+            flowDialogButtons.TabIndex = 24;
+            //
             // btnAttachConfirm
-            // 
-            btnAttachConfirm.BackColor = Color.FromArgb(15, 108, 189);
-            btnAttachConfirm.FlatAppearance.BorderSize = 0;
-            btnAttachConfirm.FlatAppearance.MouseDownBackColor = Color.FromArgb(11, 83, 148);
-            btnAttachConfirm.FlatAppearance.MouseOverBackColor = Color.FromArgb(9, 68, 120);
-            btnAttachConfirm.FlatStyle = FlatStyle.Flat;
-            btnAttachConfirm.Font = new Font("Segoe UI Semibold", 10.5F, FontStyle.Bold);
-            btnAttachConfirm.ForeColor = Color.White;
-            btnAttachConfirm.Location = new Point(416, 338);
+            //
+            btnAttachConfirm.Font = new Font("Segoe UI Variable Text", 10.5F, FontStyle.Bold);
+            btnAttachConfirm.Size = new Size(150, 44);
+            btnAttachConfirm.Text = "Attach file";
+            btnAttachConfirm.Margin = new Padding(8, 10, 0, 0);
             btnAttachConfirm.Name = "btnAttachConfirm";
-            btnAttachConfirm.Size = new Size(120, 37);
-            btnAttachConfirm.TabIndex = 3;
-            btnAttachConfirm.Text = "Attach File";
-            btnAttachConfirm.UseVisualStyleBackColor = false;
-            // 
+            btnAttachConfirm.TabIndex = 25;
+            //
             // btnAttachCancel
-            // 
-            btnAttachCancel.BackColor = Color.White;
-            btnAttachCancel.FlatAppearance.BorderColor = Color.FromArgb(123, 135, 148);
-            btnAttachCancel.FlatAppearance.MouseDownBackColor = Color.FromArgb(11, 83, 148);
-            btnAttachCancel.FlatAppearance.MouseOverBackColor = Color.FromArgb(228, 235, 242);
-            btnAttachCancel.FlatStyle = FlatStyle.Flat;
-            btnAttachCancel.Font = new Font("Segoe UI Semibold", 10.5F, FontStyle.Bold);
-            btnAttachCancel.ForeColor = Color.FromArgb(31, 41, 51);
-            btnAttachCancel.Location = new Point(300, 338);
-            btnAttachCancel.Name = "btnAttachCancel";
-            btnAttachCancel.Size = new Size(104, 37);
-            btnAttachCancel.TabIndex = 4;
+            //
+            btnAttachCancel.Font = new Font("Segoe UI Variable Text", 10.5F, FontStyle.Bold);
+            btnAttachCancel.Size = new Size(110, 44);
             btnAttachCancel.Text = "Cancel";
-            btnAttachCancel.UseVisualStyleBackColor = false;
-            // 
-            // btnBrowse
-            // 
-            btnBrowse.BackColor = Color.White;
-            btnBrowse.FlatAppearance.BorderColor = Color.FromArgb(123, 135, 148);
-            btnBrowse.FlatAppearance.MouseDownBackColor = Color.FromArgb(11, 83, 148);
-            btnBrowse.FlatAppearance.MouseOverBackColor = Color.FromArgb(228, 235, 242);
-            btnBrowse.FlatStyle = FlatStyle.Flat;
-            btnBrowse.Font = new Font("Segoe UI Semibold", 10.5F, FontStyle.Bold);
-            btnBrowse.ForeColor = Color.FromArgb(31, 41, 51);
-            btnBrowse.Location = new Point(440, 78);
-            btnBrowse.Name = "btnBrowse";
-            btnBrowse.Size = new Size(96, 30);
-            btnBrowse.TabIndex = 1;
-            btnBrowse.Text = "Browse...";
-            btnBrowse.UseVisualStyleBackColor = false;
-            // 
+            btnAttachCancel.Variant = ButtonVariant.Ghost;
+            btnAttachCancel.Margin = new Padding(8, 10, 0, 0);
+            btnAttachCancel.Name = "btnAttachCancel";
+            btnAttachCancel.TabIndex = 26;
+            //
             // AttachFilesDialog
-            // 
-            AcceptButton = btnAttachConfirm;
+            //
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(243, 246, 249);
+            BackColor = Color.White;
+            AcceptButton = btnAttachConfirm;
             CancelButton = btnAttachCancel;
-            ClientSize = new Size(560, 399);
-            Controls.Add(btnBrowse);
-            Controls.Add(btnAttachConfirm);
-            Controls.Add(btnAttachCancel);
-            Controls.Add(lblSizeCaption);
-            Controls.Add(lblFileDescCaption);
-            Controls.Add(lblFormatCaption);
-            Controls.Add(lblNameCaption);
-            Controls.Add(txtFileDescription);
-            Controls.Add(txtFileSize);
-            Controls.Add(txtFileFormat);
-            Controls.Add(txtFileName);
-            Controls.Add(txtFilePath);
-            Controls.Add(lblFileCaption);
-            Controls.Add(pnlAttachBottomDivider);
-            Controls.Add(pnlAttachTopDivider);
-            Controls.Add(lblAttachTitle);
+            ClientSize = new Size(560, 618);
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
             MinimizeBox = false;
-            Name = "AttachFilesDialog";
             StartPosition = FormStartPosition.CenterParent;
             Text = "Attach Files";
+            Controls.Add(tblRoot);
+            Name = "AttachFilesDialog";
+            tblRoot.ResumeLayout(false);
+            flowDialogHeader.ResumeLayout(false);
+            tblFile.ResumeLayout(false);
+            pnlFileName.ResumeLayout(false);
+            tblFormatSize.ResumeLayout(false);
+            pnlFileFormat.ResumeLayout(false);
+            pnlFileSize.ResumeLayout(false);
+            pnlFileDescription.ResumeLayout(false);
+            hostFileDescription.ResumeLayout(false);
+            flowDialogButtons.ResumeLayout(false);
+            tblRoot.PerformLayout();
+            flowDialogHeader.PerformLayout();
+            tblFile.PerformLayout();
+            pnlFileName.PerformLayout();
+            tblFormatSize.PerformLayout();
+            pnlFileFormat.PerformLayout();
+            pnlFileSize.PerformLayout();
+            pnlFileDescription.PerformLayout();
+            hostFileDescription.PerformLayout();
+            flowDialogButtons.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
 
+        private TableLayoutPanel tblRoot;
+        private FlowLayoutPanel flowDialogHeader;
         private Label lblAttachTitle;
-        private Panel pnlAttachBottomDivider;
+        private Label lblAttachSub;
         private Panel pnlAttachTopDivider;
+        private TableLayoutPanel tblFile;
         private Label lblFileCaption;
-        private TextBox txtFilePath;
+        private RoundedInput txtFilePath;
+        private ModernButton btnBrowse;
+        private Panel pnlFileName;
+        private RoundedInput txtFileName;
         private Label lblNameCaption;
-        private TextBox txtFileName;
+        private TableLayoutPanel tblFormatSize;
+        private Panel pnlFileFormat;
+        private RoundedInput txtFileFormat;
         private Label lblFormatCaption;
-        private TextBox txtFileFormat;
+        private Panel pnlFileSize;
+        private RoundedInput txtFileSize;
         private Label lblSizeCaption;
-        private TextBox txtFileSize;
-        private Label lblFileDescCaption;
+        private Panel pnlFileDescription;
+        private CardPanel hostFileDescription;
         private TextBox txtFileDescription;
-        private Button btnAttachConfirm;
-        private Button btnAttachCancel;
-        private Button btnBrowse;
+        private Label lblFileDescCaption;
+        private Panel pnlAttachBottomDivider;
+        private FlowLayoutPanel flowDialogButtons;
+        private ModernButton btnAttachConfirm;
+        private ModernButton btnAttachCancel;
     }
 }
