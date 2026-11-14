@@ -45,7 +45,9 @@ namespace Haimen_Hospital_System
             public const string Home = "", Calendar = "", Document = "", Clock = "",
                 Bug = "", People = "", Contact = "", Add = "", Search = "",
                 SignOut = "", Mail = "", Lock = "", Warning = "", Edit = "",
-                Check = "", Contact2 = "", Info = "";
+                Check = "", Contact2 = "", Info = "", Health = "", Refresh = "", Back = "", Globe = "", Blocked = "",
+                ErrorBadge = "", WifiOff = "", Key = "", Drive = "", Library = "", IdCard = "",
+                ChevronDown = "", ChevronUp = "";
         }
 
         private static string Pick(string wanted, string fallback)

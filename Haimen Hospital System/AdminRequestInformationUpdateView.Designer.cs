@@ -28,6 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
+            errorProvider = new ErrorProvider(components);
+            ((System.ComponentModel.ISupportInitialize)errorProvider).BeginInit();
             tblRoot = new TableLayoutPanel();
             tblHeader = new TableLayoutPanel();
             flowHeader = new FlowLayoutPanel();
@@ -212,7 +215,7 @@
             txtNationalId.Dock = DockStyle.Fill;
             txtNationalId.Margin = new Padding(0, 0, 12, 0);
             txtNationalId.MinimumSize = new Size(60, 50);
-            txtNationalId.PlaceholderText = "ex: 241-21443553423-11212-44";
+            txtNationalId.PlaceholderText = "ex: 1985-0819-4417";
             txtNationalId.Size = new Size(240, 50);
             txtNationalId.Name = "txtNationalId";
             txtNationalId.TabIndex = 10;
@@ -445,6 +448,18 @@
             flowFooterButtons.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
+            //
+            // errorProvider
+            //
+            errorProvider.BlinkStyle = ErrorBlinkStyle.NeverBlink;
+            errorProvider.ContainerControl = this;
+            errorProvider.SetIconAlignment(txtNationalId, ErrorIconAlignment.MiddleRight);
+            errorProvider.SetIconPadding(txtNationalId, -32);
+            errorProvider.SetIconAlignment(txtRequestSubject, ErrorIconAlignment.MiddleRight);
+            errorProvider.SetIconPadding(txtRequestSubject, -32);
+            errorProvider.SetIconAlignment(dtpRequestDue, ErrorIconAlignment.MiddleRight);
+            errorProvider.SetIconPadding(dtpRequestDue, -50);
+            ((System.ComponentModel.ISupportInitialize)errorProvider).EndInit();
         }
 
         #endregion
@@ -478,5 +493,6 @@
         private ModernButton btnSendRequest;
         private ModernButton btnRequestCancel;
         private NoticeCard noticeRequestInfo;
+        private ErrorProvider errorProvider;
     }
 }

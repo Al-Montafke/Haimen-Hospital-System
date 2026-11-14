@@ -28,6 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
+            errorProvider = new ErrorProvider(components);
+            ((System.ComponentModel.ISupportInitialize)errorProvider).BeginInit();
             gradBrand = new GradientPanel();
             lblRoles = new Label();
             lblBrandDesc = new Label();
@@ -280,6 +283,16 @@
             tblSignup.ResumeLayout(false);
             tblSignup.PerformLayout();
             ResumeLayout(false);
+            //
+            // errorProvider
+            //
+            errorProvider.BlinkStyle = ErrorBlinkStyle.NeverBlink;
+            errorProvider.ContainerControl = this;
+            errorProvider.SetIconAlignment(txtemaillog, ErrorIconAlignment.MiddleRight);
+            errorProvider.SetIconPadding(txtemaillog, -32);
+            errorProvider.SetIconAlignment(txtpasslog, ErrorIconAlignment.MiddleRight);
+            errorProvider.SetIconPadding(txtpasslog, -32);
+            ((System.ComponentModel.ISupportInitialize)errorProvider).EndInit();
         }
 
         #endregion
@@ -302,5 +315,6 @@
         private Label lblMailCaption;
         private Label lblSignInSub;
         private Label lblSignIn;
+        private ErrorProvider errorProvider;
     }
 }

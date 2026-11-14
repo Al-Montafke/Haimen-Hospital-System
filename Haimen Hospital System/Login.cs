@@ -2,10 +2,22 @@ namespace Haimen_Hospital_System
 {
     public partial class Login : Form
     {
+        private readonly FormValidator _validator;
+
         public Login()
         {
             InitializeComponent();
             Theme.Apply(this);
+
+            // Inline validation: rules are registered once, the action button runs them (front-end only)
+            errorProvider.Icon = Theme.ErrorIcon();
+            _validator = new FormValidator(errorProvider)
+                .Email(txtemaillog)
+                .Require(txtpasslog, "Enter your password");
+            btnlogin.Click += (_, _) =>
+            {
+                if (_validator.Validate()) OpenDashboard();
+            };
 
             // Icons and placeholder text (kept out of the designer file on purpose)
             txtemaillog.IconGlyph = Theme.Glyph.Mail;
@@ -19,7 +31,6 @@ namespace Haimen_Hospital_System
                 lblPassCaption, txtpasslog, lnklblforgot, btnlogin, tblSignup);
 
             // ---- UI navigation only (no sign-in logic yet). Remove or replace when real login exists. ----
-            btnlogin.Click += (_, _) => OpenDashboard();
             lnklblSign.LinkClicked += (_, _) => OpenSignUp();
             lnklblforgot.LinkClicked += (_, _) =>
             {

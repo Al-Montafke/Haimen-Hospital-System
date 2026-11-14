@@ -28,6 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
+            errorProvider = new ErrorProvider(components);
+            ((System.ComponentModel.ISupportInitialize)errorProvider).BeginInit();
             tblRoot = new TableLayoutPanel();
             flowDialogHeader = new FlowLayoutPanel();
             lblResetTitle = new Label();
@@ -301,6 +304,18 @@
             flowDialogButtons.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
+            //
+            // errorProvider
+            //
+            errorProvider.BlinkStyle = ErrorBlinkStyle.NeverBlink;
+            errorProvider.ContainerControl = this;
+            errorProvider.SetIconAlignment(txtResetEmail, ErrorIconAlignment.MiddleRight);
+            errorProvider.SetIconPadding(txtResetEmail, -32);
+            errorProvider.SetIconAlignment(txtNewPassword, ErrorIconAlignment.MiddleRight);
+            errorProvider.SetIconPadding(txtNewPassword, -32);
+            errorProvider.SetIconAlignment(txtConfirmPassword, ErrorIconAlignment.MiddleRight);
+            errorProvider.SetIconPadding(txtConfirmPassword, -32);
+            ((System.ComponentModel.ISupportInitialize)errorProvider).EndInit();
         }
 
         #endregion
@@ -324,5 +339,6 @@
         private FlowLayoutPanel flowDialogButtons;
         private ModernButton btnResetConfirm;
         private ModernButton btnResetCancel;
+        private ErrorProvider errorProvider;
     }
 }

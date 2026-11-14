@@ -7,6 +7,15 @@
     {
         private readonly UserRole _role;
 
+        /// <summary>One page of the shell: which sidebar item shows it, its breadcrumb text and how to build it.</summary>
+        private sealed record PageRef(NavItem Item, string Section, string Title, string TopTitle, Func<Control> Make);
+
+        private PageRef? _current;      // the page showing now (not counting an error page)
+        private bool _showingError;     // an error page is on screen
+
+        /// <summary>The dashboard that is open right now, so code far from the UI (an unhandled-exception handler) can reach it.</summary>
+        public static Dashboard? Current { get; private set; }
+
         /// <summary>The role this dashboard was opened for.</summary>
         public UserRole Role => _role;
 
@@ -32,6 +41,7 @@
             navPatientsMedRecord.IconGlyph = Theme.Glyph.Document;
             navSendWarning.IconGlyph = Theme.Glyph.Warning;
             navRequestInfoUpdate.IconGlyph = Theme.Glyph.Edit;
+            navSystemHealth.IconGlyph = Theme.Glyph.Health;
             navReportBug.IconGlyph = Theme.Glyph.Bug;
             btnlogout.IconGlyph = Theme.Glyph.SignOut;
 
@@ -60,6 +70,7 @@
             WireNav(navPatientsMedRecord, "Patients", "Medical Record", "Charts", () => new PatientRecordView());
             WireNav(navSendWarning, "Admin", "Send Warning", "Notices", () => new AdminSendWarningsView());
             WireNav(navRequestInfoUpdate, "Admin", "Request Information Update", "Updates", () => new AdminRequestInformationUpdateView());
+            WireNav(navSystemHealth, "Admin", "System Health", "System Health", () => new SystemHealthView());
 
             // Report Bug opens a dialog, so the sidebar selection stays where it is
             navReportBug.Click += (_, _) =>
@@ -82,6 +93,12 @@
             // Start on Home
             sidebar.MoveTo(navHome, animate: false);
             SetHeader("Dashboard", "Home", "");
+            _current = new PageRef(navHome, "Dashboard", "Home", "", HomeView);
+
+            // Dashboard.Current is set while this window is open
+            Shown += (_, _) => Current = this;
+            Activated += (_, _) => Current = this;
+            FormClosed += (_, _) => { if (ReferenceEquals(Current, this)) Current = null; };
 
             // The toast replaces the old "Status Message" footer
             Shown += (_, _) =>
@@ -112,7 +129,7 @@
             {
                 UserRole.Doctor => new[] { navHome, navDoctorTimings, grpPatients, navPatientsSearch, navPatientsMedRecord, navReportBug },
                 UserRole.Receptionist => new[] { navHome, navDoctorTimings, grpAppointments, navBook, grpPatients, navPatientsSearch, navPatientsRegister, navReportBug },
-                UserRole.Admin => new[] { navHome, grpAdmin, navSendWarning, navRequestInfoUpdate, navReportBug },
+                UserRole.Admin => new[] { navHome, grpAdmin, navSendWarning, navRequestInfoUpdate, navSystemHealth, navReportBug },
                 _ => new[] { navHome, navMedicalRecord, navDoctorTimings, grpAppointments, navBook, navReportBug },
             };
             foreach (var item in sidebar.Controls.OfType<NavItem>()) item.Visible = false;
@@ -132,12 +149,73 @@
         {
             item.Click += (_, _) =>
             {
-                if (sidebar.SelectedItem == item) return;
+                if (sidebar.SelectedItem == item && !_showingError) return;
+                _showingError = false;
+                _current = new PageRef(item, section, title, topTitle, make);
                 sidebar.MoveTo(item);
                 SetHeader(section, title, topTitle);
                 Motion.SlideIn(pnlContent, make());
             };
         }
+
+        // ---- Error pages ----
+
+        /// <summary>
+        /// Slides an error page into the content area. Back returns to the page that was showing (or Home),
+        /// Try again rebuilds that page. Any handler already on the page keeps working beside these.
+        /// </summary>
+        public void ShowError(ErrorPageView page)
+        {
+            if (IsDisposed || Disposing) { page.Dispose(); return; }
+            // _current is never replaced while an error shows, so it is the page Back and Try again return to
+            _showingError = true;
+            page.BackRequested += (_, _) => LeaveError(retry: false);
+            page.RetryRequested += (_, _) => LeaveError(retry: true);
+            SetHeader("Dashboard", "Error", page.Title);
+            Motion.SlideIn(pnlContent, page);
+        }
+
+        /// <summary>Shows the error page for this kind, optionally with your own message in place of the default.</summary>
+        public void ShowError(ErrorKind kind, string? message = null)
+        {
+            ErrorPageView page = kind switch
+            {
+                ErrorKind.NotFound => new NotFoundView(),
+                ErrorKind.NoConnection => new NoConnectionView(),
+                ErrorKind.AccessDenied => new AccessDeniedView(),
+                _ => new UnexpectedErrorView(),
+            };
+            if (!string.IsNullOrEmpty(message)) page.Message = message;
+            ShowError(page);
+        }
+
+        private void LeaveError(bool retry)
+        {
+            if (!_showingError) return;
+            _showingError = false;
+            var target = _current ?? new PageRef(navHome, "Dashboard", "Home", "", HomeView);
+            sidebar.MoveTo(target.Item);
+            SetHeader(target.Section, target.Title, target.TopTitle);
+            Motion.SlideIn(pnlContent, target.Make());
+            if (retry) SetStatus("Trying again…");
+        }
+
+#if DEBUG
+        // Preview hook: Ctrl+Shift+1 / 2 / 3 / 4 shows NotFound / NoConnection / Unexpected / AccessDenied
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            switch (keyData)
+            {
+                case Keys.Control | Keys.Shift | Keys.D1: ShowError(new NotFoundView()); return true;
+                case Keys.Control | Keys.Shift | Keys.D2: ShowError(new NoConnectionView()); return true;
+                case Keys.Control | Keys.Shift | Keys.D3:
+                    ShowError(new UnexpectedErrorView(new InvalidOperationException("Sample exception for the preview (Ctrl+Shift+3).")));
+                    return true;
+                case Keys.Control | Keys.Shift | Keys.D4: ShowError(new AccessDeniedView()); return true;
+            }
+            return base.ProcessCmdKey(ref msg, keyData);
+        }
+#endif
 
         /// <summary>Breadcrumb on top, then a short title. On Home the title is the greeting.</summary>
         private void SetHeader(string section, string title, string topTitle)

@@ -46,6 +46,7 @@
             sidebar = new Sidebar();
             btnlogout = new ModernButton();
             navReportBug = new NavItem();
+            navSystemHealth = new NavItem();
             navRequestInfoUpdate = new NavItem();
             navSendWarning = new NavItem();
             grpAdmin = new NavItem();
@@ -252,6 +253,7 @@
             sidebar.BackColor = Color.White;
             sidebar.Controls.Add(btnlogout);
             sidebar.Controls.Add(navReportBug);
+            sidebar.Controls.Add(navSystemHealth);
             sidebar.Controls.Add(navRequestInfoUpdate);
             sidebar.Controls.Add(navSendWarning);
             sidebar.Controls.Add(grpAdmin);
@@ -286,11 +288,21 @@
             // navReportBug
             //
             navReportBug.BackColor = Color.Transparent;
-            navReportBug.Location = new Point(14, 594);
+            navReportBug.Location = new Point(14, 640);
             navReportBug.Name = "navReportBug";
             navReportBug.Size = new Size(236, 42);
             navReportBug.TabIndex = 13;
             navReportBug.Text = "Report Bug";
+            //
+            // navSystemHealth
+            //
+            navSystemHealth.BackColor = Color.Transparent;
+            navSystemHealth.Indent = 1;
+            navSystemHealth.Location = new Point(14, 588);
+            navSystemHealth.Name = "navSystemHealth";
+            navSystemHealth.Size = new Size(236, 42);
+            navSystemHealth.TabIndex = 16;
+            navSystemHealth.Text = "System Health";
             //
             // navRequestInfoUpdate
             //
@@ -481,6 +493,7 @@
         private ModernButton btnlogout;
         private NavItem navReportBug;
         private NavItem navRequestInfoUpdate;
+        private NavItem navSystemHealth;
         private NavItem navSendWarning;
         private NavItem grpAdmin;
         private NavItem navPatientsMedRecord;

@@ -28,6 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
+            errorProvider = new ErrorProvider(components);
+            ((System.ComponentModel.ISupportInitialize)errorProvider).BeginInit();
             tblRoot = new TableLayoutPanel();
             tblHeader = new TableLayoutPanel();
             flowHeader = new FlowLayoutPanel();
@@ -807,6 +810,14 @@
             tblBookButtons.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
+            //
+            // errorProvider
+            //
+            errorProvider.BlinkStyle = ErrorBlinkStyle.NeverBlink;
+            errorProvider.ContainerControl = this;
+            errorProvider.SetIconAlignment(txtReason, ErrorIconAlignment.TopRight);
+            errorProvider.SetIconPadding(txtReason, -20);
+            ((System.ComponentModel.ISupportInitialize)errorProvider).EndInit();
         }
 
         #endregion
@@ -864,5 +875,6 @@
         private Label lblSummaryWhereCaption;
         private Label lblSummaryWhere;
         private NoticeCard noticeArrive;
+        private ErrorProvider errorProvider;
     }
 }

@@ -15,6 +15,12 @@ namespace Haimen_Hospital_System
             TabStop = true,
         };
         private readonly Tween _focus = new(0f);
+        private readonly Tween _error = new(0f);
+        private readonly System.Windows.Forms.Timer _shakeTimer = new() { Interval = 15 };
+        private readonly System.Diagnostics.Stopwatch _shakeClock = new();
+        private bool _hasError;
+        private string _errorText = "";
+        private int _shakeX;
         private int _radius = 11;
         private string _iconGlyph = "";
 
@@ -45,6 +51,54 @@ namespace Haimen_Hospital_System
         [DefaultValue(0)]
         public int MaxLength { get => _box.MaxLength; set => _box.MaxLength = value; }
 
+        /// <summary>
+        /// Marks the field invalid: the border cross-fades to the danger colour with a soft ring, and fades back
+        /// when cleared. It clears itself as soon as the user edits the text.
+        /// </summary>
+        [Category("Validation")]
+        [Description("Shows the field as invalid (red border and ring). Clears automatically when the text is edited.")]
+        [DefaultValue(false)]
+        public bool HasError
+        {
+            get => _hasError;
+            set
+            {
+                if (_hasError == value) return;
+                _hasError = value;
+                if (!value) { _errorText = ""; AccessibleDescription = null; }
+                if (Motion.IsDesign(this) || !IsHandleCreated) _error.Snap(value ? 1f : 0f);
+                else _error.To(value ? 1f : 0f, 200);
+            }
+        }
+
+        /// <summary>What is wrong with the value. Also exposed as the control's accessible description.</summary>
+        [Category("Validation")]
+        [Description("Message describing why the value is invalid. Set by the validator together with HasError.")]
+        [DefaultValue("")]
+        public string ErrorText
+        {
+            get => _errorText;
+            set { _errorText = value ?? ""; if (_hasError) AccessibleDescription = _errorText; }
+        }
+
+        /// <summary>A quick sideways shake of the field (3 swings, ~280 ms) to draw the eye to it.</summary>
+        public void Shake()
+        {
+            if (Motion.IsDesign(this) || !IsHandleCreated || !SystemInformation.UIEffectsEnabled) return;
+            _shakeClock.Restart();
+            _shakeTimer.Start();
+        }
+
+        private void ShakeStep()
+        {
+            const float duration = 280f;
+            float t = Math.Min(1f, _shakeClock.ElapsedMilliseconds / duration);
+            _shakeX = t >= 1f ? 0 : (int)Math.Round(Math.Sin(t * Math.PI * 6) * 4 * (1f - t * 0.6f));
+            if (t >= 1f) _shakeTimer.Stop();
+            PositionBox();
+            Invalidate();
+        }
+
         /// <summary>The inner TextBox, for code that needs it (select text, set focus, ...).</summary>
         [Browsable(false), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public TextBox Box => _box;
@@ -59,7 +113,7 @@ namespace Haimen_Hospital_System
             _box.Font = Theme.Body;
             _box.ForeColor = Theme.Text;
             _box.BackColor = Theme.Background;
-            _box.TextChanged += (_, e) => OnTextChanged(e);
+            _box.TextChanged += (_, e) => { if (_hasError) HasError = false; OnTextChanged(e); };
             _box.Enter += (_, _) => { _focus.To(1f, 180); };
             _box.Leave += (_, _) => { _focus.To(0f, 220); };
             _box.KeyDown += (_, e) => OnKeyDown(e);
@@ -68,6 +122,8 @@ namespace Haimen_Hospital_System
                 _box.BackColor = Theme.Lerp(Theme.Background, Theme.Surface, _focus.Value);
                 Invalidate();
             };
+            _error.Changed += (_, _) => Invalidate();
+            _shakeTimer.Tick += (_, _) => ShakeStep();
             Controls.Add(_box);
         }
 
@@ -87,7 +143,7 @@ namespace Haimen_Hospital_System
         private void PositionBox()
         {
             int left = 16 + (string.IsNullOrEmpty(_iconGlyph) ? 0 : 28);
-            _box.Left = left;
+            _box.Left = left + _shakeX;
             _box.Width = Math.Max(10, Width - left - 16);
             _box.Top = Math.Max(0, (Height - _box.Height) / 2);
         }
@@ -99,7 +155,8 @@ namespace Haimen_Hospital_System
             g.Clear(Theme.BackgroundOf(Parent));
 
             float f = _focus.Value;
-            var field = new Rectangle(4, 4, Width - 9, Height - 9);
+            float err = _error.Value;
+            var field = new Rectangle(4 + _shakeX, 4, Width - 9, Height - 9);
             using var path = Shapes.RoundedRect(field, _radius);
 
             if (f > 0.01f)
@@ -114,8 +171,17 @@ namespace Haimen_Hospital_System
                 }
             }
 
+            if (err > 0.01f)
+            {
+                // Soft danger ring
+                var r = field; r.Inflate(3, 3);
+                using var ringPath = Shapes.RoundedRect(r, _radius + 3);
+                using var ringPen = new Pen(Color.FromArgb((int)(err * 255), Theme.DangerSoft), 3f);
+                g.DrawPath(ringPen, ringPath);
+            }
+
             Color fill = Theme.Lerp(Theme.Background, Theme.Surface, f);
-            Color line = Theme.Lerp(Theme.Border, Theme.Primary, f);
+            Color line = Theme.Lerp(Theme.Lerp(Theme.Border, Theme.Primary, f), Theme.Danger, err);
             using var brush = new SolidBrush(fill);
             using var pen = new Pen(line, 1.5f);
             g.FillPath(brush, path);
@@ -124,15 +190,15 @@ namespace Haimen_Hospital_System
             if (!string.IsNullOrEmpty(_iconGlyph))
             {
                 using var iconFont = new Font(Theme.IconFamily, 11.5f);
-                var iconColor = Theme.Lerp(Theme.TextMuted, Theme.PrimaryDark, f);
-                TextRenderer.DrawText(g, _iconGlyph, iconFont, new Rectangle(16, 0, 26, Height), iconColor,
+                var iconColor = Theme.Lerp(Theme.Lerp(Theme.TextMuted, Theme.PrimaryDark, f), Theme.Danger, err);
+                TextRenderer.DrawText(g, _iconGlyph, iconFont, new Rectangle(16 + _shakeX, 0, 26, Height), iconColor,
                     TextFormatFlags.NoPadding | TextFormatFlags.VerticalCenter | TextFormatFlags.Left);
             }
         }
 
         protected override void Dispose(bool disposing)
         {
-            if (disposing) _focus.Dispose();
+            if (disposing) { _focus.Dispose(); _error.Dispose(); _shakeTimer.Dispose(); }
             base.Dispose(disposing);
         }
     }

@@ -10,10 +10,21 @@ namespace Haimen_Hospital_System
 {
     public partial class PatientRecordView : UserControl
     {
+        private readonly FormValidator _validator;
+
         public PatientRecordView()
         {
             InitializeComponent();
             Theme.Apply(this);
+
+            // Inline validation: rules are registered once, the action button runs them (front-end only)
+            errorProvider.Icon = Theme.ErrorIcon();
+            _validator = new FormValidator(errorProvider)
+                .Require(txtEditDiagnoses, "Enter the diagnoses");
+            btnSaveRecord.Click += (_, _) =>
+            {
+                if (_validator.Validate()) (FindForm() as Dashboard)?.SetStatus("Record ready to save");
+            };
             // Icons (kept out of the designer file on purpose)
             btnAttachFiles.IconGlyph = Theme.Glyph.Add;
             btnSaveRecord.IconGlyph = Theme.Glyph.Check;

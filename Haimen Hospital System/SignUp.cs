@@ -2,16 +2,30 @@
 {
     public partial class SignUp : Form
     {
+        private readonly FormValidator _validator;
+
         public SignUp()
         {
             InitializeComponent();
             Theme.Apply(this);
 
+            // Inline validation: rules are registered once, the action button runs them (front-end only)
+            errorProvider.Icon = Theme.ErrorIcon();
+            _validator = new FormValidator(errorProvider)
+                .Email(txtemail)
+                .NationalId(txtnId)
+                .Require(txtname, "Enter your full name")
+                .Password(txtpass);
+            btnsignup.Click += (_, _) =>
+            {
+                if (_validator.Validate()) Toast.Show(this, "Account ready to create");
+            };
+
             // Icons and placeholder text (kept out of the designer file on purpose)
             txtemail.IconGlyph = Theme.Glyph.Mail;
             txtemail.PlaceholderText = "you@example.com";
             txtnId.IconGlyph = Theme.Glyph.Contact;
-            txtnId.PlaceholderText = "Your national ID";
+            txtnId.PlaceholderText = "ex: 1985-0819-4417";
             txtname.IconGlyph = Theme.Glyph.Contact;
             txtname.PlaceholderText = "Your full name";
             txtpass.IconGlyph = Theme.Glyph.Lock;
