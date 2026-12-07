@@ -4,7 +4,7 @@ using System.Text;
 
 namespace HaimenHospital.Core.Models
 {
-    public class InforUpdateRequest
+    public class InfoUpdateRequest
     {
         public Guid WarningId { get; set; } = Guid.NewGuid();
         public Guid AdminId { get; set; } 

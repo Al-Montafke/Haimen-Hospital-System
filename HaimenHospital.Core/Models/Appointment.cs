@@ -7,8 +7,8 @@ namespace HaimenHospital.Core.Models
     public class Appointment
     {
         public Guid AppointmentId { get; set; } = Guid.NewGuid();
-        public Guid PatientId { get; set; } = Guid.NewGuid();
-        public Guid DoctorId { get; set; } = Guid.NewGuid();
+        public Guid PatientId { get; set; }
+        public Guid DoctorId { get; set; }
         public Guid? BookedByReceptionistId { get; set; } // Stays null for when a patient books
         public DateTime Date { get; set; }
         public string Reason { get; set; } = "";

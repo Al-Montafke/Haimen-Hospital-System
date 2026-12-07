@@ -3,7 +3,7 @@
 namespace HaimenHospital.Core.Models;
 public abstract class User
 {
-	public Guid UserID { get; init; } = Guid.NewGuid();
+	public Guid UserId { get; init; } = Guid.NewGuid();
 	public string Name { get; set; } = "";
 	public string NationalId { get; set; } = "";
 	public string Gender { get; set; } = "";

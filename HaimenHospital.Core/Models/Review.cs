@@ -7,8 +7,8 @@ namespace HaimenHospital.Core.Models
     public class Review
     {
         public Guid ReviewId { get; set; } = Guid.NewGuid();
-        public Guid PatientId { get; set; } = Guid.NewGuid();
-        public Guid DoctorId { get; set; } = Guid.NewGuid();
+        public Guid PatientId { get; set; }
+        public Guid DoctorId { get; set; }
 
         public string Description { get; set; } = "";
 
