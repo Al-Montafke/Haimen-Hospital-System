@@ -5,7 +5,7 @@ using HaimenHospital.Core.Models;
 
 namespace HaimenHospital.Tests
 {
-    public class ApponitmentTests
+    public class AppointmentTests
     {
         [Fact]
         public void Cancel_SetsStatusToCancelled()

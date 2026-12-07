@@ -13,7 +13,7 @@ namespace HaimenHospital.Core.Models
         public DateTime Date { get; set; }
         public string Reason { get; set; } = "";
         public DateTime BookedAt { get; set; } = DateTime.Now;
-        public AppointmentStatus Status { get; set; } = AppointmentStatus.Booked;
+        public AppointmentStatus Status { get; internal set; } = AppointmentStatus.Booked;
 
         public void Cancel()
         {
