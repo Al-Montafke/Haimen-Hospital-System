@@ -1,3 +1,5 @@
 <Solution>
   <Project Path="Haimen Hospital System/Haimen Hospital System.csproj" />
+  <Project Path="HaimenHospital.Core/HaimenHospital.Core.csproj" />
+  <Project Path="HaimenHospital.Tests/HaimenHospital.Tests.csproj" />
 </Solution>

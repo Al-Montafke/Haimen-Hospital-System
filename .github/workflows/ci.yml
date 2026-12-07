@@ -1,0 +1,25 @@
+name: CI
+
+# Builds the whole solution and runs every unit test on each push and pull request.
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest   # WinForms only builds on Windows
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore
+        run: dotnet restore "Haimen Hospital System.slnx"
+
+      - name: Build
+        run: dotnet build "Haimen Hospital System.slnx" --no-restore --configuration Release
+
+      - name: Test
+        run: dotnet test "Haimen Hospital System.slnx" --no-build --configuration Release --verbosity normal

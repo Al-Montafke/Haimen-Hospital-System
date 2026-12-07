@@ -28,4 +28,8 @@
     </EmbeddedResource>
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\HaimenHospital.Core\HaimenHospital.Core.csproj" />
+  </ItemGroup>
+
 </Project>
