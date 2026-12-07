@@ -34,6 +34,8 @@
             ListViewItem itemRecent3 = new ListViewItem(new string[] { "Omar Haddad", "1965-0924-3392", "14 Oct 2026", "Dr. Marcus Vance" }, -1);
             ListViewItem itemRecent4 = new ListViewItem(new string[] { "Chloe Martin", "2001-0218-5567", "02 Oct 2026", "Dr. Aisha Rahman" }, -1);
             components = new System.ComponentModel.Container();
+            errorProvider = new ErrorProvider(components);
+            ((System.ComponentModel.ISupportInitialize)errorProvider).BeginInit();
             tblRoot = new TableLayoutPanel();
             cardRecent = new CardPanel();
             tblRecent = new TableLayoutPanel();
@@ -205,7 +207,7 @@
             textNationalId.Dock = DockStyle.Fill;
             textNationalId.Margin = new Padding(0, 0, 12, 0);
             textNationalId.MinimumSize = new Size(60, 50);
-            textNationalId.PlaceholderText = "241-21443553423-11212-42";
+            textNationalId.PlaceholderText = "ex: 1985-0819-4417";
             textNationalId.Size = new Size(240, 50);
             textNationalId.Name = "textNationalId";
             textNationalId.TabIndex = 10;
@@ -361,6 +363,14 @@
             flowActions.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
+            //
+            // errorProvider
+            //
+            errorProvider.BlinkStyle = ErrorBlinkStyle.NeverBlink;
+            errorProvider.ContainerControl = this;
+            errorProvider.SetIconAlignment(textNationalId, ErrorIconAlignment.MiddleRight);
+            errorProvider.SetIconPadding(textNationalId, -32);
+            ((System.ComponentModel.ISupportInitialize)errorProvider).EndInit();
         }
 
         #endregion
@@ -390,5 +400,6 @@
         private ColumnHeader colRecent1;
         private ColumnHeader colRecent2;
         private ColumnHeader colRecent3;
+        private ErrorProvider errorProvider;
     }
 }

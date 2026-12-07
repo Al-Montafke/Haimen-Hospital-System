@@ -28,6 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
+            errorProvider = new ErrorProvider(components);
+            ((System.ComponentModel.ISupportInitialize)errorProvider).BeginInit();
             ListViewItem itemRecent0 = new ListViewItem(new string[] { "Grace Liu", "1996-0807-1129", "10 Nov 2026", "Active" }, -1);
             ListViewItem itemRecent1 = new ListViewItem(new string[] { "Ivan Petrov", "1983-0315-7740", "09 Nov 2026", "Active" }, -1);
             ListViewItem itemRecent2 = new ListViewItem(new string[] { "Sofia Marino", "1999-1121-6403", "06 Nov 2026", "Awaiting email check" }, -1);
@@ -223,7 +226,7 @@
             txtNationalId.Dock = DockStyle.Fill;
             txtNationalId.Margin = new Padding(0, 0, 12, 0);
             txtNationalId.MinimumSize = new Size(60, 50);
-            txtNationalId.PlaceholderText = "ex: **-****-****-**";
+            txtNationalId.PlaceholderText = "ex: 1985-0819-4417";
             txtNationalId.Size = new Size(240, 50);
             txtNationalId.Name = "txtNationalId";
             txtNationalId.TabIndex = 11;
@@ -407,6 +410,16 @@
             flowFooterButtons.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
+            //
+            // errorProvider
+            //
+            errorProvider.BlinkStyle = ErrorBlinkStyle.NeverBlink;
+            errorProvider.ContainerControl = this;
+            errorProvider.SetIconAlignment(txtNationalId, ErrorIconAlignment.MiddleRight);
+            errorProvider.SetIconPadding(txtNationalId, -32);
+            errorProvider.SetIconAlignment(txtEmail, ErrorIconAlignment.MiddleRight);
+            errorProvider.SetIconPadding(txtEmail, -32);
+            ((System.ComponentModel.ISupportInitialize)errorProvider).EndInit();
         }
 
         #endregion
@@ -439,5 +452,6 @@
         private ColumnHeader colRecent1;
         private ColumnHeader colRecent2;
         private ColumnHeader colRecent3;
+        private ErrorProvider errorProvider;
     }
 }

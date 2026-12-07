@@ -28,6 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
+            errorProvider = new ErrorProvider(components);
+            ((System.ComponentModel.ISupportInitialize)errorProvider).BeginInit();
             tblRoot = new TableLayoutPanel();
             flowDialogHeader = new FlowLayoutPanel();
             lblReportTitle = new Label();
@@ -229,6 +232,14 @@
             flowDialogButtons.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
+            //
+            // errorProvider
+            //
+            errorProvider.BlinkStyle = ErrorBlinkStyle.NeverBlink;
+            errorProvider.ContainerControl = this;
+            errorProvider.SetIconAlignment(txtBugDescription, ErrorIconAlignment.TopRight);
+            errorProvider.SetIconPadding(txtBugDescription, -20);
+            ((System.ComponentModel.ISupportInitialize)errorProvider).EndInit();
         }
 
         #endregion
@@ -246,5 +257,6 @@
         private FlowLayoutPanel flowDialogButtons;
         private ModernButton btnSendReport;
         private ModernButton btnReportCancel;
+        private ErrorProvider errorProvider;
     }
 }

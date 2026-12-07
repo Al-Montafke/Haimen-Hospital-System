@@ -10,10 +10,21 @@ namespace Haimen_Hospital_System
 {
     public partial class BookAppointmentView : UserControl
     {
+        private readonly FormValidator _validator;
+
         public BookAppointmentView()
         {
             InitializeComponent();
             Theme.Apply(this);
+
+            // Inline validation: rules are registered once, the action button runs them (front-end only)
+            errorProvider.Icon = Theme.ErrorIcon();
+            _validator = new FormValidator(errorProvider)
+                .Require(txtReason, "Tell us the reason for the visit");
+            btnBookConfirm.Click += (_, _) =>
+            {
+                if (_validator.Validate()) (FindForm() as Dashboard)?.SetStatus("Appointment ready to book");
+            };
             // Icons and motion (kept out of the designer file on purpose)
             txtSearch.IconGlyph = Theme.Glyph.Search;
             btnBookConfirm.IconGlyph = Theme.Glyph.Check;

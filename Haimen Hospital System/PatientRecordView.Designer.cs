@@ -28,6 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
+            errorProvider = new ErrorProvider(components);
+            ((System.ComponentModel.ISupportInitialize)errorProvider).BeginInit();
             ListViewItem listViewItem7 = new ListViewItem(new string[] { "Spirometry", "PDF", "27 KB", "Lung test" }, -1);
             ListViewItem listViewItem8 = new ListViewItem(new string[] { "Peak flow chart", "PDF", "22 KB", "Daily log" }, -1);
             tblRoot = new TableLayoutPanel();
@@ -614,6 +617,14 @@
             flowEditButtons.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
+            //
+            // errorProvider
+            //
+            errorProvider.BlinkStyle = ErrorBlinkStyle.NeverBlink;
+            errorProvider.ContainerControl = this;
+            errorProvider.SetIconAlignment(txtEditDiagnoses, ErrorIconAlignment.TopRight);
+            errorProvider.SetIconPadding(txtEditDiagnoses, -20);
+            ((System.ComponentModel.ISupportInitialize)errorProvider).EndInit();
         }
 
         #endregion
@@ -660,5 +671,6 @@
         private ColumnHeader colEditFormat;
         private ColumnHeader colEditSize;
         private ColumnHeader colEditDescription;
+        private ErrorProvider errorProvider;
     }
 }
