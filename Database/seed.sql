@@ -12,12 +12,12 @@ DECLARE @yusuf		UNIQUEIDENTIFIER = 'C0000000-0000-0000-0000-000000000002';
 DECLARE @rec1		UNIQUEIDENTIFIER = 'E0000000-0000-0000-0000-000000000001';
 
 INSERT INTO Users (UserId, Role, Name, NationalId, Gender, Email, Birthday, Ethnicity, PasswordHash) VALUES
- (@admin,   N'Admin',        N'Layla Haddad',   N'784-1985-1000001-1', N'Female', N'admin@haimen.test',     '1985-03-14', N'Emirati',  @pw),
- (@recep,   N'Receptionist', N'Khalid Mansour', N'784-1992-1000002-2', N'Male',   N'reception@haimen.test', '1992-07-02', N'Jordanian', @pw),
- (@drAmina, N'Doctor',       N'Dr Amina Saleh', N'784-1980-1000003-3', N'Female', N'amina@haimen.test',     '1980-11-21', N'Emirati',  @pw),
- (@drOmar,  N'Doctor',       N'Dr Omar Farouk', N'784-1976-1000004-4', N'Male',   N'omar@haimen.test',      '1976-05-09', N'Egyptian', @pw),
- (@sara,    N'Patient',      N'Sara Ahmed',     N'784-2001-1000005-5', N'Female', N'sara@haimen.test',      '2001-01-30', N'Emirati',  @pw),
- (@yusuf,   N'Patient',      N'Yusuf Karim',    N'784-1998-1000006-6', N'Male',   N'yusuf@haimen.test',     '1998-09-17', N'Syrian',   NULL);  -- registered by reception, no password yet
+ (@admin,   N'Admin',        N'Layla Haddad',   N'1985-0314-0001', N'Female', N'admin@haimen.test',     '1985-03-14', N'Emirati',  @pw),
+ (@recep,   N'Receptionist', N'Khalid Mansour', N'1992-0702-0002', N'Male',   N'reception@haimen.test', '1992-07-02', N'Jordanian', @pw),
+ (@drAmina, N'Doctor',       N'Dr Amina Saleh', N'1980-1121-0003', N'Female', N'amina@haimen.test',     '1980-11-21', N'Emirati',  @pw),
+ (@drOmar,  N'Doctor',       N'Dr Omar Farouk', N'1976-0509-0004', N'Male',   N'omar@haimen.test',      '1976-05-09', N'Egyptian', @pw),
+ (@sara,    N'Patient',      N'Sara Ahmed',     N'2001-0130-0005', N'Female', N'sara@haimen.test',      '2001-01-30', N'Emirati',  @pw),
+ (@yusuf,   N'Patient',      N'Yusuf Karim',    N'1998-0917-0006', N'Male',   N'yusuf@haimen.test',     '1998-09-17', N'Syrian',   NULL);  -- registered by reception, no password yet
 
 INSERT INTO Doctors (UserId, Speciality, ExperienceYears, Room) VALUES
  (@drAmina, N'Cardiology',		 15, 204),

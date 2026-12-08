@@ -1,8 +1,14 @@
+﻿using HaimenHospital.Core.Data;
+using HaimenHospital.Core.Models;
+using HaimenHospital.Core.Services;
+using Microsoft.Data.SqlClient;
+
 namespace Haimen_Hospital_System
 {
     public partial class Login : Form
     {
         private readonly FormValidator _validator;
+        private readonly AuthService _auth = new(new SqlUserRepository());
 
         public Login()
         {
@@ -16,7 +22,21 @@ namespace Haimen_Hospital_System
                 .Require(txtpasslog, "Enter your password");
             btnlogin.Click += (_, _) =>
             {
-                if (_validator.Validate()) OpenDashboard();
+                if (!_validator.Validate()) return;
+                try
+                {
+                    User? user = _auth.Login(txtemaillog.Text, txtpasslog.Text);
+                    if (user is null)
+                    {
+                        Toast.Show(this, "Email or password is incorrect");
+                        return;
+                    }
+                    OpenDashboard(user);
+                }
+                catch (SqlException)
+                {
+                    Toast.Show(this, "Can't reach the database. Is LocalDB running?");
+                }
             };
 
             // Icons and placeholder text (kept out of the designer file on purpose)
@@ -39,9 +59,9 @@ namespace Haimen_Hospital_System
             };
         }
 
-        private void OpenDashboard()
+        private void OpenDashboard(User user)
         {
-            var dashboard = new Dashboard();
+            var dashboard = new Dashboard(Enum.Parse<UserRole>(user.Role.ToString()));
             dashboard.FormClosed += (_, _) =>
             {
                 if (dashboard.LoggedOut) Show(); // Logout returns here; closing the window ends the app
@@ -54,7 +74,16 @@ namespace Haimen_Hospital_System
         private void OpenSignUp()
         {
             var signUp = new SignUp();
-            signUp.FormClosed += (_, _) => Show();
+            signUp.FormClosed += (_, _) =>
+            {
+                Show();
+                if (signUp.CreatedEmail is not null)   // came back from a successful sign-up
+                {
+                    txtemaillog.Text = signUp.CreatedEmail;
+                    txtpasslog.Focus();
+                    Toast.Show(this, "Account created. Sign in with your new password");
+                }
+            };
             Hide();
             signUp.Show();
         }

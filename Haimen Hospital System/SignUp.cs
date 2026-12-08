@@ -1,8 +1,16 @@
-﻿namespace Haimen_Hospital_System
+﻿using HaimenHospital.Core.Data;
+using HaimenHospital.Core.Services;
+using Microsoft.Data.SqlClient;
+
+namespace Haimen_Hospital_System
 {
     public partial class SignUp : Form
     {
         private readonly FormValidator _validator;
+        private readonly AuthService _auth = new(new SqlUserRepository());
+
+        // Set when an account was created, so Login can fill in the email
+        public string? CreatedEmail { get; private set; }
 
         public SignUp()
         {
@@ -18,7 +26,21 @@
                 .Password(txtpass);
             btnsignup.Click += (_, _) =>
             {
-                if (_validator.Validate()) Toast.Show(this, "Account ready to create");
+                if (!_validator.Validate()) return;
+                try
+                {
+                    var patient = _auth.SignUp(txtname.Text, txtemail.Text, txtnId.Text, txtpass.Text);
+                    CreatedEmail = patient.Email;
+                    Close();   // Login shows itself again and welcomes the new user
+                }
+                catch (InvalidOperationException ex)   // email or National ID already used
+                {
+                    Toast.Show(this, ex.Message);
+                }
+                catch (SqlException)
+                {
+                    Toast.Show(this, "Can't reach the database. Is LocalDB running?");
+                }
             };
 
             // Icons and placeholder text (kept out of the designer file on purpose)
