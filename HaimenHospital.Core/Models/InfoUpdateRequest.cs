@@ -6,7 +6,7 @@ namespace HaimenHospital.Core.Models
 {
     public class InfoUpdateRequest
     {
-        public Guid WarningId { get; set; } = Guid.NewGuid();
+        public Guid RequestId { get; set; } = Guid.NewGuid();
         public Guid AdminId { get; set; } 
         public Guid UserId {  get; set; } 
         public string Subject { get; set; } = "";
