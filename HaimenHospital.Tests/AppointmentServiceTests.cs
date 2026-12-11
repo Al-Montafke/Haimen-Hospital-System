@@ -12,6 +12,15 @@ namespace HaimenHospital.Tests
         private readonly AppointmentService _service;
         private readonly Guid _sara = Guid.NewGuid();
         private readonly Guid _doctor = Guid.NewGuid();
+        private static readonly DateTime Monday = new(2026, 12, 14);
+        private static readonly DateTime LongBefore = new(2026, 12, 1);
+
+        private static Doctor DoctorWorkingMonday9To10()
+        {
+            var doctor = new Doctor();
+            doctor.Schedule.Add(new WorkingHours(DayOfWeek.Monday, new TimeOnly(9, 0), new TimeOnly(10, 0)));
+            return doctor; 
+        }
 
         public AppointmentServiceTests() => _service = new AppointmentService(_repo);
 
@@ -49,6 +58,46 @@ namespace HaimenHospital.Tests
 
             Assert.Single(_service.UpcomingForDoctor(_doctor));
             
+        }
+
+        [Fact]
+        public void FreeSlots_SplitsWorkingHoursIntoHalfHours()
+        {
+            var slots = _service.FreeSlots(DoctorWorkingMonday9To10(), Monday, LongBefore);
+            Assert.Equal(new[] { Monday.AddHours(9), Monday.AddHours(9.5) }, slots);
+        }
+
+        [Fact]
+        public void FreeSlots_LeavesOutBookedSlots()
+        {
+            var doctor = DoctorWorkingMonday9To10();
+            _repo.Items.Add(new Appointment { DoctorId = doctor.UserId, Date = Monday.AddHours(9) });
+            Assert.Equal(new[] { Monday.AddHours(9.5) }, _service.FreeSlots(doctor, Monday, LongBefore));
+        }
+
+        [Fact]
+
+        public void FreeSlots_CancelledAppointmentFreesTheSlot()
+        {
+            var doctor = DoctorWorkingMonday9To10();
+            var cancelled = new Appointment { DoctorId = doctor.UserId, Date = Monday.AddHours(9) };
+            cancelled.Cancel();
+            _repo.Items.Add(cancelled);
+
+            Assert.Equal(2, _service.FreeSlots(doctor, Monday, LongBefore).Count);
+        }
+
+        [Fact]
+        public void FreeSLots_LeavesOutTimesAlreadyPassed()
+        {
+            var now = Monday.AddHours(9).AddMinutes(10);
+            Assert.Equal(new[] { Monday.AddHours(9.5) }, _service.FreeSlots(DoctorWorkingMonday9To10(), Monday, now));
+        }
+
+        [Fact]
+        public void FreeSLots_DayOffHasNoSlots()
+        {
+            Assert.Empty(_service.FreeSlots(DoctorWorkingMonday9To10(), Monday.AddDays(1), LongBefore));
         }
     }
 }

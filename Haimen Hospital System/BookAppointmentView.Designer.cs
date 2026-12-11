@@ -534,7 +534,7 @@
             tblReason.Name = "tblReason";
             tblReason.RowCount = 2;
             tblReason.RowStyles.Add(new RowStyle());
-            tblReason.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            tblReason.RowStyles.Add(new RowStyle());
             tblReason.Size = new Size(512, 359);
             tblReason.TabIndex = 27;
             // 

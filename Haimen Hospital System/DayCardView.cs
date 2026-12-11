@@ -17,6 +17,9 @@ namespace Haimen_Hospital_System
         private string _timeStart = "09:00";
         private string _timeEnd = "16:00";
 
+        [Browsable(false), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public DateTime Date { get; set; }
+
         [Category("Data")]
         [Description("Fills the days item for the user")]
         [Browsable(true)]
@@ -61,6 +64,7 @@ namespace Haimen_Hospital_System
         public DayCardView()
         {
             InitializeComponent();
+            ClickThrough.Apply(this, OnClick);
             Theme.Apply(this);
             // A quiet Segoe Fluent clock instead of the heavy black PNG
             picClock.Image = Theme.GlyphImage(Theme.Glyph.Clock, Theme.TextMuted);

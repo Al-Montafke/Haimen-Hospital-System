@@ -15,16 +15,6 @@ namespace Haimen_Hospital_System
     {
         public Doctor? Doctor {  get; private set; }
 
-        private void ForwardClicks(Control parent)
-        {
-            foreach (Control child in parent.Controls)
-            {
-                child.Click += (_, e) => OnClick(e);
-                child.Cursor = Cursors.Hand;
-                ForwardClicks(child);
-            }
-        }
-
         public void Fill(Doctor? doctor)
         {
             Doctor = doctor;
@@ -37,9 +27,8 @@ namespace Haimen_Hospital_System
         public DoctorCardView()
         {
             InitializeComponent();
-            Cursor = Cursors.Hand;
-            ForwardClicks(this);
             Theme.Apply(this);
+            ClickThrough.Apply(this, OnClick);
             // A new card starts with a real photo; the lists assign each doctor's own
             picDoctor.Image = Properties.Resources.Drake_Remoray;
         }

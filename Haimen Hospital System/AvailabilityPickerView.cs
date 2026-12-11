@@ -14,6 +14,8 @@ namespace Haimen_Hospital_System
         public AvailabilityPickerView()
         {
             InitializeComponent();
+            foreach (var card in DayCards())
+                card.Click += (_, _) => DayChosen?.Invoke(card.Date);
             Theme.Apply(this);
             // Icons (kept out of the designer file on purpose)
             btnPrevMonth.IconGlyph = "\uE892";
@@ -35,10 +37,11 @@ namespace Haimen_Hospital_System
             picDoctor.Initials = Avatar.InitialsOf(doctor.Name);
             lblMonth.Text = DateTime.Today.ToString("MMMM yyyy");
 
-            var cards = new[] { dayCardView1, dayCardView2, dayCardView3, dayCardView4, dayCardView5, dayCardView6, dayCardView7 };
+            var cards = DayCards();
             for (int i = 0; i < cards.Length; i++)
             {
                 var date = DateTime.Today.AddDays(i);
+                cards[i].Date = date;
                 var hours = doctor.Schedule.Where(h => h.Day == date.DayOfWeek).ToList();
 
                 cards[i].DayName = date.ToString("ddd dd");
@@ -54,5 +57,10 @@ namespace Haimen_Hospital_System
                 }
             }
         }
+
+        public event Action<DateTime>? DayChosen;
+
+        private DayCardView[] DayCards() =>
+            new[] { dayCardView1, dayCardView2, dayCardView3, dayCardView4, dayCardView5, dayCardView6, dayCardView7 };
     }
 }
