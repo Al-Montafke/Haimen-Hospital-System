@@ -28,13 +28,13 @@
         /// </summary>
         private void InitializeComponent()
         {
-            ListViewItem listViewItem8 = new ListViewItem(new string[] { "Thursday 12 Nov", "09:00 - 16:00", "Clinic, R301", "Consultations" }, -1);
-            ListViewItem listViewItem9 = new ListViewItem(new string[] { "Friday 13 Nov", "09:00 - 16:00", "Theatre 2", "Surgery list" }, -1);
-            ListViewItem listViewItem10 = new ListViewItem(new string[] { "Saturday 14 Nov", "09:00 - 12:00", "Clinic, R301", "Walk-in clinic" }, -1);
-            ListViewItem listViewItem11 = new ListViewItem(new string[] { "Sunday 15 Nov", "Day off", "", "Rest day" }, -1);
-            ListViewItem listViewItem12 = new ListViewItem(new string[] { "Monday 16 Nov", "09:00 - 16:00", "Clinic, R301", "Consultations" }, -1);
-            ListViewItem listViewItem13 = new ListViewItem(new string[] { "Tuesday 17 Nov", "09:00 - 16:00", "Theatre 2", "Surgery list" }, -1);
-            ListViewItem listViewItem14 = new ListViewItem(new string[] { "Wednesday 18 Nov", "09:00 - 16:00", "Clinic, R301", "Follow-ups" }, -1);
+            ListViewItem listViewItem1 = new ListViewItem(new string[] { "Thursday 12 Nov", "09:00 - 16:00", "Clinic, R301", "Consultations" }, -1);
+            ListViewItem listViewItem2 = new ListViewItem(new string[] { "Friday 13 Nov", "09:00 - 16:00", "Theatre 2", "Surgery list" }, -1);
+            ListViewItem listViewItem3 = new ListViewItem(new string[] { "Saturday 14 Nov", "09:00 - 12:00", "Clinic, R301", "Walk-in clinic" }, -1);
+            ListViewItem listViewItem4 = new ListViewItem(new string[] { "Sunday 15 Nov", "Day off", "", "Rest day" }, -1);
+            ListViewItem listViewItem5 = new ListViewItem(new string[] { "Monday 16 Nov", "09:00 - 16:00", "Clinic, R301", "Consultations" }, -1);
+            ListViewItem listViewItem6 = new ListViewItem(new string[] { "Tuesday 17 Nov", "09:00 - 16:00", "Theatre 2", "Surgery list" }, -1);
+            ListViewItem listViewItem7 = new ListViewItem(new string[] { "Wednesday 18 Nov", "09:00 - 16:00", "Clinic, R301", "Follow-ups" }, -1);
             tblRoot = new TableLayoutPanel();
             tblHeader = new TableLayoutPanel();
             flowHeader = new FlowLayoutPanel();
@@ -514,7 +514,7 @@
             lvWeek.Font = new Font("Segoe UI Variable Text", 10.5F);
             lvWeek.FullRowSelect = true;
             lvWeek.HeaderStyle = ColumnHeaderStyle.Nonclickable;
-            lvWeek.Items.AddRange(new ListViewItem[] { listViewItem8, listViewItem9, listViewItem10, listViewItem11, listViewItem12, listViewItem13, listViewItem14 });
+            lvWeek.Items.AddRange(new ListViewItem[] { listViewItem1, listViewItem2, listViewItem3, listViewItem4, listViewItem5, listViewItem6, listViewItem7 });
             lvWeek.Location = new Point(6, 6);
             lvWeek.Name = "lvWeek";
             lvWeek.Size = new Size(812, 325);

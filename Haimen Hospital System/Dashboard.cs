@@ -61,7 +61,7 @@ namespace Haimen_Hospital_System
             WireNav(navHome, "Dashboard", "Home", "", HomeView);
             WireNav(navMedicalRecord, "Dashboard", "Medical Record", "Health", () => new MedicalRecordListView());
             WireNav(navDoctorTimings, "Dashboard", "Doctor Timings", "Schedule", () => new DoctorTimingsView());
-            WireNav(navBook, "Appointments", "Book", "Visits", () => new BookAppointmentView());
+            WireNav(navBook, "Appointments", "Book", "Visits", () => new BookAppointmentView(_user.UserId));
             WireNav(navPatientsSearch, "Patients", "Search", "Directory", () => new PatientsSearchView());
             WireNav(navPatientsRegister, "Patients", "Register", "Intake", () => new RegisterPatientView());
             WireNav(navPatientsMedRecord, "Patients", "Medical Record", "Charts", () => new PatientRecordView());

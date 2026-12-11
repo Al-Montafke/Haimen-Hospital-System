@@ -6,11 +6,24 @@ using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
 using System.IO;
+using HaimenHospital.Core.Models;
 
 namespace Haimen_Hospital_System
 {
+    
     public partial class DoctorCardView : UserControl
     {
+        public Doctor? Doctor {  get; private set; }
+
+        public void Fill(Doctor? doctor)
+        {
+            Doctor = doctor;
+            DoctorName = doctor.Name;
+            DoctorProfession = doctor.Speciality;
+            DoctorRoom = $"R{doctor.Room}";
+            // DoctorPhoto comes later as no doctor in the seed has a photo yet.
+
+        }
         public DoctorCardView()
         {
             InitializeComponent();

@@ -1,4 +1,6 @@
-﻿using System;
+﻿using HaimenHospital.Core.Data;
+using HaimenHospital.Core.Models;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -11,6 +13,7 @@ namespace Haimen_Hospital_System
     public partial class BookAppointmentView : UserControl
     {
         private readonly FormValidator _validator;
+        private readonly Guid _patientId;
 
         public BookAppointmentView()
         {
@@ -30,5 +33,27 @@ namespace Haimen_Hospital_System
             btnBookConfirm.IconGlyph = Theme.Glyph.Check;
             FlowFit.Apply(flowDoctors);
         }
+        
+        public BookAppointmentView(Guid userId) : this()
+        {
+            _patientId = userId;
+            ShowDoctors();
+        }
+
+        private void ShowDoctors()
+        {
+            foreach (var sample in flowDoctors.Controls.OfType<DoctorCardView>().ToList())
+            {
+                flowDoctors.Controls.Remove(sample);
+                sample.Dispose();
+            }
+
+            foreach (var doctor in new SqlDoctorRepository().GetAll())
+            {
+                var card = new DoctorCardView();
+                card.Fill(doctor);
+                flowDoctors.Controls.Add(card);
+            }
+        } 
     }
 }
