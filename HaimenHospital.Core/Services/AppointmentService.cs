@@ -45,5 +45,26 @@ namespace HaimenHospital.Core.Services
             }
             return slots;
         }
+
+        public Appointment Book(Guid patientId, Doctor doctor, DateTime slot, string reason, DateTime now)
+        {
+            if (string.IsNullOrWhiteSpace(reason))
+                throw new InvalidOperationException("Tell us the reaosn for the visit");
+
+            if (!FreeSlots(doctor, slot, now).Contains(slot))
+                throw new InvalidOperationException("That time is no longer free. Please pick another");
+
+            var appointment = new Appointment
+            {
+                PatientId = patientId,
+                DoctorId = doctor.UserId,
+                Date = slot,
+                Reason = reason.Trim(),
+                BookedAt = now,
+            };
+
+            _appointments.Add(appointment);
+            return appointment;
+        }
     }
 }

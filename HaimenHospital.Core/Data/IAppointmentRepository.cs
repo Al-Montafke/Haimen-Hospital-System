@@ -9,6 +9,7 @@ namespace HaimenHospital.Core.Data
     {
         List<Appointment> GetForPatient(Guid patientId);
         List<Appointment> GetForDoctor(Guid doctorId);
+        void Add(Appointment appointment);
 
         // Appointments table stores IDs for both user roles, joining users here will get the names in the same query instead of running an extra query per card.
     }

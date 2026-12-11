@@ -99,5 +99,50 @@ namespace HaimenHospital.Tests
         {
             Assert.Empty(_service.FreeSlots(DoctorWorkingMonday9To10(), Monday.AddDays(1), LongBefore));
         }
+
+        [Fact]
+        public void Book_SavesTheAppointment()
+        {
+            var doctor = DoctorWorkingMonday9To10();
+            var booked = _service.Book(_sara, doctor, Monday.AddHours(9), "Check-up", LongBefore);
+
+            var saved = Assert.Single(_repo.Items);
+            Assert.Equal(booked.AppointmentId, saved.AppointmentId);
+            Assert.Equal(doctor.UserId, saved.DoctorId);
+            Assert.Equal(AppointmentStatus.Booked, saved.Status);
+        }
+
+        [Fact]
+        public void Book_RefuseATakenSlot()
+        {
+            var doctor = DoctorWorkingMonday9To10();
+            _service.Book(_sara, doctor, Monday.AddHours(9), "First", LongBefore);
+
+            Assert.Throws<InvalidOperationException>(() =>
+                _service.Book(Guid.NewGuid(), doctor, Monday.AddHours(9), "Second", LongBefore));
+            Assert.Single(_repo.Items);
+        }
+
+        [Fact]
+        public void Book_RefusesATimeOutsideWorkingHours()
+        {
+            Assert.Throws<InvalidOperationException>(() =>
+                _service.Book(_sara, DoctorWorkingMonday9To10(), Monday.AddHours(11), "Check-up", LongBefore));
+        }
+
+        [Fact]
+        public void Book_RefusesATimeThatHasPassed()
+        {
+            Assert.Throws<InvalidOperationException>(() =>
+                _service.Book(_sara, DoctorWorkingMonday9To10(), Monday.AddHours(9), "Check-up", Monday.AddHours(12)));
+        }
+
+        [Fact]
+        public void Book_RefusesAnEmptyReason()
+        {
+            Assert.Throws<InvalidOperationException>(() =>
+                _service.Book(_sara, DoctorWorkingMonday9To10(), Monday.AddHours(9), "    ", LongBefore));
+            Assert.Empty(_repo.Items);
+        }
     }
 }

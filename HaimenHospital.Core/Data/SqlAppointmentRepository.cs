@@ -51,5 +51,23 @@ a.BookedByReceptionistId,
             DoctorName = r.GetString(r.GetOrdinal("DoctorName")),
             PatientName = r.GetString(r.GetOrdinal("PatientName"))
         };
+
+        public void Add(Appointment a)
+        {
+            using var connection = Db.Open();
+            using var command = new SqlCommand(
+                @"INSERT INTO Appointments (AppointmentId, PatientId, DoctorId, BookedByReceptionistId, Date, Reason, BookedAt, Status)
+                  VALUES (@id, @patientId, @doctorId, @receptionistId, @date, @reason, @bookedAt, @status)", connection);
+            command.Parameters.AddWithValue("@id", a.AppointmentId);
+            command.Parameters.AddWithValue("@patientId", a.PatientId);
+            command.Parameters.AddWithValue("@doctorId", a.DoctorId);
+            command.Parameters.AddWithValue("@receptionistId", (object?)a.BookedByReceptionistId ?? DBNull.Value);
+            command.Parameters.AddWithValue("@date", a.Date);
+            command.Parameters.AddWithValue("@reason", a.Reason);
+            command.Parameters.AddWithValue("@bookedAt", a.BookedAt);
+            command.Parameters.AddWithValue("@status", a.Status.ToString());
+
+            command.ExecuteNonQuery();
+        }
     }
 }

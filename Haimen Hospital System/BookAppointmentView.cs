@@ -1,6 +1,7 @@
 ﻿using HaimenHospital.Core.Data;
 using HaimenHospital.Core.Models;
 using HaimenHospital.Core.Services;
+using Microsoft.Data.SqlClient;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -35,10 +36,7 @@ namespace Haimen_Hospital_System
             errorProvider.Icon = Theme.ErrorIcon();
             _validator = new FormValidator(errorProvider)
                 .Require(txtReason, "Tell us the reason for the visit");
-            btnBookConfirm.Click += (_, _) =>
-            {
-                if (_validator.Validate()) (FindForm() as Dashboard)?.SetStatus("Appointment ready to book");
-            };
+            btnBookConfirm.Click += (_, _) => BookSelected();
             // Icons and motion (kept out of the designer file on purpose)
             txtSearch.IconGlyph = Theme.Glyph.Search;
             btnBookConfirm.IconGlyph = Theme.Glyph.Check;
@@ -115,6 +113,34 @@ namespace Haimen_Hospital_System
 
             if (cmbTime.Items.Count > 0) cmbTime.SelectedIndex = 0;
             else (FindForm() as Dashboard)?.SetStatus($"No free times on {date:ddd dd MMM}");
+        }
+
+        private void BookSelected()
+        {
+            if (!_validator.Validate()) return;
+            if (_selectedDoctor is null || cmbTime.SelectedItem is not DateTime slot)
+            {
+                ShowError("Choose a doctor, a day and a time first");
+                return;
+            }
+
+            try
+            {
+                var service = new AppointmentService(new SqlAppointmentRepository());
+                service.Book(_patientId, _selectedDoctor, slot, txtReason.Text, DateTime.Now);
+
+                (FindForm() as Dashboard)?.SetStatus($"Booked with {_selectedDoctor.Name} on {slot:ddd dd MMM, HH:mm}");
+                txtReason.Clear();
+                ShowFreeTimes(slot); // to reload the list
+            }
+
+            catch (InvalidOperationException ex) { ShowError(ex.Message); }
+            catch (SqlException) { ShowError("Can't reach the database. is LocalDB running?"); }
+        }
+
+        private void ShowError(string message)
+        {
+            if (FindForm() is Form form) Toast.Show(form, message, isError: true);
         }
     }
 }
