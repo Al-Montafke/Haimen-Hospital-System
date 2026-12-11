@@ -30,7 +30,7 @@
         {
             components = new System.ComponentModel.Container();
             errorProvider = new ErrorProvider(components);
-            ((System.ComponentModel.ISupportInitialize)errorProvider).BeginInit();
+            txtReason = new TextBox();
             tblRoot = new TableLayoutPanel();
             tblHeader = new TableLayoutPanel();
             flowHeader = new FlowLayoutPanel();
@@ -61,7 +61,6 @@
             tblReason = new TableLayoutPanel();
             lblReasonCaption = new Label();
             hostReason = new CardPanel();
-            txtReason = new TextBox();
             pnlSummary = new CardPanel();
             tblSummary = new TableLayoutPanel();
             lblSummaryTitle = new Label();
@@ -84,6 +83,7 @@
             tblBookButtons = new TableLayoutPanel();
             btnBookCancel = new ModernButton();
             btnBookConfirm = new ModernButton();
+            ((System.ComponentModel.ISupportInitialize)errorProvider).BeginInit();
             tblRoot.SuspendLayout();
             tblHeader.SuspendLayout();
             flowHeader.SuspendLayout();
@@ -104,6 +104,27 @@
             pnlSummarySpacer.SuspendLayout();
             tblBookButtons.SuspendLayout();
             SuspendLayout();
+            // 
+            // errorProvider
+            // 
+            errorProvider.BlinkStyle = ErrorBlinkStyle.NeverBlink;
+            errorProvider.ContainerControl = this;
+            // 
+            // txtReason
+            // 
+            txtReason.BackColor = Color.FromArgb(250, 247, 242);
+            txtReason.BorderStyle = BorderStyle.None;
+            txtReason.Dock = DockStyle.Fill;
+            txtReason.Font = new Font("Segoe UI Variable Text", 10.5F);
+            txtReason.ForeColor = Color.FromArgb(43, 45, 66);
+            errorProvider.SetIconAlignment(txtReason, ErrorIconAlignment.TopRight);
+            errorProvider.SetIconPadding(txtReason, -20);
+            txtReason.Location = new Point(14, 10);
+            txtReason.Multiline = true;
+            txtReason.Name = "txtReason";
+            txtReason.PlaceholderText = "Tell the doctor what brings you in.";
+            txtReason.Size = new Size(480, 303);
+            txtReason.TabIndex = 30;
             // 
             // tblRoot
             // 
@@ -546,20 +567,6 @@
             hostReason.Size = new Size(504, 323);
             hostReason.TabIndex = 29;
             // 
-            // txtReason
-            // 
-            txtReason.BackColor = Color.FromArgb(250, 247, 242);
-            txtReason.BorderStyle = BorderStyle.None;
-            txtReason.Dock = DockStyle.Fill;
-            txtReason.Font = new Font("Segoe UI Variable Text", 10.5F);
-            txtReason.ForeColor = Color.FromArgb(43, 45, 66);
-            txtReason.Location = new Point(14, 10);
-            txtReason.Multiline = true;
-            txtReason.Name = "txtReason";
-            txtReason.PlaceholderText = "Tell the doctor what brings you in.";
-            txtReason.Size = new Size(480, 303);
-            txtReason.TabIndex = 30;
-            // 
             // pnlSummary
             // 
             pnlSummary.BackColor = Color.Transparent;
@@ -881,6 +888,7 @@
             Controls.Add(tblRoot);
             Name = "BookAppointmentView";
             Size = new Size(1324, 808);
+            ((System.ComponentModel.ISupportInitialize)errorProvider).EndInit();
             tblRoot.ResumeLayout(false);
             tblHeader.ResumeLayout(false);
             tblHeader.PerformLayout();
@@ -909,15 +917,6 @@
             pnlSummarySpacer.ResumeLayout(false);
             tblBookButtons.ResumeLayout(false);
             ResumeLayout(false);
-            PerformLayout();
-            //
-            // errorProvider
-            //
-            errorProvider.BlinkStyle = ErrorBlinkStyle.NeverBlink;
-            errorProvider.ContainerControl = this;
-            errorProvider.SetIconAlignment(txtReason, ErrorIconAlignment.TopRight);
-            errorProvider.SetIconPadding(txtReason, -20);
-            ((System.ComponentModel.ISupportInitialize)errorProvider).EndInit();
         }
 
         #endregion
