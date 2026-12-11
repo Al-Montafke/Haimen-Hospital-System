@@ -11,6 +11,7 @@ namespace HaimenHospital.Tests
         private readonly FakeAppointmentRepository _repo = new();
         private readonly AppointmentService _service;
         private readonly Guid _sara = Guid.NewGuid();
+        private readonly Guid _doctor = Guid.NewGuid();
 
         public AppointmentServiceTests() => _service = new AppointmentService(_repo);
 
@@ -38,6 +39,16 @@ namespace HaimenHospital.Tests
             _repo.Items.Add(new Appointment { PatientId = Guid.NewGuid() });
 
             Assert.Single(_service.UpcomingForPatient(_sara));
+        }
+
+        [Fact]
+        public void UpcomingForDoctor_OnlyReturnsAppointmentsWithTheDoctorId()
+        {
+            _repo.Items.Add(new Appointment { DoctorId = _doctor });
+            _repo.Items.Add(new Appointment { DoctorId = Guid.NewGuid() });
+
+            Assert.Single(_service.UpcomingForDoctor(_doctor));
+            
         }
     }
 }

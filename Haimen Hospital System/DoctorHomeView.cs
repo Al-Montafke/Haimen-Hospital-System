@@ -1,10 +1,14 @@
-﻿using System;
+﻿using HaimenHospital.Core.Data;
+using HaimenHospital.Core.Models;
+using HaimenHospital.Core.Services;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
+
 
 namespace Haimen_Hospital_System
 {
@@ -28,6 +32,30 @@ namespace Haimen_Hospital_System
                 Motion.CountUp(lblStatSeen, 12, 800, 290);
                 Motion.CountUp(lblStatFree, 4, 800, 360);
             };
+        }
+
+        public DoctorHomeView(Guid doctorId) : this()
+        {
+            ShowAppointments(doctorId);
+        }
+
+        private void ShowAppointments(Guid doctorId)
+        {
+            foreach (var sample in flowAppointments.Controls.OfType<AppointmentCardView>().ToList())
+            {
+                flowAppointments.Controls.Remove(sample);
+                sample.Dispose();
+            }
+
+            var service = new AppointmentService(new SqlAppointmentRepository());
+            int position = 0;
+            foreach (var appointment in service.UpcomingForDoctor(doctorId))
+            {
+                var card = new AppointmentCardView();
+                card.Fill(appointment, "Patient");
+                flowAppointments.Controls.Add(card);
+                flowAppointments.Controls.SetChildIndex(card, position++);
+            }
         }
     }
 }

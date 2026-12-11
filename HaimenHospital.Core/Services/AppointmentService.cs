@@ -18,5 +18,11 @@ namespace HaimenHospital.Core.Services
                 .Where(a => a.Status is AppointmentStatus.Booked or 
                 AppointmentStatus.Rescheduled)
                 .ToList();
+
+        public List<Appointment> UpcomingForDoctor(Guid doctorId) => 
+            _appointments.GetForDoctor(doctorId)
+                .Where(a => a.Status is AppointmentStatus.Booked or
+                AppointmentStatus.Rescheduled)
+                .ToList();
     }
 }

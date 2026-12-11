@@ -49,8 +49,8 @@ namespace Haimen_Hospital_System
         public void Fill(Appointment a, string personCaption = "Doctor")
         {
             AppointmentNo = "APT-" + a.AppointmentId.ToString()[..4].ToUpper();
-            PersonCaption = PersonCaption;
-            PersonName = PersonCaption == "Doctor" ? a.DoctorName : a.PatientName;
+            PersonCaption = personCaption;
+            PersonName = personCaption == "Doctor" ? a.DoctorName : a.PatientName;
             VisitDate = a.Date.ToString("dd MMM yyyy, HH:mm");
             BookedAt = a.BookedAt.ToString("dd MMM yyyy");
             Status = a.Status.ToString();

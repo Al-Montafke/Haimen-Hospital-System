@@ -113,7 +113,7 @@ namespace Haimen_Hospital_System
 
         private Control HomeView() => _role switch
         {
-            UserRole.Doctor => new DoctorHomeView(),
+            UserRole.Doctor => new DoctorHomeView(_user.UserId),
             UserRole.Receptionist => new ReceptionistHomeView(),
             UserRole.Admin => new AdminHomeView(),
             _ => new PatientHomeView(_user.UserId),
