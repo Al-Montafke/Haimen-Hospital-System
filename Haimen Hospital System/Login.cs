@@ -28,14 +28,14 @@ namespace Haimen_Hospital_System
                     User? user = _auth.Login(txtemaillog.Text, txtpasslog.Text);
                     if (user is null)
                     {
-                        Toast.Show(this, "Email or password is incorrect");
+                        Toast.Show(this, "Email or password is incorrect", isError: true);
                         return;
                     }
                     OpenDashboard(user);
                 }
                 catch (SqlException)
                 {
-                    Toast.Show(this, "Can't reach the database. Is LocalDB running?");
+                    Toast.Show(this, "Can't reach the database. Is LocalDB running?", isError: true);
                 }
             };
 

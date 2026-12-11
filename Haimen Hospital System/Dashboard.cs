@@ -227,7 +227,7 @@ namespace Haimen_Hospital_System
             string part = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
             var words = lblusr.Text.Split(' ', StringSplitOptions.RemoveEmptyEntries);
             // "Dr. Samir Haddad" is greeted as "Dr. Haddad", everyone else by first name
-            string first = words.Length > 1 && words[0] is "Dr." or $"Dr. {words[^1]}" : words.FirstOrDefault() ?? "";
+            string first = words.Length > 1 && words[0] is "Dr." or "Dr" ? $"Dr. {words[^1]}" : words.FirstOrDefault() ?? "";
             return first.Length > 0 ? $"{part}, {first}" : part;
         }
 

@@ -35,11 +35,11 @@ namespace Haimen_Hospital_System
                 }
                 catch (InvalidOperationException ex)   // email or National ID already used
                 {
-                    Toast.Show(this, ex.Message);
+                    Toast.Show(this, ex.Message, isError: true);
                 }
                 catch (SqlException)
                 {
-                    Toast.Show(this, "Can't reach the database. Is LocalDB running?");
+                    Toast.Show(this, "Can't reach the database. Is LocalDB running?", isError: true);
                 }
             };
 

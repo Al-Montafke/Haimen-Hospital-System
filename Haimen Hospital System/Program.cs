@@ -31,7 +31,7 @@ namespace Haimen_Hospital_System
                 }
                 // No dashboard open (Login, Sign up, a dialog): a toast on whichever window is in front
                 var form = Form.ActiveForm;
-                if (form != null) Toast.Show(form, "Something went wrong: " + ex.Message);
+                if (form != null) Toast.Show(form, "Something went wrong: " + ex.Message, isError: true);
             }
             catch
             {

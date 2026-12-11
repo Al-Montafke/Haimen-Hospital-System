@@ -12,22 +12,24 @@ namespace Haimen_Hospital_System
 
         private readonly Form _owner;
         private readonly string _message;
+        private readonly bool _isError;
         private readonly Tween _fade = new(0f);
         private readonly System.Windows.Forms.Timer _hold = new();
 
         /// <summary>Shows a toast over the owner. A toast already showing is replaced.</summary>
-        public static void Show(Form owner, string message, int holdMilliseconds = 3200)
+        public static void Show(Form owner, string message, int holdMilliseconds = 3200, bool isError = false)
         {
             if (Motion.IsDesign(owner) || owner.IsDisposed || !owner.IsHandleCreated) return;
             _current?.CloseNow();
-            _current = new Toast(owner, message, holdMilliseconds);
+            _current = new Toast(owner, message, holdMilliseconds, isError);
             _current.Display();
         }
 
-        private Toast(Form owner, string message, int holdMs)
+        private Toast(Form owner, string message, int holdMs, bool isError)
         {
             _owner = owner;
             _message = message;
+            _isError = isError;
             FormBorderStyle = FormBorderStyle.None;
             ShowInTaskbar = false;
             StartPosition = FormStartPosition.Manual;
@@ -101,11 +103,15 @@ namespace Haimen_Hospital_System
             g.SmoothingMode = SmoothingMode.AntiAlias;
             g.Clear(Theme.Text);
 
+            Color discColor = _isError ? Theme.Danger : Theme.Primary;
+            string glyph = _isError ? Theme.Glyph.Warning : Theme.Glyph.Check;
+            Color glyphColor = _isError ? Color.FromArgb(255, 120, 110) : Color.FromArgb(255, 150, 112);
+
             // Icon disc
-            using (var disc = new SolidBrush(Color.FromArgb(70, Theme.Primary)))
+            using (var disc = new SolidBrush(Color.FromArgb(70, discColor)))
                 g.FillEllipse(disc, 14, (Height - 22) / 2, 22, 22);
             using (var iconFont = new Font(Theme.IconFamily, 10f))
-                TextRenderer.DrawText(g, Theme.Glyph.Check, iconFont, new Rectangle(14, (Height - 22) / 2, 22, 22), Color.FromArgb(255, 150, 112),
+                TextRenderer.DrawText(g, glyph, iconFont, new Rectangle(14, (Height - 22) / 2, 22, 22), glyphColor,
                     TextFormatFlags.NoPadding | TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
 
             TextRenderer.DrawText(g, _message, Theme.Small, new Rectangle(46, 0, Width - 60, Height), Color.White,
