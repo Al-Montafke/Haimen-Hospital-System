@@ -5,6 +5,7 @@ using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
+using HaimenHospital.Core.Models;
 
 namespace Haimen_Hospital_System
 {
@@ -24,6 +25,34 @@ namespace Haimen_Hospital_System
             picDoctor.Image = Properties.Resources.Drake_Remoray;
             lbldocname.Text = "Drake Remoray";
             lblprofession.Text = "Surgeon";
+        }
+
+        public void ShowDoctor(Doctor doctor)
+        {
+            lbldocname.Text = doctor.Name;
+            lblprofession.Text = doctor.Speciality;
+            picDoctor.Image = null;
+            picDoctor.Initials = Avatar.InitialsOf(doctor.Name);
+            lblMonth.Text = DateTime.Today.ToString("MMMM yyyy");
+
+            var cards = new[] { dayCardView1, dayCardView2, dayCardView3, dayCardView4, dayCardView5, dayCardView6, dayCardView7 };
+            for (int i = 0; i < cards.Length; i++)
+            {
+                var date = DateTime.Today.AddDays(i);
+                var hours = doctor.Schedule.Where(h => h.Day == date.DayOfWeek).ToList();
+
+                cards[i].DayName = date.ToString("ddd dd");
+                if (hours.Count == 0)
+                {
+                    cards[i].TimeStart = "Day off";
+                    cards[i].TimeEnd = "";
+                }
+                else
+                {
+                    cards[i].TimeStart = hours.Min(h => h.Start).ToString("HH:mm");
+                    cards[i].TimeEnd = hours.Max(h => h.End).ToString("HH:mm");
+                }
+            }
         }
     }
 }

@@ -15,6 +15,8 @@ namespace Haimen_Hospital_System
         private readonly FormValidator _validator;
         private readonly Guid _patientId;
 
+        private Doctor? _selectedDoctor;
+
         public BookAppointmentView()
         {
             InitializeComponent();
@@ -52,8 +54,18 @@ namespace Haimen_Hospital_System
             {
                 var card = new DoctorCardView();
                 card.Fill(doctor);
+                card.Click += (_, _) => SelectDoctor(card.Doctor!);
                 flowDoctors.Controls.Add(card);
             }
-        } 
+
+            var first = flowDoctors.Controls.OfType<DoctorCardView>().FirstOrDefault();
+            if (first?.Doctor != null) SelectDoctor(first.Doctor);
+        }
+        private void SelectDoctor(Doctor doctor)
+        {
+            _selectedDoctor = doctor;
+            availabilityPicker.ShowDoctor(doctor);
+        }
+
     }
 }

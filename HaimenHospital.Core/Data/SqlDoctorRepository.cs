@@ -23,6 +23,7 @@ public class SqlDoctorRepository : IDoctorRepository
         using var reader = command.ExecuteReader();
         while (reader.Read())
             doctors.Add(Map(reader));
+        LoadSchedules(doctors);
         return doctors;
     }
 
@@ -36,6 +37,25 @@ public class SqlDoctorRepository : IDoctorRepository
         Room = r.GetInt32(r.GetOrdinal("Room")),
         PhotoPath = r["PhotoPath"] as string,
     };
+
+    private static void LoadSchedules(List<Doctor> doctors)
+    {
+        var byId = doctors.ToDictionary(d => d.UserId);
+        using var connection = Db.Open();
+        using var command = new SqlCommand(
+            "SELECT DoctorId, Day, StartTime, EndTime FROM DoctorSchedule ORDER BY Day, StartTime", connection); 
+        using var reader = command.ExecuteReader();
+        while (reader.Read())
+        {
+            var doctorId = reader.GetGuid(reader.GetOrdinal("DoctorId"));
+            if (!byId.TryGetValue(doctorId, out var doctor)) continue;
+
+            doctor.Schedule.Add(new WorkingHours(
+                (DayOfWeek)reader.GetByte(reader.GetOrdinal("Day")),
+                TimeOnly.FromTimeSpan(reader.GetTimeSpan(reader.GetOrdinal("StartTime"))),
+                TimeOnly.FromTimeSpan(reader.GetTimeSpan(reader.GetOrdinal("EndTime")))));
+        }
+    }
 
 }
 
