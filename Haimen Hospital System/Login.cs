@@ -61,7 +61,7 @@ namespace Haimen_Hospital_System
 
         private void OpenDashboard(User user)
         {
-            var dashboard = new Dashboard(Enum.Parse<UserRole>(user.Role.ToString()));
+            var dashboard = new Dashboard(user);
             dashboard.FormClosed += (_, _) =>
             {
                 if (dashboard.LoggedOut) Show(); // Logout returns here; closing the window ends the app

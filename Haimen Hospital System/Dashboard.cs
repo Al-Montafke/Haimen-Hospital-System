@@ -1,10 +1,13 @@
-﻿namespace Haimen_Hospital_System
+﻿using HaimenHospital.Core.Models;
+
+namespace Haimen_Hospital_System
 {
     /// <summary>Who is signed in. Decides which sidebar items and which home page the Dashboard shows.</summary>
     public enum UserRole { Patient, Doctor, Receptionist, Admin }
 
     public partial class Dashboard : Form
     {
+        private readonly User _user;
         private readonly UserRole _role;
 
         /// <summary>One page of the shell: which sidebar item shows it, its breadcrumb text and how to build it.</summary>
@@ -22,12 +25,12 @@
         /// <summary>True when the user pressed Logout (as opposed to closing the window).</summary>
         public bool LoggedOut { get; private set; }
 
-        /// <summary>Opens the dashboard for a patient (what Login does).</summary>
-        public Dashboard() : this(UserRole.Patient) { }
+        /// <summary>Opens the dashboard for a user, based on role.</summary>
 
-        public Dashboard(UserRole role)
+        public Dashboard(User user)
         {
-            _role = role;
+            _user = user;
+            _role = Enum.Parse<UserRole>(user.Role.ToString());
             InitializeComponent();
             Theme.Apply(this);
 
@@ -46,13 +49,7 @@
             btnlogout.IconGlyph = Theme.Glyph.SignOut;
 
             // Who is signed in follows the role
-            lblusr.Text = _role switch
-            {
-                UserRole.Doctor => "Dr. Samir Haddad",
-                UserRole.Receptionist => "Marta Kowalski",
-                UserRole.Admin => "Daniel Brooks",
-                _ => "Priya Nair",
-            };
+            lblusr.Text = _user.Name;
             lblrole.Text = _role.ToString();
 
             // The avatar shows the initials of whoever lblusr names
@@ -119,7 +116,7 @@
             UserRole.Doctor => new DoctorHomeView(),
             UserRole.Receptionist => new ReceptionistHomeView(),
             UserRole.Admin => new AdminHomeView(),
-            _ => new PatientHomeView(),
+            _ => new PatientHomeView(_user.UserId),
         };
 
         /// <summary>Shows only this role's sidebar items, stacked from the top with the group headings between.</summary>
@@ -230,7 +227,7 @@
             string part = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
             var words = lblusr.Text.Split(' ', StringSplitOptions.RemoveEmptyEntries);
             // "Dr. Samir Haddad" is greeted as "Dr. Haddad", everyone else by first name
-            string first = words.Length > 1 && words[0] == "Dr." ? $"Dr. {words[^1]}" : words.FirstOrDefault() ?? "";
+            string first = words.Length > 1 && words[0] is "Dr." or $"Dr. {words[^1]}" : words.FirstOrDefault() ?? "";
             return first.Length > 0 ? $"{part}, {first}" : part;
         }
 

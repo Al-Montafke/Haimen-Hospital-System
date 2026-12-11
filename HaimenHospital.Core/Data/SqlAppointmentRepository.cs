@@ -1,0 +1,55 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using HaimenHospital.Core.Models;
+using Microsoft.Data.SqlClient;
+
+namespace HaimenHospital.Core.Data
+{
+    public class SqlAppointmentRepository : IAppointmentRepository
+    {
+        private const string SelectWithNames =
+            @"SELECT a.AppointmentId, a.PatientId, a.DoctorId,
+a.BookedByReceptionistId,
+                    a.Date, a.Reason, a.BookedAt, a.Status,
+                    d.Name AS DoctorName, p.Name AS PatientName
+            FROM Appointments a
+            JOIN Users d ON d.UserId = a.DoctorId
+            JOIN Users p ON p.UserId = a.PatientId ";
+
+        public List<Appointment> GetForPatient(Guid patientId) =>
+            Query(SelectWithNames + "WHERE a.PatientId = @id ORDER BY a.Date", patientId);
+
+        public List<Appointment> GetForDoctor(Guid doctorId) =>
+            Query(SelectWithNames + "WHERE a.DoctorId = @id ORDER BY a.Date", doctorId);
+
+        private static List<Appointment> Query(string sql, Guid id)
+        {
+            using var connection = Db.Open();
+            using var command = new SqlCommand(sql, connection);
+            command.Parameters.AddWithValue("@id", id);
+
+            var list = new List<Appointment>();
+            using var reader = command.ExecuteReader();
+            while (reader.Read())
+                list.Add(Map(reader));
+            return list;
+
+        }
+
+        private static Appointment Map(SqlDataReader r) => new()
+        {
+            AppointmentId = r.GetGuid(r.GetOrdinal("AppointmentId")),
+            PatientId = r.GetGuid(r.GetOrdinal("PatientId")),
+            DoctorId = r.GetGuid(r.GetOrdinal("DoctorId")),
+            BookedByReceptionistId = r["BookedByReceptionistId"] as Guid?, // Since it's null when the patient is the one who booked
+
+            Date = r.GetDateTime(r.GetOrdinal("Date")),
+            Reason = r.GetString(r.GetOrdinal("Reason")),
+            BookedAt = r.GetDateTime(r.GetOrdinal("BookedAt")),
+            Status = Enum.Parse<AppointmentStatus>(r.GetString(r.GetOrdinal("Status"))),
+            DoctorName = r.GetString(r.GetOrdinal("DoctorName")),
+            PatientName = r.GetString(r.GetOrdinal("PatientName"))
+        };
+    }
+}

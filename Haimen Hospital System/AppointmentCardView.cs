@@ -5,6 +5,7 @@ using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
+using HaimenHospital.Core.Models;
 
 namespace Haimen_Hospital_System
 {
@@ -45,5 +46,18 @@ namespace Haimen_Hospital_System
 
         [Category("Data"), DesignerSerializationVisibility(DesignerSerializationVisibility.Visible), Description("Month on the date badge")]
         public string BadgeMonth { get => lblBadgeMonth.Text; set => lblBadgeMonth.Text = value; }
+        public void Fill(Appointment a, string personCaption = "Doctor")
+        {
+            AppointmentNo = "APT-" + a.AppointmentId.ToString()[..4].ToUpper();
+            PersonCaption = PersonCaption;
+            PersonName = PersonCaption == "Doctor" ? a.DoctorName : a.PatientName;
+            VisitDate = a.Date.ToString("dd MMM yyyy, HH:mm");
+            BookedAt = a.BookedAt.ToString("dd MMM yyyy");
+            Status = a.Status.ToString();
+            Reason = a.Reason;
+            BadgeDay = a.Date.ToString("dd");
+            BadgeMonth = a.Date.ToString("MMM").ToUpper();
+        }
     }
 }
+

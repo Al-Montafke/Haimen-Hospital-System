@@ -1,4 +1,7 @@
-﻿using System;
+﻿using HaimenHospital.Core.Data;
+using HaimenHospital.Core.Models;
+using HaimenHospital.Core.Services;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -10,6 +13,7 @@ namespace Haimen_Hospital_System
 {
     public partial class PatientHomeView : UserControl
     {
+        // The empty constructor is for the designer to not break, when the designer loads, a _user.UserId can't pass.
         public PatientHomeView()
         {
             InitializeComponent();
@@ -23,7 +27,6 @@ namespace Haimen_Hospital_System
             // Cards stretch to the width of their list
             FlowFit.Apply(pnlAppointments);
             FlowFit.Apply(pnlRecords);
-            ExampleData.Fill(new[] { appointmentCard1, appointmentCard2 }, ExampleData.PatientAppointments);
             ExampleData.Fill(new[] { recordCard1, recordCard2, recordCard3 });
 
             // The stat tiles count up the first time the page is shown.
@@ -34,6 +37,29 @@ namespace Haimen_Hospital_System
                 Motion.CountUp(lblStatRecords, pnlRecords.Controls.OfType<RecordCardView>().Count(), 800, 400);
                 Motion.CountUp(lblStatDays, 3, 800, 450);
             };
+        }
+        public PatientHomeView(Guid patientId) : this()
+        {
+            ShowAppointments(patientId);
+        }
+
+        private void ShowAppointments(Guid patientId)
+        {
+            foreach (var sample in pnlAppointments.Controls.OfType<AppointmentCardView>().ToList())
+            {
+                pnlAppointments.Controls.Remove(sample);
+                sample.Dispose();
+            }
+
+            var service = new AppointmentService(new SqlAppointmentRepository());
+            int position = 0; 
+            foreach (var appointment in service.UpcomingForPatient(patientId))
+            {
+                var card = new AppointmentCardView();
+                card.Fill(appointment, "Doctor");
+                pnlAppointments.Controls.Add(card);
+                pnlAppointments.Controls.SetChildIndex(card, position++);
+            }
         }
     }
 }

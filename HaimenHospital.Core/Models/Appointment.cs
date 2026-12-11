@@ -6,6 +6,8 @@ namespace HaimenHospital.Core.Models
 {
     public class Appointment
     {
+        public string DoctorName { get; set; } = "";
+        public string PatientName { get; set; } = "";
         public Guid AppointmentId { get; set; } = Guid.NewGuid();
         public Guid PatientId { get; set; }
         public Guid DoctorId { get; set; }
