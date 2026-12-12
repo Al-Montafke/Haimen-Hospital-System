@@ -66,5 +66,21 @@ namespace HaimenHospital.Core.Services
             _appointments.Add(appointment);
             return appointment;
         }
+
+        public void Cancel(Appointment appointment)
+        {
+            appointment.Cancel();
+
+            _appointments.Update(appointment);
+        }
+
+        public void Reschedule(Appointment appointment, Doctor doctor, DateTime newSlot, DateTime now)
+        {
+            if (!FreeSlots(doctor, newSlot, now).Contains(newSlot))
+                throw new InvalidOperationException("That time is no longer free. Please pick another.");
+
+            appointment.Reschedule(newSlot);
+            _appointments.Update(appointment);
+        }
     }
 }

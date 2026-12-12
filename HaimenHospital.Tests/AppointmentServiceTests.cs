@@ -144,5 +144,58 @@ namespace HaimenHospital.Tests
                 _service.Book(_sara, DoctorWorkingMonday9To10(), Monday.AddHours(9), "    ", LongBefore));
             Assert.Empty(_repo.Items);
         }
+
+        [Fact]
+        public void Cancel_BookedAppointment_SavesCancelled()
+        {
+            var doctor = DoctorWorkingMonday9To10();
+            var cancelled = new Appointment { PatientId = _sara, Date = Monday.AddHours(9) };
+            _repo.Items.Add(cancelled);
+
+            _service.Cancel(cancelled);
+            Assert.Equal(AppointmentStatus.Cancelled, _repo.Items[0].Status);
+        }
+
+        [Fact]
+        public void Cancel_CompletedAppointment_Throws()
+        {
+            var doctor = DoctorWorkingMonday9To10();
+            var completed = new Appointment { DoctorId = doctor.UserId, Date = Monday.AddHours(10) };
+
+            completed.Complete();
+            _repo.Items.Add(completed);
+
+            Assert.Throws<InvalidOperationException>(() => _service.Cancel(completed));
+            Assert.Equal(AppointmentStatus.Completed, completed.Status);
+        }
+
+        [Fact]
+        public void Reschedule_ToTakenSlot_Throws()
+        {
+            var doctor = DoctorWorkingMonday9To10();
+            var first = new Appointment { DoctorId = doctor.UserId, Date = Monday.AddHours(9) };
+            var second = new Appointment { DoctorId = doctor.UserId, Date = Monday.AddHours(9.5) };
+
+            _repo.Items.AddRange(new[] { first, second });
+
+            Assert.Throws<InvalidOperationException>(() =>
+                _service.Reschedule(first, doctor, Monday.AddHours(9.5), LongBefore));
+        }
+
+        [Fact]
+
+        public void Reschedule_ToFreeSlot_MovesDateAndStatus()
+        {
+
+            var doc = DoctorWorkingMonday9To10();
+            var appointment = new Appointment { DoctorId = doc.UserId, Date = Monday.AddHours(9) };
+
+            _repo.Items.Add(appointment);
+
+            _service.Reschedule(appointment, doc, Monday.AddHours(9.5), LongBefore);
+
+            Assert.Equal(Monday.AddHours(9.5), appointment.Date);
+            Assert.Equal(AppointmentStatus.Rescheduled, appointment.Status);
+        }
     }
 }

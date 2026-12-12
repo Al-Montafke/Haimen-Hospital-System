@@ -69,5 +69,18 @@ a.BookedByReceptionistId,
 
             command.ExecuteNonQuery();
         }
+
+        public void Update(Appointment a)
+        {
+            using var connection = Db.Open();
+            using var command = new SqlCommand(
+                @"UPDATE Appointments SET Date = @date, Status = @status WHERE
+                  AppointmentId = @id", connection);
+            command.Parameters.AddWithValue("@id", a.AppointmentId);
+            command.Parameters.AddWithValue("@date", a.Date);
+            command.Parameters.AddWithValue("@status", a.Status.ToString());
+            
+            command.ExecuteNonQuery();
+        }
     }
 }

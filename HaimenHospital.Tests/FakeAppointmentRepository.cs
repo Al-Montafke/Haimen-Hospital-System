@@ -17,6 +17,12 @@ namespace HaimenHospital.Tests
             Items.Where(a => a.DoctorId == doctorId).OrderBy(a => a.Date).ToList();
 
         public void Add(Appointment appointment) => Items.Add(appointment);
+
+        public void Update(Appointment appointment)
+        {
+            var i = Items.FindIndex(a => a.AppointmentId == appointment.AppointmentId);
+            Items[i] = appointment;
+        }
     }
 
 }
