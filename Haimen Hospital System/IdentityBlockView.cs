@@ -188,6 +188,22 @@ namespace Haimen_Hospital_System
             Age = age; Birthday = birthday; Email = email; Initials = initials;
         }
 
+        /// <summary>Shows the signed-in user (real data from the database instead of the sample person).</summary>
+        public void ShowUser(HaimenHospital.Core.Models.User user)
+        {
+            ShowPerson(user.Name, CodeOf(user.UserId), user.NationalId, OrNotStated(user.Gender), user.Age.ToString(),
+                       user.Birthday.ToString("dd MMM yyyy"), user.Email, Avatar.InitialsOf(user.Name));
+        }
+
+        /// <summary>The short code shown as the user ID: first letter + last four of the id (D0000000-...-000000000001 -> HMN-D0001).</summary>
+        public static string CodeOf(Guid userId)
+        {
+            var id = userId.ToString("N").ToUpper();
+            return "HMN-" + id[0] + id[^4..];
+        }
+
+        public static string OrNotStated(string value) => string.IsNullOrWhiteSpace(value) ? "Not stated" : value;
+
         [Category("Appearance")]
         [Browsable(true)]
         [DefaultValue("")]

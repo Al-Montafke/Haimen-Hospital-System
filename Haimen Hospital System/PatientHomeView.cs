@@ -13,6 +13,8 @@ namespace Haimen_Hospital_System
 {
     public partial class PatientHomeView : UserControl
     {
+        private int _daysToNextVisit = 3; // the sample value the designer shows; the real one is set from the appointments
+
         // The empty constructor is for the designer to not break, when the designer loads, a _user.UserId can't pass.
         public PatientHomeView()
         {
@@ -35,12 +37,28 @@ namespace Haimen_Hospital_System
             {
                 Motion.CountUp(lblStatUpcoming, pnlAppointments.Controls.OfType<AppointmentCardView>().Count(), 800, 350);
                 Motion.CountUp(lblStatRecords, pnlRecords.Controls.OfType<RecordCardView>().Count(), 800, 400);
-                Motion.CountUp(lblStatDays, 3, 800, 450);
+                Motion.CountUp(lblStatDays, _daysToNextVisit, 800, 450);
             };
         }
-        public PatientHomeView(Guid patientId) : this()
+        public PatientHomeView(User user) : this()
         {
-            ShowAppointments(patientId);
+            ShowProfile(user);
+            ShowAppointments(user.UserId);
+        }
+
+        // The profile card and "User information" show the signed-in patient instead of the sample person
+        private void ShowProfile(User user)
+        {
+            lblProfileName.Text = user.Name;
+            picuimg.Initials = Avatar.InitialsOf(user.Name);
+            lbluid.Text = IdentityBlockView.CodeOf(user.UserId);
+            lblnid.Text = user.NationalId;
+            lblname.Text = user.Name;
+            lblgndr.Text = IdentityBlockView.OrNotStated(user.Gender);
+            lblage.Text = user.Age.ToString();
+            lblbday.Text = user.Birthday.ToString("dd MMM yyyy");
+            lblmail.Text = user.Email;
+            lblethn.Text = IdentityBlockView.OrNotStated(user.Ethnicity);
         }
 
         private void ShowAppointments(Guid patientId)
@@ -52,8 +70,11 @@ namespace Haimen_Hospital_System
             }
 
             var service = new AppointmentService(new SqlAppointmentRepository());
-            int position = 0; 
-            foreach (var appointment in service.UpcomingForPatient(patientId))
+            var upcoming = service.UpcomingForPatient(patientId);
+            _daysToNextVisit = upcoming.Count == 0 ? 0 : (upcoming.Min(a => a.Date).Date - DateTime.Today).Days;
+
+            int position = 0;
+            foreach (var appointment in upcoming)
             {
                 var card = new AppointmentCardView();
                 card.Fill(appointment, "Doctor");

@@ -113,10 +113,10 @@ namespace Haimen_Hospital_System
 
         private Control HomeView() => _role switch
         {
-            UserRole.Doctor => new DoctorHomeView(_user.UserId),
-            UserRole.Receptionist => new ReceptionistHomeView(),
-            UserRole.Admin => new AdminHomeView(),
-            _ => new PatientHomeView(_user.UserId),
+            UserRole.Doctor => new DoctorHomeView(_user),
+            UserRole.Receptionist => new ReceptionistHomeView(_user),
+            UserRole.Admin => new AdminHomeView(_user),
+            _ => new PatientHomeView(_user),
         };
 
         /// <summary>Shows only this role's sidebar items, stacked from the top with the group headings between.</summary>
@@ -231,15 +231,8 @@ namespace Haimen_Hospital_System
             return first.Length > 0 ? $"{part}, {first}" : part;
         }
 
-        // Double-buffers the whole window so the sidebar pill and page swaps do not flicker
-        protected override CreateParams CreateParams
-        {
-            get
-            {
-                var cp = base.CreateParams;
-                cp.ExStyle |= 0x02000000; // WS_EX_COMPOSITED
-                return cp;
-            }
-        }
+        // No WS_EX_COMPOSITED on this window: with it, every page that has a TextBox (Book, Search, Register...)
+        // repainted the whole window nonstop and kept one CPU core at 100%. The sidebar, its items and the
+        // page-slide overlay are double-buffered on their own, so nothing flickers without it.
     }
 }

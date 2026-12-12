@@ -1,4 +1,5 @@
-﻿using System;
+﻿using HaimenHospital.Core.Models;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -27,6 +28,11 @@ namespace Haimen_Hospital_System
                 Motion.CountUp(lblStatCheckedIn, 5, 800, 290);
                 Motion.CountUp(lblStatWalkIns, 2, 800, 360);
             };
+        }
+
+        public ReceptionistHomeView(User user) : this()
+        {
+            identityBlockHome.ShowUser(user);
         }
     }
 }

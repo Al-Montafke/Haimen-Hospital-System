@@ -14,6 +14,11 @@ namespace Haimen_Hospital_System
 {
     public partial class DoctorHomeView : UserControl
     {
+        // The designer shows these sample numbers; the User constructor replaces them with real ones
+        private int? _todayCount;
+        private int _seenCount = 12;
+        private int _freeCount = 4;
+
         public DoctorHomeView()
         {
             InitializeComponent();
@@ -27,16 +32,35 @@ namespace Haimen_Hospital_System
             // The first two tiles count the cards in the lists below; the others are the day's tallies.
             Load += (_, _) =>
             {
-                Motion.CountUp(lblStatToday, flowAppointments.Controls.OfType<AppointmentCardView>().Count(), 800, 150);
+                Motion.CountUp(lblStatToday, _todayCount ?? flowAppointments.Controls.OfType<AppointmentCardView>().Count(), 800, 150);
                 Motion.CountUp(lblStatRecords, flowRecords.Controls.OfType<RecordCardView>().Count(), 800, 220);
-                Motion.CountUp(lblStatSeen, 12, 800, 290);
-                Motion.CountUp(lblStatFree, 4, 800, 360);
+                Motion.CountUp(lblStatSeen, _seenCount, 800, 290);
+                Motion.CountUp(lblStatFree, _freeCount, 800, 360);
             };
         }
 
-        public DoctorHomeView(Guid doctorId) : this()
+        public DoctorHomeView(User user) : this()
         {
-            ShowAppointments(doctorId);
+            identityBlockHome.ShowUser(user);
+            lblAppointmentsCaption.Text = "Upcoming appointments"; // the list shows every upcoming visit, not only today's
+            ShowAppointments(user.UserId);
+            CountDay(user.UserId);
+        }
+
+        // The tiles: today's visits, different patients seen since Monday, and free half-hour slots left today
+        private void CountDay(Guid doctorId)
+        {
+            var all = new SqlAppointmentRepository().GetForDoctor(doctorId);
+            var monday = DateTime.Today.AddDays(-(((int)DateTime.Today.DayOfWeek + 6) % 7));
+
+            _todayCount = all.Count(a => a.Date.Date == DateTime.Today
+                                         && a.Status is AppointmentStatus.Booked or AppointmentStatus.Rescheduled);
+            _seenCount = all.Where(a => a.Status == AppointmentStatus.Completed && a.Date >= monday)
+                            .Select(a => a.PatientId).Distinct().Count();
+
+            var doctor = new SqlDoctorRepository().GetAll().FirstOrDefault(d => d.UserId == doctorId);
+            var service = new AppointmentService(new SqlAppointmentRepository());
+            _freeCount = doctor is null ? 0 : service.FreeSlots(doctor, DateTime.Today, DateTime.Now).Count;
         }
 
         private void ShowAppointments(Guid doctorId)

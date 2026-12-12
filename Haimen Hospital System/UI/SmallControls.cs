@@ -117,7 +117,7 @@ namespace Haimen_Hospital_System
         /// <summary>"Elena Rostova" becomes "ER".</summary>
         public static string InitialsOf(string? name)
         {
-            var parts = (name ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries).Where(w => w != "Dr.").ToArray();
+            var parts = (name ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries).Where(w => w.TrimEnd('.') is not ("Dr" or "dr")).ToArray();
             if (parts.Length == 0) return "";
             if (parts.Length == 1) return parts[0][..1].ToUpperInvariant();
             return (parts[0][..1] + parts[^1][..1]).ToUpperInvariant();

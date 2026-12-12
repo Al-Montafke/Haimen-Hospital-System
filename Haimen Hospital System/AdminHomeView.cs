@@ -1,4 +1,5 @@
-﻿using System;
+﻿using HaimenHospital.Core.Models;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -33,6 +34,11 @@ namespace Haimen_Hospital_System
                 Motion.CountUp(lblStatBugs, lvBugReports.Items.Count, 800, 290);
                 Motion.CountUp(lblStatUsers, 48, 800, 360);
             };
+        }
+
+        public AdminHomeView(User user) : this()
+        {
+            identityBlockHome.ShowUser(user);
         }
 
         private static void AddRows(ListView list, params (string, string, string)[] rows)

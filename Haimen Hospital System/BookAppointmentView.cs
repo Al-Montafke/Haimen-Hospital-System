@@ -49,6 +49,8 @@ namespace Haimen_Hospital_System
             availabilityPicker.DayChosen += ShowFreeTimes;
             cmbTime.FormattingEnabled = true;
             cmbTime.FormatString = "ddd dd MMM, HH:mm";
+            cmbTime.SelectedIndexChanged += (_, _) => ShowSummary();
+            txtSearch.PlaceholderText = "Doctor name"; // the designer's sample name is only for the design view
             ShowDoctors();
         }
 
@@ -76,6 +78,27 @@ namespace Haimen_Hospital_System
             _selectedDoctor = doctor;
             availabilityPicker.ShowDoctor(doctor);
             cmbTime.Items.Clear();
+            ShowSummary();
+        }
+
+        // The Summary card repeats what is chosen so far: the doctor, then the day and time once one is picked
+        private void ShowSummary()
+        {
+            if (_selectedDoctor is null) return;
+            lblSummaryDoctor.Text = $"{_selectedDoctor.Name}, {_selectedDoctor.Speciality}";
+            lblSummaryRoom.Text = $"R{_selectedDoctor.Room}";
+            lblSummaryWhere.Text = $"Level {_selectedDoctor.Room / 100}"; // rooms are numbered by floor: R204 is on level 2
+
+            if (cmbTime.SelectedItem is DateTime slot)
+            {
+                lblSummaryDate.Text = slot.ToString("ddd dd MMM yyyy");
+                lblSummaryTime.Text = $"{slot:HH:mm} - {slot.AddMinutes(30):HH:mm}";
+            }
+            else
+            {
+                lblSummaryDate.Text = "Choose a day";
+                lblSummaryTime.Text = "-";
+            }
         }
 
         private void AddTimeRow()
