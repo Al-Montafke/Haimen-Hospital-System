@@ -11,10 +11,16 @@ namespace Haimen_Hospital_System
 {
     public partial class AppointmentCardView : UserControl
     {
+
+        public Appointment? Appointment { get; private set; }
+        public event EventHandler? CancelClicked;
+        public event EventHandler? RescheduleClicked;
         public AppointmentCardView()
         {
             InitializeComponent();
             Theme.Apply(this);
+            btncncl.Click += (_, e) => CancelClicked?.Invoke(this, e);
+            btnresched.Click += (_, e) => RescheduleClicked?.Invoke(this, e);
         }
 
         // The card's labels keep the designer's names, so these properties are the readable way to fill them.
@@ -48,6 +54,7 @@ namespace Haimen_Hospital_System
         public string BadgeMonth { get => lblBadgeMonth.Text; set => lblBadgeMonth.Text = value; }
         public void Fill(Appointment a, string personCaption = "Doctor")
         {
+            Appointment = a;
             AppointmentNo = "APT-" + a.AppointmentId.ToString()[..4].ToUpper();
             PersonCaption = personCaption;
             PersonName = personCaption == "Doctor" ? a.DoctorName : a.PatientName;

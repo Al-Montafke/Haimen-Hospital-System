@@ -14,7 +14,7 @@ namespace Haimen_Hospital_System
     public partial class PatientHomeView : UserControl
     {
         private int _daysToNextVisit = 3; // the sample value the designer shows; the real one is set from the appointments
-
+        private Guid _patientId;
         // The empty constructor is for the designer to not break, when the designer loads, a _user.UserId can't pass.
         public PatientHomeView()
         {
@@ -43,6 +43,7 @@ namespace Haimen_Hospital_System
         public PatientHomeView(User user) : this()
         {
             ShowProfile(user);
+            _patientId = user.UserId;
             ShowAppointments(user.UserId);
         }
 
@@ -78,8 +79,29 @@ namespace Haimen_Hospital_System
             {
                 var card = new AppointmentCardView();
                 card.Fill(appointment, "Doctor");
+                card.CancelClicked += (_, _) => CancelVisit(card.Appointment!);
                 pnlAppointments.Controls.Add(card);
                 pnlAppointments.Controls.SetChildIndex(card, position++);
+            }
+        }
+
+        private void CancelVisit(Appointment appointment)
+        {
+            var answer = MessageBox.Show($"Cancel your visit with {appointment.DoctorName} on {appointment.Date:dd MMM, HH:mm}?",
+                "Canel appointment", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+            if (answer != DialogResult.Yes) return;
+
+            try
+            {
+                new AppointmentService(new SqlAppointmentRepository()).Cancel(appointment);
+                ShowAppointments(_patientId);
+                Motion.CountUp(lblStatUpcoming, pnlAppointments.Controls.OfType<AppointmentCardView>().Count(), 600, 0);
+                if (FindForm() is Form form) Toast.Show(form, "Appointment cancelled");
+            }
+            catch (InvalidOperationException ex)
+            {
+                if (FindForm() is Form form) Toast.Show(form, ex.Message, isError: true);
             }
         }
     }
