@@ -111,6 +111,17 @@ namespace Haimen_Hospital_System
             Toast.Show(this, message);
         }
 
+        public void OpenReschedule(Appointment appointment)
+        {
+            _showingError = false;
+            _current = new PageRef(navBook, "Appointments", "Reschedule", "Visits",
+                () => new BookAppointmentView(_user.UserId, appointment));
+
+            sidebar.MoveTo(navBook);
+            SetHeader("Appointments", "Reschedule", "Visits");
+            Motion.SlideIn(pnlContent, _current.Make());
+        }
+
         private Control HomeView() => _role switch
         {
             UserRole.Doctor => new DoctorHomeView(_user),
@@ -146,7 +157,7 @@ namespace Haimen_Hospital_System
         {
             item.Click += (_, _) =>
             {
-                if (sidebar.SelectedItem == item && !_showingError) return;
+                if (sidebar.SelectedItem == item && _current?.Title == title && !_showingError) return;
                 _showingError = false;
                 _current = new PageRef(item, section, title, topTitle, make);
                 sidebar.MoveTo(item);

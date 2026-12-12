@@ -25,6 +25,7 @@ namespace Haimen_Hospital_System
         private readonly Guid _patientId;
 
         private Doctor? _selectedDoctor;
+        private readonly Appointment? _moving;
 
         public BookAppointmentView()
         {
@@ -53,6 +54,18 @@ namespace Haimen_Hospital_System
             txtSearch.PlaceholderText = "Doctor name"; // the designer's sample name is only for the design view
             ShowDoctors();
         }
+
+        public BookAppointmentView(Guid userId, Appointment moving) : this(userId)
+        {
+            _moving = moving;
+            var card = flowDoctors.Controls.OfType<DoctorCardView>().FirstOrDefault(c => c.Doctor?.UserId == moving.DoctorId);
+            if (card?.Doctor != null) SelectDoctor(card.Doctor);
+            flowDoctors.Enabled = false;
+            txtReason.Text = moving.Reason;
+            txtReason.ReadOnly = true;
+            btnBookConfirm.Text = "Move visit";
+        }
+
 
         private void ShowDoctors()
         {
@@ -150,10 +163,17 @@ namespace Haimen_Hospital_System
             try
             {
                 var service = new AppointmentService(new SqlAppointmentRepository());
-                service.Book(_patientId, _selectedDoctor, slot, txtReason.Text, DateTime.Now);
-
-                (FindForm() as Dashboard)?.SetStatus($"Booked with {_selectedDoctor.Name} on {slot:ddd dd MMM, HH:mm}");
-                txtReason.Clear();
+                if (_moving is null)
+                {
+                    service.Book(_patientId, _selectedDoctor, slot, txtReason.Text, DateTime.Now);
+                    (FindForm() as Dashboard)?.SetStatus($"Booked with {_selectedDoctor.Name} on {slot:ddd dd MMM, HH:mm}");
+                    txtReason.Clear();
+                }
+                else
+                {
+                    service.Reschedule(_moving, _selectedDoctor, slot, DateTime.Now);
+                    (FindForm() as Dashboard)?.SetStatus($"Movewd to {slot:ddd dd MMM, HH:mm}");
+                }
                 ShowFreeTimes(slot); // to reload the list
             }
 

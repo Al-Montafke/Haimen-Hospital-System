@@ -80,6 +80,7 @@ namespace Haimen_Hospital_System
                 var card = new AppointmentCardView();
                 card.Fill(appointment, "Doctor");
                 card.CancelClicked += (_, _) => CancelVisit(card.Appointment!);
+                card.RescheduleClicked += (_, _) => (FindForm() as Dashboard)?.OpenReschedule(card.Appointment!);
                 pnlAppointments.Controls.Add(card);
                 pnlAppointments.Controls.SetChildIndex(card, position++);
             }
