@@ -14,6 +14,7 @@ namespace HaimenHospital.Core.Models
         public string Notes { get; set; } = "";
         public DateTime Date { get; set; }
         public string DoctorName { get; set; } = "";
+        public string PatientName { get; set; } = "";
         public List<Attachment> Attachments { get; } = new();
     }
 }

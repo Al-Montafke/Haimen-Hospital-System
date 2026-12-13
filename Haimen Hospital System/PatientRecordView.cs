@@ -29,7 +29,6 @@ namespace Haimen_Hospital_System
             btnAttachFiles.IconGlyph = Theme.Glyph.Add;
             btnSaveRecord.IconGlyph = Theme.Glyph.Check;
             FlowFit.Apply(flowRecords);
-            ExampleData.Fill(flowRecords.Controls.OfType<RecordCardView>());
         }
 
         private Guid _doctorId;

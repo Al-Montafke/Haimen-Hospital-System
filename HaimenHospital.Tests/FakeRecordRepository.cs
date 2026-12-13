@@ -11,6 +11,9 @@ namespace HaimenHospital.Tests
         public List<PatientRecord> GetForPatient(Guid patientId) =>
             Items.Where(r => r.PatientId == patientId).OrderByDescending(r => r.Date).ToList();
 
+        public List<PatientRecord> GetForDoctor(Guid doctorId) =>
+            Items.Where(r => r.DoctorId == doctorId).OrderByDescending(r => r.Date).ToList();
+
         public void Add(PatientRecord record) => Items.Add(record);
 
         public void Update(PatientRecord record)

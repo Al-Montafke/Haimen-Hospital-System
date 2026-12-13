@@ -41,6 +41,23 @@ namespace HaimenHospital.Tests
         }
 
         [Fact]
+        public void ForDoctor_LeavesOutOtherDoctorsRecords()
+        {
+            var mine = SavedRecord();
+            _service.Save(null, _sara, Guid.NewGuid(), "Migraine", "", "", Today);
+            var record = Assert.Single(_service.ForDoctor(_doctor));
+            Assert.Equal(mine.RecordId, record.RecordId);
+        }
+
+        [Fact]
+        public void ForDoctor_NewestFirst()
+        {
+            var older = SavedRecord();
+            var newer = _service.Save(null, _sara, _doctor, "Migraine", "", "", Today.AddDays(1));
+            Assert.Equal(new[] { newer.RecordId, older.RecordId }, _service.ForDoctor(_doctor).Select(r => r.RecordId));
+        }
+
+        [Fact]
         public void Attach_BeforeTheRecordExists_Throws() =>
             Assert.Throws<InvalidOperationException>(() => _service.Attach(null, "scan.pdf", new byte[10], ""));
 

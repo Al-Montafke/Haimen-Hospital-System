@@ -104,15 +104,16 @@ namespace Haimen_Hospital_System
             }
         }
 
-        public void Fill(PatientRecord r)
+        // A patient's list names the doctor; a doctor's list passes "Patient" to name the patient
+        public void Fill(PatientRecord r, string personCaption = "Doctor")
         {
             RecordId = r.RecordId;
             RecordDate = r.Date.ToString("dd MMM yyyy");
             Diagnoses = r.Diagnoses;
             Prescription = r.Prescription;
             DoctorId = r.DoctorId;
-            lblDoctorIdCaption.Text = "Doctor";   // the name reads better than the id on a card
-            lblDoctorId.Text = r.DoctorName;
+            lblDoctorIdCaption.Text = personCaption;   // the name reads better than the id on a card
+            lblDoctorId.Text = personCaption == "Doctor" ? r.DoctorName : r.PatientName;
         }
     }
 }

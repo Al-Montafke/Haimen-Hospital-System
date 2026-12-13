@@ -15,6 +15,8 @@ namespace HaimenHospital.Core.Services
 
         public List<PatientRecord> ForPatient(Guid patientId) => _records.GetForPatient(patientId);
 
+        public List<PatientRecord> ForDoctor(Guid doctorId) => _records.GetForDoctor(doctorId);
+
         // No record selected = the doctor's first save creates it. A selected record is updated instead.
         public PatientRecord Save(PatientRecord? selected, Guid patientId, Guid doctorId,
                                   string diagnoses, string prescription, string notes, DateTime now)

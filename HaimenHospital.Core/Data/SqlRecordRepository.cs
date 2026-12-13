@@ -9,32 +9,53 @@ namespace HaimenHospital.Core.Data
         public List<PatientRecord> GetForPatient(Guid patientId)
         {
             using var connection = Db.Open();
-            var records = new List<PatientRecord>();
-
-            using (var command = new SqlCommand(
-                @"SELECT r.RecordId, r.PatientId, r.DoctorId, r.Diagnoses, r.Prescription, r.Notes, r.Date, d.Name AS DoctorName
+            var records = ReadRecords(connection,
+                @"SELECT r.RecordId, r.PatientId, r.DoctorId, r.Diagnoses, r.Prescription, r.Notes, r.Date,
+                         d.Name AS DoctorName, p.Name AS PatientName
                   FROM PatientRecords r
                   JOIN Users d ON d.UserId = r.DoctorId
+                  JOIN Users p ON p.UserId = r.PatientId
                   WHERE r.PatientId = @id
-                  ORDER BY r.Date DESC", connection))
-            {
-                command.Parameters.AddWithValue("@id", patientId);
-                using var reader = command.ExecuteReader();
-                while (reader.Read())
-                    records.Add(new PatientRecord
-                    {
-                        RecordId = reader.GetGuid(reader.GetOrdinal("RecordId")),
-                        PatientId = reader.GetGuid(reader.GetOrdinal("PatientId")),
-                        DoctorId = reader.GetGuid(reader.GetOrdinal("DoctorId")),
-                        Diagnoses = reader.GetString(reader.GetOrdinal("Diagnoses")),
-                        Prescription = reader.GetString(reader.GetOrdinal("Prescription")),
-                        Notes = reader.GetString(reader.GetOrdinal("Notes")),
-                        Date = reader.GetDateTime(reader.GetOrdinal("Date")),
-                        DoctorName = reader.GetString(reader.GetOrdinal("DoctorName")),
-                    });
-            }
+                  ORDER BY r.Date DESC", patientId);
 
             LoadAttachments(connection, patientId, records);
+            return records;
+        }
+
+        public List<PatientRecord> GetForDoctor(Guid doctorId)
+        {
+            using var connection = Db.Open();
+            return ReadRecords(connection,
+                @"SELECT r.RecordId, r.PatientId, r.DoctorId, r.Diagnoses, r.Prescription, r.Notes, r.Date,
+                         d.Name AS DoctorName, p.Name AS PatientName
+                  FROM PatientRecords r
+                  JOIN Users d ON d.UserId = r.DoctorId
+                  JOIN Users p ON p.UserId = r.PatientId
+                  WHERE r.DoctorId = @id
+                  ORDER BY r.Date DESC", doctorId);
+        }
+
+        // Both queries above select the same columns, so the rows are read in one place
+        private static List<PatientRecord> ReadRecords(SqlConnection connection, string sql, Guid id)
+        {
+            var records = new List<PatientRecord>();
+            using var command = new SqlCommand(sql, connection);
+            command.Parameters.AddWithValue("@id", id);
+
+            using var reader = command.ExecuteReader();
+            while (reader.Read())
+                records.Add(new PatientRecord
+                {
+                    RecordId = reader.GetGuid(reader.GetOrdinal("RecordId")),
+                    PatientId = reader.GetGuid(reader.GetOrdinal("PatientId")),
+                    DoctorId = reader.GetGuid(reader.GetOrdinal("DoctorId")),
+                    Diagnoses = reader.GetString(reader.GetOrdinal("Diagnoses")),
+                    Prescription = reader.GetString(reader.GetOrdinal("Prescription")),
+                    Notes = reader.GetString(reader.GetOrdinal("Notes")),
+                    Date = reader.GetDateTime(reader.GetOrdinal("Date")),
+                    DoctorName = reader.GetString(reader.GetOrdinal("DoctorName")),
+                    PatientName = reader.GetString(reader.GetOrdinal("PatientName")),
+                });
             return records;
         }
 

@@ -24,7 +24,6 @@ namespace Haimen_Hospital_System
             txtDetailNotes.ReadOnly = true;
             picDetailDoctor.Initials = "SH";
             FlowFit.Apply(flowRecords);
-            ExampleData.Fill(flowRecords.Controls.OfType<RecordCardView>());
         }
 
         private List<PatientRecord> _records = new();
