@@ -193,6 +193,8 @@ namespace Haimen_Hospital_System
         {
             ShowPerson(user.Name, CodeOf(user.UserId), user.NationalId, OrNotStated(user.Gender), user.Age.ToString(),
                        user.Birthday.ToString("dd MMM yyyy"), user.Email, Avatar.InitialsOf(user.Name));
+            Ethnicity = OrNotStated(user.Ethnicity);
+            picIdentityPhoto.Image = null;   // real users have no photo yet, so their initials show instead of the designer's sample picture
         }
 
         /// <summary>The short code shown as the user ID: first letter + last four of the id (D0000000-...-000000000001 -> HMN-D0001).</summary>

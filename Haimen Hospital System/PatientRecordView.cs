@@ -1,4 +1,8 @@
-﻿using System;
+﻿using HaimenHospital.Core.Data;
+using HaimenHospital.Core.Models;
+using HaimenHospital.Core.Services;
+using Microsoft.Data.SqlClient;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -21,15 +25,121 @@ namespace Haimen_Hospital_System
             errorProvider.Icon = Theme.ErrorIcon();
             _validator = new FormValidator(errorProvider)
                 .Require(txtEditDiagnoses, "Enter the diagnoses");
-            btnSaveRecord.Click += (_, _) =>
-            {
-                if (_validator.Validate()) (FindForm() as Dashboard)?.SetStatus("Record ready to save");
-            };
             // Icons (kept out of the designer file on purpose)
             btnAttachFiles.IconGlyph = Theme.Glyph.Add;
             btnSaveRecord.IconGlyph = Theme.Glyph.Check;
             FlowFit.Apply(flowRecords);
             ExampleData.Fill(flowRecords.Controls.OfType<RecordCardView>());
+        }
+
+        private Guid _doctorId;
+        private Guid _patientId;
+        private PatientRecord? _selected;   // null = the next Save creates a new record
+
+        public PatientRecordView(User doctor, User patient) : this()
+        {
+            _doctorId = doctor.UserId;
+            _patientId = patient.UserId;
+            identityBlockPatient.ShowUser(patient);
+
+            var btnNewRecord = new ModernButton { Text = "New record", Variant = ButtonVariant.Ghost,
+                                                  Size = btnRemoveAttachment.Size, Margin = btnRemoveAttachment.Margin };
+            btnNewRecord.Click += (_, _) => SelectRecord(null);
+            flowEditButtons.Controls.Add(btnNewRecord);
+
+            btnSaveRecord.Click += (_, _) => SaveRecord();
+            btnAttachFiles.Click += (_, _) => AttachFile();
+            btnRemoveAttachment.Click += (_, _) => RemoveAttachment();
+            ShowRecords();
+        }
+
+        private static RecordService Records() => new(new SqlRecordRepository());
+
+        private void ShowRecords(Guid? select = null)
+        {
+            foreach (var old in flowRecords.Controls.OfType<RecordCardView>().ToList())
+            {
+                flowRecords.Controls.Remove(old);
+                old.Dispose();
+            }
+
+            var records = Records().ForPatient(_patientId);
+            foreach (var record in records)
+            {
+                var card = new RecordCardView();
+                card.Fill(record);
+                card.Click += (_, _) => SelectRecord(record);
+                flowRecords.Controls.Add(card);
+            }
+            SelectRecord(records.FirstOrDefault(r => r.RecordId == select) ?? records.FirstOrDefault());
+        }
+
+        private void SelectRecord(PatientRecord? record)
+        {
+            _selected = record;
+            lblEditCaption.Text = record is null ? "New record" : $"Update record of {record.Date:dd MMM yyyy}";
+            txtEditDiagnoses.Text = record?.Diagnoses ?? "";
+            txtEditPrescription.Text = record?.Prescription ?? "";
+            txtEditNotes.Text = record?.Notes ?? "";
+            ShowAttachments();
+        }
+
+        private void ShowAttachments()
+        {
+            lvEditAttachments.Items.Clear();
+            if (_selected is null) return;
+            foreach (var a in _selected.Attachments)
+                lvEditAttachments.Items.Add(new ListViewItem(new[] { a.Name, a.Format.ToUpper(), SizeText(a.SizeBytes), a.Description }) { Tag = a });
+        }
+
+        public static string SizeText(long bytes) =>
+            bytes < 1024 * 1024 ? $"{bytes / 1024.0:0.#} KB" : $"{bytes / (1024.0 * 1024):0.#} MB";
+
+        private void SaveRecord()
+        {
+            if (!_validator.Validate()) return;
+            var isNew = _selected is null;
+            try
+            {
+                var saved = Records().Save(_selected, _patientId, _doctorId,
+                                           txtEditDiagnoses.Text, txtEditPrescription.Text, txtEditNotes.Text, DateTime.Now);
+                ShowRecords(saved.RecordId);
+                (FindForm() as Dashboard)?.SetStatus(isNew ? "Record created" : "Record updated");
+            }
+            catch (InvalidOperationException ex) { ShowError(ex.Message); }
+            catch (SqlException) { ShowError("Can't reach the database. Is LocalDB running?"); }
+        }
+
+        private void AttachFile()
+        {
+            if (_selected is null) { ShowError("Save the record first, then attach files to it"); return; }
+            using var dialog = new AttachFilesDialog();
+            if (dialog.ShowDialog(FindForm()) != DialogResult.OK) return;
+            try
+            {
+                Records().Attach(_selected, dialog.FileName, File.ReadAllBytes(dialog.FilePath), dialog.Description);
+                ShowAttachments();
+                (FindForm() as Dashboard)?.SetStatus($"Attached {dialog.FileName}");
+            }
+            catch (InvalidOperationException ex) { ShowError(ex.Message); }
+        }
+
+        private void RemoveAttachment()
+        {
+            if (_selected is null || lvEditAttachments.SelectedItems.Count == 0
+                || lvEditAttachments.SelectedItems[0].Tag is not Attachment attachment)
+            {
+                ShowError("Choose an attachment to remove");
+                return;
+            }
+            Records().RemoveAttachment(_selected, attachment);
+            ShowAttachments();
+            (FindForm() as Dashboard)?.SetStatus($"Removed {attachment.Name}");
+        }
+
+        private void ShowError(string message)
+        {
+            if (FindForm() is Form form) Toast.Show(form, message, isError: true);
         }
     }
 }

@@ -1,0 +1,74 @@
+using HaimenHospital.Core.Models;
+using HaimenHospital.Core.Services;
+
+namespace HaimenHospital.Tests
+{
+    public class RecordServiceTests
+    {
+        private readonly FakeRecordRepository _repo = new();
+        private readonly RecordService _service;
+        private readonly Guid _sara = Guid.NewGuid();
+        private readonly Guid _doctor = Guid.NewGuid();
+        private static readonly DateTime Today = new(2026, 12, 13, 10, 0, 0);
+
+        public RecordServiceTests() => _service = new RecordService(_repo);
+
+        private PatientRecord SavedRecord() => _service.Save(null, _sara, _doctor, "Asthma", "Inhaler", "", Today);
+
+        [Fact]
+        public void Save_NoRecordYet_CreatesOne()
+        {
+            var saved = SavedRecord();
+            var stored = Assert.Single(_repo.Items);
+            Assert.Equal(saved.RecordId, stored.RecordId);
+            Assert.Equal(_doctor, stored.DoctorId);
+        }
+
+        [Fact]
+        public void Save_SelectedRecord_UpdatesInsteadOfAdding()
+        {
+            var first = SavedRecord();
+            _service.Save(first, _sara, _doctor, "Asthma, improving", "Inhaler", "", Today.AddDays(7));
+            var stored = Assert.Single(_repo.Items);
+            Assert.Equal("Asthma, improving", stored.Diagnoses);
+        }
+
+        [Fact]
+        public void Save_EmptyDiagnoses_Throws()
+        {
+            Assert.Throws<InvalidOperationException>(() => _service.Save(null, _sara, _doctor, "   ", "", "", Today));
+            Assert.Empty(_repo.Items);
+        }
+
+        [Fact]
+        public void Attach_BeforeTheRecordExists_Throws() =>
+            Assert.Throws<InvalidOperationException>(() => _service.Attach(null, "scan.pdf", new byte[10], ""));
+
+        [Fact]
+        public void Attach_FormatNotAllowed_Throws()
+        {
+            var record = SavedRecord();
+            Assert.Throws<InvalidOperationException>(() => _service.Attach(record, "virus.exe", new byte[10], ""));
+            Assert.Empty(record.Attachments);
+        }
+
+        [Fact]
+        public void Attach_FileOver10MB_Throws()
+        {
+            var record = SavedRecord();
+            Assert.Throws<InvalidOperationException>(() =>
+                _service.Attach(record, "scan.pdf", new byte[RecordService.MaxFileBytes + 1], ""));
+        }
+
+        [Fact]
+        public void Attach_AddsToTheRecord()
+        {
+            var record = SavedRecord();
+            _service.Attach(record, "blood-test.pdf", new byte[2048], "Full blood count");
+            var a = Assert.Single(record.Attachments);
+            Assert.Equal("pdf", a.Format);
+            Assert.Equal(2048, a.SizeBytes);
+            Assert.True(_repo.Files.ContainsKey(a.AttachmentId));
+        }
+    }
+}

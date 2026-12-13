@@ -1,4 +1,7 @@
-﻿using System;
+﻿using HaimenHospital.Core.Models;
+using HaimenHospital.Core.Data;
+using HaimenHospital.Core.Services;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -16,9 +19,63 @@ namespace Haimen_Hospital_System
             Theme.Apply(this);
             // Icons (kept out of the designer file on purpose)
             txtSearch.IconGlyph = Theme.Glyph.Search;
+            txtDetailDiagnoses.ReadOnly = true;
+            txtDetailPrescription.ReadOnly = true;
+            txtDetailNotes.ReadOnly = true;
             picDetailDoctor.Initials = "SH";
             FlowFit.Apply(flowRecords);
             ExampleData.Fill(flowRecords.Controls.OfType<RecordCardView>());
+        }
+
+        private List<PatientRecord> _records = new();
+        private Dictionary<Guid, Doctor> _doctors = new();
+
+        public MedicalRecordListView(User patient) : this()
+        {
+            _records = new RecordService(new SqlRecordRepository()).ForPatient(patient.UserId);
+            _doctors = new SqlDoctorRepository().GetAll().ToDictionary(d => d.UserId);
+            txtSearch.PlaceholderText = "Record ID";
+            txtSearch.Box.TextChanged += (_, _) => ShowRecords(txtSearch.Text.Trim());
+            ShowRecords("");
+        }
+
+        private void ShowRecords(string filter)
+        {
+            foreach (var old in flowRecords.Controls.OfType<RecordCardView>().ToList())
+            {
+                flowRecords.Controls.Remove(old);
+                old.Dispose();
+            }
+
+            var shown = _records.Where(r => r.RecordId.ToString().Contains(filter, StringComparison.OrdinalIgnoreCase)).ToList();
+            foreach (var record in shown)
+            {
+                var card = new RecordCardView();
+                card.Fill(record);
+                card.Click += (_, _) => ShowDetails(record);
+                flowRecords.Controls.Add(card);
+            }
+            if (shown.Count > 0) ShowDetails(shown[0]);
+        }
+
+        private void ShowDetails(PatientRecord r)
+        {
+            if (_doctors.TryGetValue(r.DoctorId, out var doctor))
+            {
+                lblDetailName.Text = doctor.Name;
+                lblDetailProfession.Text = doctor.Speciality;
+                lblDetailRoom.Text = $"R{doctor.Room}";
+                picDetailDoctor.Initials = Avatar.InitialsOf(doctor.Name);
+            }
+            lblrecId.Text = r.RecordId.ToString();
+            lbldate.Text = r.Date.ToString("dd MMM yyyy");
+            txtDetailDiagnoses.Text = r.Diagnoses;
+            txtDetailPrescription.Text = r.Prescription;
+            txtDetailNotes.Text = r.Notes;
+
+            lvDetailAttachments.Items.Clear();
+            foreach (var a in r.Attachments)
+                lvDetailAttachments.Items.Add(new ListViewItem(new[] { a.Name, a.Format.ToUpper(), PatientRecordView.SizeText(a.SizeBytes), a.Description }));
         }
     }
 }

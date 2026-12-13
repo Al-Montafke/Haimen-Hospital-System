@@ -59,12 +59,12 @@ namespace Haimen_Hospital_System
             // ---- Navigation: every item swaps the page with the slide transition ----
             // WireNav(item, breadcrumb section, breadcrumb page, top-bar title, page factory)
             WireNav(navHome, "Dashboard", "Home", "", HomeView);
-            WireNav(navMedicalRecord, "Dashboard", "Medical Record", "Health", () => new MedicalRecordListView());
+            WireNav(navMedicalRecord, "Dashboard", "Medical Record", "Health", () => new MedicalRecordListView(_user));
             WireNav(navDoctorTimings, "Dashboard", "Doctor Timings", "Schedule", () => new DoctorTimingsView());
             WireNav(navBook, "Appointments", "Book", "Visits", () => new BookAppointmentView(_user.UserId));
-            WireNav(navPatientsSearch, "Patients", "Search", "Directory", () => new PatientsSearchView());
+            WireNav(navPatientsSearch, "Patients", "Search", "Directory", () => new PatientsSearchView(_user));
             WireNav(navPatientsRegister, "Patients", "Register", "Intake", () => new RegisterPatientView());
-            WireNav(navPatientsMedRecord, "Patients", "Medical Record", "Charts", () => new PatientRecordView());
+            WireNav(navPatientsMedRecord, "Patients", "Medical Record", "Charts", () => new PatientsSearchView(_user));
             WireNav(navSendWarning, "Admin", "Send Warning", "Notices", () => new AdminSendWarningsView());
             WireNav(navRequestInfoUpdate, "Admin", "Request Information Update", "Updates", () => new AdminRequestInformationUpdateView());
             WireNav(navSystemHealth, "Admin", "System Health", "System Health", () => new SystemHealthView());
@@ -119,6 +119,16 @@ namespace Haimen_Hospital_System
 
             sidebar.MoveTo(navBook);
             SetHeader("Appointments", "Reschedule", "Visits");
+            Motion.SlideIn(pnlContent, _current.Make());
+        }
+
+        public void OpenRecord(User patient)
+        {
+            _showingError = false;
+            _current = new PageRef(navPatientsMedRecord, "Patients", "Medical Record", "Charts",
+                                   () => new PatientRecordView(_user, patient));
+            sidebar.MoveTo(navPatientsMedRecord);
+            SetHeader("Patients", "Medical Record", "Charts");
             Motion.SlideIn(pnlContent, _current.Make());
         }
 

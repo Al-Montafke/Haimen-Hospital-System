@@ -1,4 +1,6 @@
-﻿using System;
+﻿using HaimenHospital.Core.Models;
+using HaimenHospital.Core.Data;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -21,14 +23,43 @@ namespace Haimen_Hospital_System
             errorProvider.Icon = Theme.ErrorIcon();
             _validator = new FormValidator(errorProvider)
                 .NationalId(textNationalId);
-            btnSearch.Click += (_, _) =>
-            {
-                if (_validator.Validate()) (FindForm() as Dashboard)?.SetStatus("Search ready to run");
-            };
             // Icons (kept out of the designer file on purpose)
             textNationalId.IconGlyph = Theme.Glyph.Contact;
             btnSearch.IconGlyph = Theme.Glyph.Search;
             btnViewRecord.IconGlyph = Theme.Glyph.Document;
+        }
+
+        private User? _found;
+        private readonly User? _viewer;
+
+        public PatientsSearchView(User viewer) : this()
+        {
+            _viewer = viewer;
+            btnSearch.Click += (_, _) => Search();
+            btnViewRecord.Click += (_, _) =>
+            {
+                if (_found is null) { ShowError("Search for a patient first"); return; }
+                (FindForm() as Dashboard)?.OpenRecord(_found);
+            };
+        }
+
+        private void Search()
+        {
+            if (!_validator.Validate()) return;
+            var user = new SqlUserRepository().GetByNationalId(textNationalId.Text.Trim());
+            if (user is not Patient)
+            {
+                _found = null;
+                ShowError("No patient has that national ID");
+                return;
+            }
+            _found = user;
+            identityBlockResult.ShowUser(user);
+        }
+
+        private void ShowError(string message)
+        {
+            if (FindForm() is Form form) Toast.Show(form, message, isError: true);
         }
     }
 }

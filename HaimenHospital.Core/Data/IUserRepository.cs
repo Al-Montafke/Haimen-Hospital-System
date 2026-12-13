@@ -1,4 +1,4 @@
-using HaimenHospital.Core.Models;
+﻿using HaimenHospital.Core.Models;
 
 namespace HaimenHospital.Core.Data;
 
@@ -10,4 +10,5 @@ public interface IUserRepository
     bool EmailExists(string email);
     bool NationalIdExists(string nationalId);
     void Add(User user);
+    User? GetByNationalId(string nationalId);
 }

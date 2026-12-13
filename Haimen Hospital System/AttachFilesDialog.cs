@@ -22,13 +22,34 @@ namespace Haimen_Hospital_System
             _validator = new FormValidator(errorProvider)
                 .Require(txtFilePath, "Choose a file to attach")
                 .Require(txtFileName, "Enter a file name");
-            btnAttachConfirm.Click += (_, _) =>
-            {
-                if (_validator.Validate()) Toast.Show(this, "File ready to attach");
-            };
+            btnAttachConfirm.Click += (_, _) => { if (_validator.Validate()) DialogResult = DialogResult.OK; };
+            btnBrowse.Click += (_, _) => Browse();
+            txtFileName.ReadOnly = true;
+            txtFileFormat.ReadOnly = true;
+            txtFileSize.ReadOnly = true;
             txtFilePath.IconGlyph = Theme.Glyph.Document;
             btnAttachConfirm.IconGlyph = Theme.Glyph.Add;
             Motion.FadeIn(this);
+        }
+
+        public string FilePath => txtFilePath.Text;
+        public string FileName => txtFileName.Text;
+        public string Description => txtFileDescription.Text;
+
+        private void Browse()
+        {
+            using var open = new OpenFileDialog
+            {
+                Title = "Choose a file to attach",
+                Filter = "Documents and images|*.pdf;*.jpg;*.jpeg;*.png;*.docx;*.txt|All files|*.*",
+            };
+            if (open.ShowDialog(this) != DialogResult.OK) return;
+
+            var info = new FileInfo(open.FileName);
+            txtFilePath.Text = info.FullName;
+            txtFileName.Text = info.Name;
+            txtFileFormat.Text = info.Extension.TrimStart('.').ToUpper();
+            txtFileSize.Text = PatientRecordView.SizeText(info.Length);
         }
     }
 }

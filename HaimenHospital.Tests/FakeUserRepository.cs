@@ -1,4 +1,4 @@
-using HaimenHospital.Core.Data;
+﻿using HaimenHospital.Core.Data;
 using HaimenHospital.Core.Models;
 
 namespace HaimenHospital.Tests;
@@ -12,5 +12,6 @@ public class FakeUserRepository : IUserRepository
     public User? GetByEmail(string email) => _byEmail.GetValueOrDefault(email);
     public bool EmailExists(string email) => _byEmail.ContainsKey(email);
     public bool NationalIdExists(string nationalId) => _byEmail.Values.Any(u => u.NationalId == nationalId);
+    public User? GetByNationalId(string nationalId) => _byEmail.Values.FirstOrDefault(u => u.NationalId == nationalId);
     public void Add(User user) => _byEmail.Add(user.Email, user);
 }

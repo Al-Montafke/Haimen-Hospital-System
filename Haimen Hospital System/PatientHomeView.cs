@@ -29,7 +29,6 @@ namespace Haimen_Hospital_System
             // Cards stretch to the width of their list
             FlowFit.Apply(pnlAppointments);
             FlowFit.Apply(pnlRecords);
-            ExampleData.Fill(new[] { recordCard1, recordCard2, recordCard3 });
 
             // The stat tiles count up the first time the page is shown.
             // The first two count the cards in the lists below; the last is days until the next visit.
@@ -45,6 +44,7 @@ namespace Haimen_Hospital_System
             ShowProfile(user);
             _patientId = user.UserId;
             ShowAppointments(user.UserId);
+            ShowRecords(user.UserId);
         }
 
         // The profile card and "User information" show the signed-in patient instead of the sample person
@@ -89,7 +89,7 @@ namespace Haimen_Hospital_System
         private void CancelVisit(Appointment appointment)
         {
             var answer = MessageBox.Show($"Cancel your visit with {appointment.DoctorName} on {appointment.Date:dd MMM, HH:mm}?",
-                "Canel appointment", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                "Cancel appointment", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
             if (answer != DialogResult.Yes) return;
 
@@ -103,6 +103,21 @@ namespace Haimen_Hospital_System
             catch (InvalidOperationException ex)
             {
                 if (FindForm() is Form form) Toast.Show(form, ex.Message, isError: true);
+            }
+        }
+
+        private void ShowRecords(Guid patientId)
+        {
+            foreach (var sample in pnlRecords.Controls.OfType<RecordCardView>().ToList())
+            {
+                pnlRecords.Controls.Remove(sample);
+                sample.Dispose();
+            }
+            foreach (var record in new RecordService(new SqlRecordRepository()).ForPatient(patientId).Take(3))   // Home shows the latest three
+            {
+                var card = new RecordCardView();
+                card.Fill(record);
+                pnlRecords.Controls.Add(card);
             }
         }
     }

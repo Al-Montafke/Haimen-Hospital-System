@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -13,6 +13,7 @@ namespace HaimenHospital.Core.Models
         public string Prescription { get; set; } = "";
         public string Notes { get; set; } = "";
         public DateTime Date { get; set; }
+        public string DoctorName { get; set; } = "";
         public List<Attachment> Attachments { get; } = new();
     }
 }

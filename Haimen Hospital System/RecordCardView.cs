@@ -1,4 +1,5 @@
-﻿using System;
+﻿using HaimenHospital.Core.Models;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
@@ -24,6 +25,7 @@ namespace Haimen_Hospital_System
             InitializeComponent();
             Theme.Apply(this);
             // A Segoe Fluent folder in the accent colour instead of the heavy black PNG
+            btnChooseRecord.Click += (_, e) => OnClick(e);
             picFolderIcon.Image = Theme.GlyphImage("", Theme.Accent);
         }
 
@@ -100,6 +102,17 @@ namespace Haimen_Hospital_System
                 _recPrescription = value;
                 lblpers.Text = value;
             }
+        }
+
+        public void Fill(PatientRecord r)
+        {
+            RecordId = r.RecordId;
+            RecordDate = r.Date.ToString("dd MMM yyyy");
+            Diagnoses = r.Diagnoses;
+            Prescription = r.Prescription;
+            DoctorId = r.DoctorId;
+            lblDoctorIdCaption.Text = "Doctor";   // the name reads better than the id on a card
+            lblDoctorId.Text = r.DoctorName;
         }
     }
 }

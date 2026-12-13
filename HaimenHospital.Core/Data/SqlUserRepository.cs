@@ -1,11 +1,14 @@
-using HaimenHospital.Core.Models;
+﻿using HaimenHospital.Core.Models;
 using Microsoft.Data.SqlClient;
 
 namespace HaimenHospital.Core.Data;
 
 public class SqlUserRepository : IUserRepository
 {
-    public User? GetByEmail(string email)
+    public User? GetByEmail(string email) => FindOne("u.Email = @value", email);
+    public User? GetByNationalId(string nationalId) => FindOne("u.NationalId = @value", nationalId);
+
+    private static User? FindOne(string where, string value)
     {
         using var connection = Db.Open();
         using var command = new SqlCommand(
@@ -13,9 +16,8 @@ public class SqlUserRepository : IUserRepository
                      d.Speciality, d.ExperienceYears, d.Room, d.PhotoPath
               FROM Users u
               LEFT JOIN Doctors d ON d.UserId = u.UserId
-              WHERE u.Email = @email", connection);
-        command.Parameters.AddWithValue("@email", email);   // a parameter, never string concatenation: no SQL injection
-
+              WHERE " + where, connection);   // 'where' is always one of the two fixed strings above, never user input
+        command.Parameters.AddWithValue("@value", value);
         using var reader = command.ExecuteReader();
         return reader.Read() ? Map(reader) : null;
     }
