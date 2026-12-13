@@ -16,6 +16,9 @@ namespace HaimenHospital.Tests
         public List<Appointment> GetForDoctor(Guid doctorId) =>
             Items.Where(a => a.DoctorId == doctorId).OrderBy(a => a.Date).ToList();
 
+        public List<Appointment> GetFrom(DateTime from) =>
+            Items.Where(a => a.Date >= from).OrderBy(a => a.Date).ToList();
+        
         public void Add(Appointment appointment) => Items.Add(appointment);
 
         public void Update(Appointment appointment)

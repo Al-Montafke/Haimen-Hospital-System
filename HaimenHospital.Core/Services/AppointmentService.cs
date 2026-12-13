@@ -46,7 +46,7 @@ namespace HaimenHospital.Core.Services
             return slots;
         }
 
-        public Appointment Book(Guid patientId, Doctor doctor, DateTime slot, string reason, DateTime now)
+        public Appointment Book(Guid patientId, Doctor doctor, DateTime slot, string reason, DateTime now, Guid? bookedBy = null)
         {
             if (string.IsNullOrWhiteSpace(reason))
                 throw new InvalidOperationException("Tell us the reaosn for the visit");
@@ -61,6 +61,7 @@ namespace HaimenHospital.Core.Services
                 Date = slot,
                 Reason = reason.Trim(),
                 BookedAt = now,
+                BookedByReceptionistId = bookedBy,
             };
 
             _appointments.Add(appointment);
@@ -82,5 +83,10 @@ namespace HaimenHospital.Core.Services
             appointment.Reschedule(newSlot);
             _appointments.Update(appointment);
         }
+
+        public List<Appointment> UpcomingFrom(DateTime now) =>
+            _appointments.GetFrom(now)
+                .Where(a => a.Status is AppointmentStatus.Booked or AppointmentStatus.Rescheduled)
+                .ToList();
     }
 }

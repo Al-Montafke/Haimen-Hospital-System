@@ -2,6 +2,7 @@
 using HaimenHospital.Core.Services;
 using System;
 using System.Collections.Generic;
+using System.Reflection;
 using System.Text;
 
 namespace HaimenHospital.Tests
@@ -196,6 +197,44 @@ namespace HaimenHospital.Tests
 
             Assert.Equal(Monday.AddHours(9.5), appointment.Date);
             Assert.Equal(AppointmentStatus.Rescheduled, appointment.Status);
+        }
+
+        [Fact]
+        public void UpcomingFrom_LeavesOutPastAndCancelled()
+        {
+            var now = new DateTime(2026, 12, 14, 9, 0, 0);
+            var past = new Appointment { PatientId = _sara, Date = now.AddHours(-1) };
+
+            var cancelled = new Appointment { PatientId = _sara, Date = now.AddHours(2) };
+            var upcoming = new Appointment { PatientId = _sara, Date = now.AddHours(1) };
+
+            cancelled.Cancel();
+            _repo.Items.AddRange(new[] { past, cancelled, upcoming });
+
+            var result = _service.UpcomingFrom(now);
+
+            Assert.Single(result);
+            Assert.Equal(upcoming.AppointmentId, result[0].AppointmentId);
+        }
+
+        [Fact]
+        public void Book_ByReceptionist_RecordsWhoBooked()
+        {
+            var marta = Guid.NewGuid();
+            var now = new DateTime(2026, 12, 14, 9, 0, 0);
+
+            var booked = _service.Book(_sara, DoctorWorkingMonday9To10(), Monday.AddHours(9), "Fever", LongBefore, marta);
+
+            Assert.Equal(_sara, booked.PatientId);
+            Assert.Equal(marta, booked.BookedByReceptionistId);
+        }
+
+        [Fact]
+        public void Book_ByPatient_LeavesBookedByEmpty()
+        {
+            var booking = _service.Book(_sara, DoctorWorkingMonday9To10(), Monday.AddHours(9), "Broken leg", LongBefore);
+
+            Assert.Null(booking.BookedByReceptionistId);
         }
     }
 }

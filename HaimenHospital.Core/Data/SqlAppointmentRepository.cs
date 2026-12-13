@@ -17,17 +17,22 @@ a.BookedByReceptionistId,
             JOIN Users d ON d.UserId = a.DoctorId
             JOIN Users p ON p.UserId = a.PatientId ";
 
+
+
         public List<Appointment> GetForPatient(Guid patientId) =>
-            Query(SelectWithNames + "WHERE a.PatientId = @id ORDER BY a.Date", patientId);
+            Query(SelectWithNames + "WHERE a.PatientId = @value ORDER BY a.Date", patientId);
 
         public List<Appointment> GetForDoctor(Guid doctorId) =>
-            Query(SelectWithNames + "WHERE a.DoctorId = @id ORDER BY a.Date", doctorId);
+            Query(SelectWithNames + "WHERE a.DoctorId = @value ORDER BY a.Date", doctorId);
 
-        private static List<Appointment> Query(string sql, Guid id)
+        public List<Appointment> GetFrom(DateTime from) =>
+            Query(SelectWithNames + "WHERE a.Date >= @value ORDER BY a.Date", from);
+
+        private static List<Appointment> Query(string sql, object value)
         {
             using var connection = Db.Open();
             using var command = new SqlCommand(sql, connection);
-            command.Parameters.AddWithValue("@id", id);
+            command.Parameters.AddWithValue("@value", value);
 
             var list = new List<Appointment>();
             using var reader = command.ExecuteReader();

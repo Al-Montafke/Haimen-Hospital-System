@@ -9,6 +9,7 @@ namespace HaimenHospital.Core.Data
     {
         List<Appointment> GetForPatient(Guid patientId);
         List<Appointment> GetForDoctor(Guid doctorId);
+        List<Appointment> GetFrom(DateTime from);
         void Add(Appointment appointment);
         void Update(Appointment appointment);
 

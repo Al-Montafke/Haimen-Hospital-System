@@ -23,9 +23,17 @@ namespace Haimen_Hospital_System
             Margin = new Padding(0, 0, 0, 12),
         };
         private readonly Guid _patientId;
-
+        private readonly Guid? _receptionistId;
         private Doctor? _selectedDoctor;
         private readonly Appointment? _moving;
+
+        private readonly RoundedInput txtPatientId = new()
+        {
+            Dock = DockStyle.Fill,
+            Height = 44,
+            Margin = new Padding(0, 0, 0, 12),
+            PlaceholderText = "Patient's national ID, e.g. 2001-0130-0005",
+        };
 
         public BookAppointmentView()
         {
@@ -64,6 +72,39 @@ namespace Haimen_Hospital_System
             txtReason.Text = moving.Reason;
             txtReason.ReadOnly = true;
             btnBookConfirm.Text = "Move visit";
+        }
+
+        public BookAppointmentView(User receptionist) : this(Guid.Empty)
+        {
+            _receptionistId = receptionist.UserId;
+            AddPatientRow();
+            _validator.NationalId(txtPatientId);
+            btnBookConfirm.Text = "Book for patient";
+        }
+
+        private void AddPatientRow()
+        {
+            var lblPatient = new Label
+            {
+                Text = "Patient",
+                AutoSize = true,
+                Font = lblReasonCaption.Font,
+                ForeColor = lblReasonCaption.ForeColor,
+                Margin = lblReasonCaption.Margin,
+            };
+            txtPatientId.Font = txtSearch.Font;
+            txtPatientId.IconGlyph = Theme.Glyph.Contact;
+
+            tblReason.SuspendLayout();
+            foreach (Control c in tblReason.Controls)
+                tblReason.SetRow(c, tblReason.GetRow(c) + 2);
+
+            tblReason.RowCount += 2;
+            tblReason.RowStyles.Insert(0, new RowStyle(SizeType.AutoSize));
+            tblReason.RowStyles.Insert(0, new RowStyle(SizeType.AutoSize));
+            tblReason.Controls.Add(lblPatient, 0, 0);
+            tblReason.Controls.Add(txtPatientId, 0, 1);
+            tblReason.ResumeLayout();
         }
 
 
@@ -162,12 +203,26 @@ namespace Haimen_Hospital_System
 
             try
             {
+                var patientId = _patientId;
+                var bookedFor = "";
+                if (_receptionistId != null)
+                {
+                    var patient = new SqlUserRepository().GetByNationalId(txtPatientId.Text.Trim());
+                    if (patient is not Patient)
+                    {
+                        ShowError("No patient has that national ID");
+                        return;
+                    }
+                    patientId = patient.UserId;
+                    bookedFor = patient.Name + " ";
+                }
                 var service = new AppointmentService(new SqlAppointmentRepository());
                 if (_moving is null)
                 {
-                    service.Book(_patientId, _selectedDoctor, slot, txtReason.Text, DateTime.Now);
-                    (FindForm() as Dashboard)?.SetStatus($"Booked with {_selectedDoctor.Name} on {slot:ddd dd MMM, HH:mm}");
+                    service.Book(patientId, _selectedDoctor, slot, txtReason.Text, DateTime.Now, _receptionistId);
+                    (FindForm() as Dashboard)?.SetStatus($"Booked {bookedFor}with {_selectedDoctor.Name} on {slot:ddd dd MMM, HH:mm}");
                     txtReason.Clear();
+                    txtPatientId.Text = "";
                 }
                 else
                 {
