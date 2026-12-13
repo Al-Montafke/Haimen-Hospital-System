@@ -75,6 +75,18 @@ namespace HaimenHospital.Core.Services
             _appointments.Update(appointment);
         }
 
+        // The desk marks a visit finished once the patient confirms it (A1 design, Reception behaviour)
+        public void Complete(Appointment appointment, DateTime now)
+        {
+            if (appointment.Status is not (AppointmentStatus.Booked or AppointmentStatus.Rescheduled))
+                throw new InvalidOperationException("Only a booked visit can be completed");
+            if (appointment.Date > now)
+                throw new InvalidOperationException("A visit can be completed once it has started");
+
+            appointment.Complete();
+            _appointments.Update(appointment);
+        }
+
         public void Reschedule(Appointment appointment, Doctor doctor, DateTime newSlot, DateTime now)
         {
             if (!FreeSlots(doctor, newSlot, now).Contains(newSlot))
@@ -83,6 +95,12 @@ namespace HaimenHospital.Core.Services
             appointment.Reschedule(newSlot);
             _appointments.Update(appointment);
         }
+
+        public List<Appointment> CompletedForPatient(Guid patientId, DateTime now) =>
+            _appointments.GetForPatient(patientId)
+                .Where(a => a.Status == AppointmentStatus.Completed && a.Date >= now.AddDays(-30))
+                .OrderByDescending(a => a.Date)
+                .ToList();
 
         public List<Appointment> UpcomingFrom(DateTime now) =>
             _appointments.GetFrom(now)

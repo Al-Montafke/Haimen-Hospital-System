@@ -171,6 +171,27 @@ namespace HaimenHospital.Tests
         }
 
         [Fact]
+        public void Complete_StartedVisit_SavesCompleted()
+        {
+            var visit = new Appointment { PatientId = _sara, Date = Monday.AddHours(9) };
+            _repo.Items.Add(visit);
+
+            _service.Complete(visit, Monday.AddHours(9).AddMinutes(20));
+
+            Assert.Equal(AppointmentStatus.Completed, _repo.Items[0].Status);
+        }
+
+        [Fact]
+        public void Complete_VisitNotStartedYet_Throws()
+        {
+            var visit = new Appointment { PatientId = _sara, Date = Monday.AddHours(9) };
+            _repo.Items.Add(visit);
+
+            Assert.Throws<InvalidOperationException>(() => _service.Complete(visit, Monday.AddHours(8)));
+            Assert.Equal(AppointmentStatus.Booked, visit.Status);
+        }
+
+        [Fact]
         public void Reschedule_ToTakenSlot_Throws()
         {
             var doctor = DoctorWorkingMonday9To10();
@@ -235,6 +256,23 @@ namespace HaimenHospital.Tests
             var booking = _service.Book(_sara, DoctorWorkingMonday9To10(), Monday.AddHours(9), "Broken leg", LongBefore);
 
             Assert.Null(booking.BookedByReceptionistId);
+        }
+
+        [Fact]
+        public void CompletedForPatient_OnlyTheLast30Days()
+        {
+            var now = new DateTime(2026, 12, 13, 12, 0, 0);
+            var recent = new Appointment { PatientId = _sara, Date = new DateTime(2026, 11, 30, 9, 0, 0) };
+            var old = new Appointment { PatientId = _sara, Date = new DateTime(2026, 10, 1, 9, 0, 0) };
+            var booked = new Appointment { PatientId = _sara, Date = new DateTime(2026, 12, 14, 9, 0, 0) };
+            recent.Complete();
+            old.Complete();
+            _repo.Items.AddRange(new[] { recent, old, booked });
+
+            var result = _service.CompletedForPatient(_sara, now);
+
+            Assert.Single(result);
+            Assert.Equal(recent.AppointmentId, result[0].AppointmentId);
         }
     }
 }

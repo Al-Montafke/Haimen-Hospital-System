@@ -9,15 +9,12 @@ namespace HaimenHospital.Core.Data
     public class SqlAppointmentRepository : IAppointmentRepository
     {
         private const string SelectWithNames =
-            @"SELECT a.AppointmentId, a.PatientId, a.DoctorId,
-a.BookedByReceptionistId,
+            @"SELECT a.AppointmentId, a.PatientId, a.DoctorId, a.BookedByReceptionistId,
                     a.Date, a.Reason, a.BookedAt, a.Status,
                     d.Name AS DoctorName, p.Name AS PatientName
             FROM Appointments a
             JOIN Users d ON d.UserId = a.DoctorId
             JOIN Users p ON p.UserId = a.PatientId ";
-
-
 
         public List<Appointment> GetForPatient(Guid patientId) =>
             Query(SelectWithNames + "WHERE a.PatientId = @value ORDER BY a.Date", patientId);

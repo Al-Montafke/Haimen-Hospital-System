@@ -13,6 +13,7 @@ namespace Haimen_Hospital_System
 {
     public partial class PatientHomeView : UserControl
     {
+        private int _upcomingCount = 2;   // the sample value the designer shows
         private int _daysToNextVisit = 3; // the sample value the designer shows; the real one is set from the appointments
         private Guid _patientId;
         // The empty constructor is for the designer to not break, when the designer loads, a _user.UserId can't pass.
@@ -34,7 +35,7 @@ namespace Haimen_Hospital_System
             // The first two count the cards in the lists below; the last is days until the next visit.
             Load += (_, _) =>
             {
-                Motion.CountUp(lblStatUpcoming, pnlAppointments.Controls.OfType<AppointmentCardView>().Count(), 800, 350);
+                Motion.CountUp(lblStatUpcoming, _upcomingCount, 800, 350);
                 Motion.CountUp(lblStatRecords, pnlRecords.Controls.OfType<RecordCardView>().Count(), 800, 400);
                 Motion.CountUp(lblStatDays, _daysToNextVisit, 800, 450);
             };
@@ -72,15 +73,19 @@ namespace Haimen_Hospital_System
 
             var service = new AppointmentService(new SqlAppointmentRepository());
             var upcoming = service.UpcomingForPatient(patientId);
+            _upcomingCount = upcoming.Count;
             _daysToNextVisit = upcoming.Count == 0 ? 0 : (upcoming.Min(a => a.Date).Date - DateTime.Today).Days;
 
+            // Upcoming visits first, then the ones finished in the last 30 days (those can be reviewed)
+            var completed = service.CompletedForPatient(patientId, DateTime.Now);
             int position = 0;
-            foreach (var appointment in upcoming)
+            foreach (var appointment in upcoming.Concat(completed))
             {
                 var card = new AppointmentCardView();
                 card.Fill(appointment, "Doctor");
                 card.CancelClicked += (_, _) => CancelVisit(card.Appointment!);
                 card.RescheduleClicked += (_, _) => (FindForm() as Dashboard)?.OpenReschedule(card.Appointment!);
+                card.ReviewClicked += (_, _) => ReviewDoctor(card.Appointment!);
                 pnlAppointments.Controls.Add(card);
                 pnlAppointments.Controls.SetChildIndex(card, position++);
             }
@@ -97,8 +102,25 @@ namespace Haimen_Hospital_System
             {
                 new AppointmentService(new SqlAppointmentRepository()).Cancel(appointment);
                 ShowAppointments(_patientId);
-                Motion.CountUp(lblStatUpcoming, pnlAppointments.Controls.OfType<AppointmentCardView>().Count(), 600, 0);
+                Motion.CountUp(lblStatUpcoming, _upcomingCount, 600, 0);
                 if (FindForm() is Form form) Toast.Show(form, "Appointment cancelled");
+            }
+            catch (InvalidOperationException ex)
+            {
+                if (FindForm() is Form form) Toast.Show(form, ex.Message, isError: true);
+            }
+        }
+
+        private void ReviewDoctor(Appointment visit)
+        {
+            using var dialog = new ReviewDocDialog(visit.DoctorName);
+            if (dialog.ShowDialog(FindForm()) != DialogResult.OK) return;
+
+            try
+            {
+                new ReviewService(new SqlReviewRepository(), new SqlAppointmentRepository())
+                    .Submit(_patientId, visit.DoctorId, dialog.Stars, dialog.Description);
+                if (FindForm() is Form form) Toast.Show(form, $"Thank you. Your review of {visit.DoctorName} is saved");
             }
             catch (InvalidOperationException ex)
             {

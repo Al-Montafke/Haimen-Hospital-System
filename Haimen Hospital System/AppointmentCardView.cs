@@ -15,12 +15,29 @@ namespace Haimen_Hospital_System
         public Appointment? Appointment { get; private set; }
         public event EventHandler? CancelClicked;
         public event EventHandler? RescheduleClicked;
+        public event EventHandler? ReviewClicked;
+        public event EventHandler? CompleteClicked;
+        private readonly ModernButton btnComplete;
         public AppointmentCardView()
         {
             InitializeComponent();
             Theme.Apply(this);
             btncncl.Click += (_, e) => CancelClicked?.Invoke(this, e);
             btnresched.Click += (_, e) => RescheduleClicked?.Invoke(this, e);
+            btnrviw.Click += (_, e) => ReviewClicked?.Invoke(this, e);
+
+            // The desk's button is made here, a copy of Review's look, so the designer file stays as it is
+            btnComplete = new ModernButton
+            {
+                Text = "Complete",
+                Font = btnrviw.Font,
+                Size = btnrviw.Size,
+                Location = btnresched.Location,
+                Variant = ButtonVariant.Primary,
+                Visible = false,
+            };
+            btnrviw.Parent!.Controls.Add(btnComplete);
+            btnComplete.Click += (_, e) => CompleteClicked?.Invoke(this, e);
         }
 
         // The card's labels keep the designer's names, so these properties are the readable way to fill them.
@@ -64,6 +81,22 @@ namespace Haimen_Hospital_System
             Reason = a.Reason;
             BadgeDay = a.Date.ToString("dd");
             BadgeMonth = a.Date.ToString("MMM").ToUpper();
+
+            // Only the actions that make sense for this status: change an upcoming visit, review a finished one
+            bool upcoming = a.Status is AppointmentStatus.Booked or AppointmentStatus.Rescheduled;
+            btnresched.Visible = upcoming;
+            btncncl.Visible = upcoming;
+            btnrviw.Visible = a.Status == AppointmentStatus.Completed;
+            if (!upcoming) btnrviw.Left = btnresched.Left;   // alone on the card, so it takes the first place
+        }
+
+        // The front desk's card: no patient actions, only Complete once the visit has started
+        public void ShowDeskActions(DateTime now)
+        {
+            btnresched.Visible = btncncl.Visible = btnrviw.Visible = false;
+            btnComplete.Visible = Appointment != null
+                && Appointment.Status is (AppointmentStatus.Booked or AppointmentStatus.Rescheduled)
+                && Appointment.Date <= now;
         }
     }
 }

@@ -103,6 +103,13 @@ namespace Haimen_Hospital_System.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap Filled_star {
+            get {
+                object obj = ResourceManager.GetObject("Filled star", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
         internal static System.Drawing.Bitmap Empty_star {
             get {
                 object obj = ResourceManager.GetObject("Empty star", resourceCulture);

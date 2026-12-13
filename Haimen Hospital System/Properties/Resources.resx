@@ -130,6 +130,9 @@
   <data name="Aisha Rahman" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Aisha Rahman.jpg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="Filled star" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Assets\Filled star.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="Empty star" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Assets\Empty star.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>

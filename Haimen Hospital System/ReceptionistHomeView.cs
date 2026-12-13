@@ -53,7 +53,8 @@ namespace Haimen_Hospital_System
                 sample.Dispose();
             }
 
-            var upcoming = new AppointmentService(new SqlAppointmentRepository()).UpcomingFrom(DateTime.Now);
+            // From the start of today, so visits already running stay on the list until the desk completes them
+            var upcoming = new AppointmentService(new SqlAppointmentRepository()).UpcomingFrom(DateTime.Today);
             _todayCount = upcoming.Count(a => a.Date.Date == DateTime.Today);
             _bookedAtDesk = upcoming.Count(a => a.BookedByReceptionistId != null);
 
@@ -61,7 +62,28 @@ namespace Haimen_Hospital_System
             {
                 var card = new AppointmentCardView();
                 card.Fill(appointment, "Patient");
+                card.ShowDeskActions(DateTime.Now);
+                card.CompleteClicked += (_, _) => CompleteVisit(appointment);
                 flowAppointments.Controls.Add(card);
+            }
+        }
+
+        private void CompleteVisit(Appointment appointment)
+        {
+            var answer = MessageBox.Show($"Has {appointment.PatientName} confirmed the visit with {appointment.DoctorName} is finished?",
+                "Complete visit", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if (answer != DialogResult.Yes) return;
+
+            try
+            {
+                new AppointmentService(new SqlAppointmentRepository()).Complete(appointment, DateTime.Now);
+                ShowAppointments();
+                lblStatToday.Text = _todayCount.ToString();
+                if (FindForm() is Form form) Toast.Show(form, $"{appointment.PatientName}'s visit is completed");
+            }
+            catch (InvalidOperationException ex)
+            {
+                if (FindForm() is Form form) Toast.Show(form, ex.Message, isError: true);
             }
         }
 
