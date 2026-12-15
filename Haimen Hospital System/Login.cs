@@ -8,7 +8,7 @@ namespace Haimen_Hospital_System
     public partial class Login : Form
     {
         private readonly FormValidator _validator;
-        private readonly AuthService _auth = new(new SqlUserRepository());
+        private readonly AuthService _auth = new(new SqlUserRepository(), new JsonNationalRegistry());
 
         public Login()
         {

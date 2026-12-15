@@ -7,7 +7,7 @@ namespace Haimen_Hospital_System
     public partial class SignUp : Form
     {
         private readonly FormValidator _validator;
-        private readonly AuthService _auth = new(new SqlUserRepository());
+        private readonly AuthService _auth = new(new SqlUserRepository(), new JsonNationalRegistry());
 
         // Set when an account was created, so Login can fill in the email
         public string? CreatedEmail { get; private set; }
@@ -33,7 +33,7 @@ namespace Haimen_Hospital_System
                     CreatedEmail = patient.Email;
                     Close();   // Login shows itself again and welcomes the new user
                 }
-                catch (InvalidOperationException ex)   // email or National ID already used
+                catch (InvalidOperationException ex)   // already has an account, or not in the registry
                 {
                     Toast.Show(this, ex.Message, isError: true);
                 }

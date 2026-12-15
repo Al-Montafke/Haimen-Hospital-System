@@ -14,4 +14,6 @@ public class FakeUserRepository : IUserRepository
     public bool NationalIdExists(string nationalId) => _byEmail.Values.Any(u => u.NationalId == nationalId);
     public User? GetByNationalId(string nationalId) => _byEmail.Values.FirstOrDefault(u => u.NationalId == nationalId);
     public void Add(User user) => _byEmail.Add(user.Email, user);
+    public List<User> GetNewestPatients(int count) =>
+        _byEmail.Values.Where(u => u.Role == Role.Patient).OrderByDescending(u => u.CreatedAt).Take(count).ToList();
 }

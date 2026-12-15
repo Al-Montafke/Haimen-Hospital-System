@@ -11,4 +11,5 @@ public interface IUserRepository
     bool NationalIdExists(string nationalId);
     void Add(User user);
     User? GetByNationalId(string nationalId);
+    List<User> GetNewestPatients(int count);
 }

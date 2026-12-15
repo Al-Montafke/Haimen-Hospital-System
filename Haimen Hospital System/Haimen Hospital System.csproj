@@ -32,4 +32,10 @@
     <ProjectReference Include="..\HaimenHospital.Core\HaimenHospital.Core.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Update="NationalRegistry.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
 </Project>

@@ -1,0 +1,15 @@
+[
+  { "nationalId": "1985-0314-0001", "name": "Layla Haddad",     "gender": "Female", "birthday": "1985-03-14", "ethnicity": "Emirati" },
+  { "nationalId": "1992-0702-0002", "name": "Khalid Mansour",   "gender": "Male",   "birthday": "1992-07-02", "ethnicity": "Jordanian" },
+  { "nationalId": "1980-1121-0003", "name": "Dr Amina Saleh",   "gender": "Female", "birthday": "1980-11-21", "ethnicity": "Emirati" },
+  { "nationalId": "1976-0509-0004", "name": "Dr Omar Farouk",   "gender": "Male",   "birthday": "1976-05-09", "ethnicity": "Egyptian" },
+  { "nationalId": "2001-0130-0005", "name": "Sara Ahmed",       "gender": "Female", "birthday": "2001-01-30", "ethnicity": "Emirati" },
+  { "nationalId": "1998-0917-0006", "name": "Yusuf Karim",      "gender": "Male",   "birthday": "1998-09-17", "ethnicity": "Syrian" },
+
+  { "nationalId": "1995-0412-0007", "name": "Mariam Al Nuaimi", "gender": "Female", "birthday": "1995-04-12", "ethnicity": "Emirati" },
+  { "nationalId": "1988-1203-0008", "name": "Hassan Darwish",   "gender": "Male",   "birthday": "1988-12-03", "ethnicity": "Lebanese" },
+  { "nationalId": "2003-0625-0009", "name": "Noor Rahman",      "gender": "Female", "birthday": "2003-06-25", "ethnicity": "Pakistani" },
+  { "nationalId": "1971-0218-0010", "name": "Daniel Okafor",    "gender": "Male",   "birthday": "1971-02-18", "ethnicity": "Nigerian" },
+  { "nationalId": "1999-0830-0011", "name": "Priya Nair",       "gender": "Female", "birthday": "1999-08-30", "ethnicity": "Indian" },
+  { "nationalId": "1965-1015-0012", "name": "Fatima Zahra",     "gender": "Female", "birthday": "1965-10-15", "ethnicity": "Moroccan" }
+]

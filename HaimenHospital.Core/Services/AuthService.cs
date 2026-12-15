@@ -6,9 +6,14 @@ namespace HaimenHospital.Core.Services;
 public class AuthService
 {
     private readonly IUserRepository _users;
+    private readonly INationalRegistry _registry;
 
-    // The repository is passed in, so tests can hand it a fake instead of the real database
-    public AuthService(IUserRepository users) => _users = users;
+    // Both users and their registry are passed to tests can hand fakes instead of database ones.
+    public AuthService(IUserRepository users, INationalRegistry registry)
+    {
+        _users = users;
+        _registry = registry;
+    }
 
     // The user if email and password match, otherwise null.
     // Same answer for "no such email" and "wrong password", so the screen can't reveal which emails exist.
@@ -29,13 +34,13 @@ public class AuthService
         if (_users.NationalIdExists(nationalId))
             throw new InvalidOperationException("An account with this National ID already exists.");
 
-        var patient = new Patient
-        {
-            Name = name.Trim(),
-            Email = email,
-            NationalId = nationalId,
-            PasswordHash = PasswordHasher.Hash(password)
-        };
+        var record = _registry.Find(nationalId)
+            ?? throw new InvalidOperationException("No one with that National ID is in the National Registry");
+
+        // The typed name is not saved; the registry's details are, so the account matches the person's ID
+        var patient = record.ToPatient(email, PasswordHasher.Hash(password));
+
+
         _users.Add(patient);
         return patient;
     }

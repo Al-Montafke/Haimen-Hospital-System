@@ -12,7 +12,7 @@ public class SqlUserRepository : IUserRepository
     {
         using var connection = Db.Open();
         using var command = new SqlCommand(
-            @"SELECT u.UserId, u.Role, u.Name, u.NationalId, u.Gender, u.Email, u.Birthday, u.Ethnicity, u.PasswordHash,
+            @"SELECT u.UserId, u.Role, u.Name, u.NationalId, u.Gender, u.Email, u.Birthday, u.Ethnicity, u.PasswordHash, u.CreatedAt,
                      d.Speciality, d.ExperienceYears, d.Room, d.PhotoPath
               FROM Users u
               LEFT JOIN Doctors d ON d.UserId = u.UserId
@@ -56,6 +56,23 @@ public class SqlUserRepository : IUserRepository
         return (int)command.ExecuteScalar()!;
     }
 
+    public List<User> GetNewestPatients(int count)
+    {
+        using var connection = Db.Open();
+        using var command = new SqlCommand(
+            @"SELECT TOP (@count) UserId, Role, Name, NationalId, Gender, Email, Birthday, Ethnicity, PasswordHash, CreatedAt
+            FROM Users
+            WHERE Role = N'Patient'
+            ORDER BY CreatedAt DESC", connection
+            );
+        command.Parameters.AddWithValue("@count", count);
+
+        var patients = new List<User>();
+        using var reader = command.ExecuteReader();
+        while (reader.Read()) patients.Add(Map(reader));
+        return patients;
+    }
+
     // Turns one row into the right User subclass, using the Role column
     private static User Map(SqlDataReader r)
     {
@@ -76,6 +93,7 @@ public class SqlUserRepository : IUserRepository
         user.Email = r.GetString(r.GetOrdinal("Email"));
         user.Ethnicity = r.GetString(r.GetOrdinal("Ethnicity"));
         user.PasswordHash = r["PasswordHash"] as string ?? "";
+        user.CreatedAt = r.GetDateTime(r.GetOrdinal("CreatedAt"));
         if (r["Birthday"] is DateTime birthday) user.Birthday = DateOnly.FromDateTime(birthday);
 
         if (user is Doctor doctor)   // only doctors have the extra columns from the Doctors table

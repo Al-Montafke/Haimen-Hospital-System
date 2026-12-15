@@ -12,6 +12,7 @@ public abstract class User
 	public string Ethnicity { get; set; } = "";
 	public string PasswordHash { get; set; } = ""; // from iteration.salt.hash in reference to PasswordHasher
 	public abstract Role Role { get; }
+	public DateTime CreatedAt { get; set; }
 
 	public int AgeOnly(DateOnly today)
 	{
