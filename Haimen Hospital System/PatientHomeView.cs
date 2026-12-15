@@ -13,6 +13,7 @@ namespace Haimen_Hospital_System
 {
     public partial class PatientHomeView : UserControl
     {
+        private int _noticeCount;          // warnings and requests sit above the appointment cards
         private int _upcomingCount = 2;   // the sample value the designer shows
         private int _daysToNextVisit = 3; // the sample value the designer shows; the real one is set from the appointments
         private Guid _patientId;
@@ -44,6 +45,7 @@ namespace Haimen_Hospital_System
         {
             ShowProfile(user);
             _patientId = user.UserId;
+            ShowNotices(user.UserId);
             ShowAppointments(user.UserId);
             ShowRecords(user.UserId);
         }
@@ -78,7 +80,7 @@ namespace Haimen_Hospital_System
 
             // Upcoming visits first, then the ones finished in the last 30 days (those can be reviewed)
             var completed = service.CompletedForPatient(patientId, DateTime.Now);
-            int position = 0;
+            int position = _noticeCount;   // the cards go under the notices
             foreach (var appointment in upcoming.Concat(completed))
             {
                 var card = new AppointmentCardView();
@@ -98,6 +100,29 @@ namespace Haimen_Hospital_System
 
             ShowAppointments(_patientId);
             Motion.CountUp(lblStatUpcoming, _upcomingCount, 600, 0);
+        }
+
+        // The admin's warnings (last 30 days) and open information requests, each as a notice above the appointments
+        private void ShowNotices(Guid patientId)
+        {
+            var service = new AdminService(new SqlWarningRepository(), new SqlInfoRequestRepository());
+            var messages = new List<string>();
+            foreach (var w in service.WarningsFor(patientId).Where(w => w.SentAt >= DateTime.Now.AddDays(-30)))
+                messages.Add($"Warning from the hospital ({w.SentAt:dd MMM}): {w.Reason}. {w.Message}");
+            foreach (var r in service.OpenRequestsFor(patientId))
+                messages.Add($"Information request: {r.Subject}. Due {r.DueDate:dd MMM}.");
+
+            foreach (var text in messages)
+            {
+                var notice = new NoticeCard
+                {
+                    IconGlyph = Theme.Glyph.Warning,
+                    Message = text,
+                    Margin = new Padding(0, 6, 0, 6),
+                };
+                pnlAppointments.Controls.Add(notice);
+                pnlAppointments.Controls.SetChildIndex(notice, _noticeCount++);
+            }
         }
 
         private void ReviewDoctor(Appointment visit)

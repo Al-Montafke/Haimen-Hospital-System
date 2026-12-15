@@ -1,4 +1,6 @@
 ﻿using HaimenHospital.Core.Models;
+using HaimenHospital.Core.Data;
+using HaimenHospital.Core.Services;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -11,6 +13,7 @@ namespace Haimen_Hospital_System
 {
     public partial class AdminHomeView : UserControl
     {
+        private int _overdue = 48;   // the sample value the designer shows
         public AdminHomeView()
         {
             InitializeComponent();
@@ -32,13 +35,31 @@ namespace Haimen_Hospital_System
                 Motion.CountUp(lblStatWarnings, lvWarnings.Items.Count, 800, 150);
                 Motion.CountUp(lblStatRequests, lvRequests.Items.Count, 800, 220);
                 Motion.CountUp(lblStatBugs, lvBugReports.Items.Count, 800, 290);
-                Motion.CountUp(lblStatUsers, 48, 800, 360);
+                Motion.CountUp(lblStatUsers, _overdue, 800, 360);
             };
         }
 
         public AdminHomeView(User user) : this()
         {
             identityBlockHome.ShowUser(user);
+            lblStatUsersCaption.Text = "OVERDUE REQUESTS";   // the app doesn't track sign-ins, so this tile shows something it knows
+            lblStatUsersHint.Text = "Past their due date";
+            ShowWarningsAndRequests();
+        }
+
+        private void ShowWarningsAndRequests()
+        {
+            var service = new AdminService(new SqlWarningRepository(), new SqlInfoRequestRepository());
+
+            lvWarnings.Items.Clear();
+            foreach (var w in service.AllWarnings())
+                lvWarnings.Items.Add(new ListViewItem(new[] { w.Reason, w.SentAt.ToString("dd MMM"), w.UserName }));
+
+            lvRequests.Items.Clear();
+            var requests = service.AllRequests();
+            foreach (var r in requests)
+                lvRequests.Items.Add(new ListViewItem(new[] { $"{r.Subject} ({r.UserName})", r.DueDate.ToString("dd MMM"), AdminService.StatusOn(r, DateTime.Today).ToString() }));
+            _overdue = requests.Count(r => AdminService.StatusOn(r, DateTime.Today) == RequestStatus.Overdue);
         }
 
         private static void AddRows(ListView list, params (string, string, string)[] rows)

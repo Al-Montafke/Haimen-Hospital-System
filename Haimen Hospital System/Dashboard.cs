@@ -75,8 +75,8 @@ namespace Haimen_Hospital_System
             WireNav(navPatientsSearch, "Patients", "Search", "Directory", () => new PatientsSearchView(_user));
             WireNav(navPatientsRegister, "Patients", "Register", "Intake", () => new RegisterPatientView());
             WireNav(navPatientsMedRecord, "Patients", "Medical Record", "Charts", () => new PatientsSearchView(_user));
-            WireNav(navSendWarning, "Admin", "Send Warning", "Notices", () => new AdminSendWarningsView());
-            WireNav(navRequestInfoUpdate, "Admin", "Request Information Update", "Updates", () => new AdminRequestInformationUpdateView());
+            WireNav(navSendWarning, "Admin", "Send Warning", "Notices", () => new AdminSendWarningsView(_user));
+            WireNav(navRequestInfoUpdate, "Admin", "Request Information Update", "Updates", () => new AdminRequestInformationUpdateView(_user));
             WireNav(navSystemHealth, "Admin", "System Health", "System Health", () => new SystemHealthView());
             WireNav(navDoctorReviews, "Admin", "Doctor Reviews", "Reviews", () => new AdminReviewsView());
 
