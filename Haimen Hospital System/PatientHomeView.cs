@@ -72,7 +72,7 @@ namespace Haimen_Hospital_System
             }
 
             var service = new AppointmentService(new SqlAppointmentRepository());
-            var upcoming = service.UpcomingForPatient(patientId);
+            var upcoming = service.UpcomingForPatient(patientId, DateTime.Today);
             _upcomingCount = upcoming.Count;
             _daysToNextVisit = upcoming.Count == 0 ? 0 : (upcoming.Min(a => a.Date).Date - DateTime.Today).Days;
 
@@ -91,24 +91,13 @@ namespace Haimen_Hospital_System
             }
         }
 
+        // "Are you sure?", then the appointment number (A1 Figure 11); the helper is shared with the desk
         private void CancelVisit(Appointment appointment)
         {
-            var answer = MessageBox.Show($"Cancel your visit with {appointment.DoctorName} on {appointment.Date:dd MMM, HH:mm}?",
-                "Cancel appointment", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if (FindForm() is not Form form || !CancelVisitDialog.TryCancel(form, appointment)) return;
 
-            if (answer != DialogResult.Yes) return;
-
-            try
-            {
-                new AppointmentService(new SqlAppointmentRepository()).Cancel(appointment);
-                ShowAppointments(_patientId);
-                Motion.CountUp(lblStatUpcoming, _upcomingCount, 600, 0);
-                if (FindForm() is Form form) Toast.Show(form, "Appointment cancelled");
-            }
-            catch (InvalidOperationException ex)
-            {
-                if (FindForm() is Form form) Toast.Show(form, ex.Message, isError: true);
-            }
+            ShowAppointments(_patientId);
+            Motion.CountUp(lblStatUpcoming, _upcomingCount, 600, 0);
         }
 
         private void ReviewDoctor(Appointment visit)

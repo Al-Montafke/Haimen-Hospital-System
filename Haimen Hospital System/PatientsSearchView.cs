@@ -38,6 +38,7 @@ namespace Haimen_Hospital_System
 
         private User? _found;
         private readonly User? _viewer;
+        private Panel? _upcomingHost;   // only the receptionist has one
 
         public PatientsSearchView(User viewer) : this()
         {
@@ -50,6 +51,7 @@ namespace Haimen_Hospital_System
             };
             identityBlockResult.Visible = false;   // no sample person before the first search
             ShowRecent();
+            if (viewer.Role == Role.Receptionist) AddUpcomingColumn();
         }
 
         private List<User> Recent()
@@ -70,6 +72,8 @@ namespace Haimen_Hospital_System
             if (user is not Patient)
             {
                 _found = null;
+                identityBlockResult.Visible = false;
+                ShowUpcoming();
                 ShowError("No patient has that national ID");
                 return;
             }
@@ -78,6 +82,60 @@ namespace Haimen_Hospital_System
             identityBlockResult.Visible = true;
             Remember(user);
             ShowRecent();
+            ShowUpcoming();
+        }
+
+        // Splits the bottom of the page: the patient's appointments on the left, recent patients on the right
+        private void AddUpcomingColumn()
+        {
+            _upcomingHost = new Panel { Dock = DockStyle.Fill, Margin = new Padding(0, 0, 12, 0) };
+
+            var columns = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, Margin = new Padding(0) };
+            columns.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 580));
+            columns.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+            columns.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+
+            tblRoot.Controls.Remove(cardRecent);
+            columns.Controls.Add(_upcomingHost, 0, 0);
+            columns.Controls.Add(cardRecent, 1, 0);
+            tblRoot.Controls.Add(columns, 0, 5);
+
+            AutoScrollMinSize = new Size(0, 820);   // keeps the cards readable; a smaller window scrolls
+            ShowUpcoming();
+        }
+
+        // A fresh list each time, slid into place like the dashboard's pages
+        private void ShowUpcoming()
+        {
+            if (_upcomingHost is null) return;
+
+            var list = new FlowLayoutPanel { FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoScroll = true };
+            FlowFit.Apply(list);
+            var caption = new Label { Height = 40, Font = Theme.Subheading, ForeColor = Theme.Text };
+            list.Controls.Add(caption);
+
+            if (_found is null) caption.Text = "Search to see a patient's appointments";
+            else
+            {
+                var upcoming = new AppointmentService(new SqlAppointmentRepository()).UpcomingForPatient(_found.UserId, DateTime.Today);
+                caption.Text = upcoming.Count == 0 ? "No upcoming appointments" : "Upcoming appointments";
+
+                foreach (var appointment in upcoming)
+                {
+                    var card = new AppointmentCardView();
+                    card.Fill(appointment, "Doctor");
+                    card.RescheduleClicked += (_, _) => (FindForm() as Dashboard)?.OpenReschedule(appointment);
+                    card.CancelClicked += (_, _) => CancelVisit(appointment);
+                    list.Controls.Add(card);
+                }
+            }
+
+            Motion.SlideIn(_upcomingHost, list);
+        }
+
+        private void CancelVisit(Appointment appointment)
+        {
+            if (FindForm() is Form form && CancelVisitDialog.TryCancel(form, appointment)) ShowUpcoming();
         }
 
         private void Remember(User patient)

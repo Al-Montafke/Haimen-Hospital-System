@@ -93,7 +93,7 @@ namespace Haimen_Hospital_System
 
             var service = new AppointmentService(new SqlAppointmentRepository());
             int position = 0;
-            foreach (var appointment in service.UpcomingForDoctor(doctorId))
+            foreach (var appointment in service.UpcomingForDoctor(doctorId, DateTime.Today))
             {
                 var card = new AppointmentCardView();
                 card.Fill(appointment, "Patient");

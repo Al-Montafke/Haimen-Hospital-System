@@ -17,6 +17,13 @@ namespace HaimenHospital.Core.Models
         public DateTime BookedAt { get; set; } = DateTime.Now;
         public AppointmentStatus Status { get; internal set; } = AppointmentStatus.Booked;
 
+        // The number printed on the card, e.g. APT-3F2A
+        public string Number => "APT-" + AppointmentId.ToString()[..4].ToUpper();
+
+        // Cancelling asks for this number (A1 design, Figure 11). Capitals and stray spaces don't matter
+        public bool NumberMatches(string typed) =>
+            string.Equals(typed.Trim(), Number, StringComparison.OrdinalIgnoreCase);
+
         public void Cancel()
         {
             if (Status == AppointmentStatus.Completed)

@@ -52,6 +52,17 @@ namespace HaimenHospital.Tests
         }
 
         [Fact]
+        public void UpcomingForPatient_FromToday_LeavesOutEarlierDays()
+        {
+            var today = new DateTime(2026, 12, 15);
+            var yesterday = new Appointment { PatientId = _sara, Date = today.AddDays(-1).AddHours(10) };
+            var thisMorning = new Appointment { PatientId = _sara, Date = today.AddHours(9) };
+            _repo.Items.AddRange(new[] { yesterday, thisMorning });
+
+            Assert.Equal(new[] { thisMorning }, _service.UpcomingForPatient(_sara, today));
+        }
+
+        [Fact]
         public void UpcomingForDoctor_OnlyReturnsAppointmentsWithTheDoctorId()
         {
             _repo.Items.Add(new Appointment { DoctorId = _doctor });

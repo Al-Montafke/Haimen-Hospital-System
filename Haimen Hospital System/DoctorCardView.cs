@@ -21,7 +21,9 @@ namespace Haimen_Hospital_System
             DoctorName = doctor.Name;
             DoctorProfession = doctor.Speciality;
             DoctorRoom = $"R{doctor.Room}";
-            // DoctorPhoto comes later as no doctor in the seed has a photo yet.
+            // No doctor in the seed has a photo yet, so show their initials instead of the sample face
+            picDoctor.Image = null;
+            picDoctor.Initials = Avatar.InitialsOf(doctor.Name);
 
         }
         public DoctorCardView()

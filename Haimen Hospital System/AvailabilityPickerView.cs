@@ -22,6 +22,8 @@ namespace Haimen_Hospital_System
             btnPrevWeek.IconGlyph = "\uE76B";
             btnNextWeek.IconGlyph = "\uE76C";
             btnNextMonth.IconGlyph = "\uE893";
+            // The arrows were never wired: the picker always shows the next seven days
+            btnPrevMonth.Visible = btnPrevWeek.Visible = btnNextWeek.Visible = btnNextMonth.Visible = false;
             picDoctor.Initials = "DR";
             // Start with the first doctor selected so the card is never empty
             picDoctor.Image = Properties.Resources.Drake_Remoray;

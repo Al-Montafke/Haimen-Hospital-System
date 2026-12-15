@@ -97,10 +97,10 @@ namespace Haimen_Hospital_System
 
             var service = new AppointmentService(new SqlAppointmentRepository());
             _freeToday = 0;
-            foreach (var doctor in new SqlDoctorRepository().GetAll())
+            // Only today's doctors, the one who starts earliest at the top (A1 design, Figure 30)
+            var onDuty = AppointmentService.OnDuty(new SqlDoctorRepository().GetAll(), DateTime.Today.DayOfWeek);
+            foreach (var doctor in onDuty)
             {
-                if (!doctor.Schedule.Any(h => h.Day == DateTime.Today.DayOfWeek))
-                    continue;
 
                 var card = new DoctorCardView();
                 card.Fill(doctor);

@@ -72,7 +72,7 @@ namespace Haimen_Hospital_System
         public void Fill(Appointment a, string personCaption = "Doctor")
         {
             Appointment = a;
-            AppointmentNo = "APT-" + a.AppointmentId.ToString()[..4].ToUpper();
+            AppointmentNo = a.Number;   // the same property the cancel dialog checks
             PersonCaption = personCaption;
             PersonName = personCaption == "Doctor" ? a.DoctorName : a.PatientName;
             VisitDate = a.Date.ToString("dd MMM yyyy, HH:mm");

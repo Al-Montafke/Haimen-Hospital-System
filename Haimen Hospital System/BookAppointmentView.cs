@@ -227,7 +227,9 @@ namespace Haimen_Hospital_System
                 else
                 {
                     service.Reschedule(_moving, _selectedDoctor, slot, DateTime.Now);
-                    (FindForm() as Dashboard)?.SetStatus($"Movewd to {slot:ddd dd MMM, HH:mm}");
+                    (FindForm() as Dashboard)?.SetStatus($"Moved to {slot:ddd dd MMM, HH:mm}");
+                    btnBookConfirm.Enabled = false;   // one move each time: a second press would move it again
+                    return;                           // keeps the new day and time on screen
                 }
                 ShowFreeTimes(slot); // to reload the list
             }
