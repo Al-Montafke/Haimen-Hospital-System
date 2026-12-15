@@ -75,6 +75,11 @@ namespace HaimenHospital.Core.Services
             return attachment;
         }
 
+        // The stored bytes, so the screen can open the file
+        public byte[] ContentOf(Attachment attachment) =>
+            _records.GetAttachmentContent(attachment.AttachmentId)
+            ?? throw new InvalidOperationException("That file is no longer stored");
+
         public void RemoveAttachment(PatientRecord record, Attachment attachment)
         {
             _records.RemoveAttachment(attachment.AttachmentId);

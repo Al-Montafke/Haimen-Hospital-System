@@ -84,11 +84,7 @@ namespace Haimen_Hospital_System
             navReportBug.Click += (_, _) =>
             {
                 using var dialog = new ReportBugDialog(_user);
-                if (dialog.ShowDialog(this) == DialogResult.OK)
-                {
-                    SetStatus("Report sent. Thank you");
-                    Toast.Show(this, "Report sent. Thank you");
-                }
+                if (dialog.ShowDialog(this) == DialogResult.OK) SetStatus("Report sent. Thank you");
             };
 
             // ---- Logout: UI only (returns to the Login window). Replace with real sign-out later. ----
@@ -185,13 +181,21 @@ namespace Haimen_Hospital_System
             item.Click += (_, _) =>
             {
                 if (sidebar.SelectedItem == item && _current?.Title == title && !_showingError) return;
-                _showingError = false;
-                _current = new PageRef(item, section, title, topTitle, make);
-                sidebar.MoveTo(item);
-                SetHeader(section, title, topTitle);
-                Motion.SlideIn(pnlContent, make());
+                OpenPage(item, section, title, topTitle, make);
             };
         }
+
+        private void OpenPage(NavItem item, string section, string title, string topTitle, Func<Control> make)
+        {
+            _showingError = false;
+            _current = new PageRef(item, section, title, topTitle, make);
+            sidebar.MoveTo(item);
+            SetHeader(section, title, topTitle);
+            Motion.SlideIn(pnlContent, make());
+        }
+
+        // A page's Cancel or Back button: slide back to this user's home
+        public void GoHome() => OpenPage(navHome, "Dashboard", "Home", "", HomeView);
 
         // ---- Error pages ----
 

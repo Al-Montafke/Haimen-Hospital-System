@@ -78,6 +78,23 @@ namespace HaimenHospital.Tests
         }
 
         [Fact]
+        public void ContentOf_GivesBackTheBytesThatWereAttached()
+        {
+            var bytes = new byte[] { 1, 2, 3 };
+            var a = _service.Attach(SavedRecord(), "note.txt", bytes, "");
+            Assert.Equal(bytes, _service.ContentOf(a));
+        }
+
+        [Fact]
+        public void ContentOf_RemovedFile_Throws()
+        {
+            var record = SavedRecord();
+            var a = _service.Attach(record, "note.txt", new byte[] { 1 }, "");
+            _service.RemoveAttachment(record, a);
+            Assert.Throws<InvalidOperationException>(() => _service.ContentOf(a));
+        }
+
+        [Fact]
         public void Attach_AddsToTheRecord()
         {
             var record = SavedRecord();

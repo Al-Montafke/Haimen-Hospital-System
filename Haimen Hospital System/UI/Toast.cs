@@ -68,7 +68,17 @@ namespace Haimen_Hospital_System
         private void Place()
         {
             var owner = _owner.Bounds;
-            Location = new Point(owner.Right - Width - 32, owner.Bottom - Height - 36);
+            if (!_owner.Modal)
+            {
+                Location = new Point(owner.Right - Width - 32, owner.Bottom - Height - 36);
+                return;
+            }
+
+            // A dialog is small and its buttons sit at the bottom, so the toast goes just under it (or above it near the screen edge)
+            var screen = Screen.FromRectangle(owner).WorkingArea;
+            int x = owner.Left + (owner.Width - Width) / 2;
+            int y = owner.Bottom + 12 + Height <= screen.Bottom ? owner.Bottom + 12 : owner.Top - Height - 12;
+            Location = new Point(x, y);
         }
 
         private void OwnerMoved(object? sender, EventArgs e) { if (!IsDisposed) Place(); }

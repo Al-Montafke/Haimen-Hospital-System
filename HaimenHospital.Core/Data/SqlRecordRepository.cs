@@ -130,6 +130,14 @@ namespace HaimenHospital.Core.Data
             command.ExecuteNonQuery();
         }
 
+        public byte[]? GetAttachmentContent(Guid attachmentId)
+        {
+            using var connection = Db.Open();
+            using var command = new SqlCommand("SELECT Content FROM Attachments WHERE AttachmentId = @id", connection);
+            command.Parameters.AddWithValue("@id", attachmentId);
+            return command.ExecuteScalar() as byte[];
+        }
+
         public void RemoveAttachment(Guid attachmentId)
         {
             using var connection = Db.Open();

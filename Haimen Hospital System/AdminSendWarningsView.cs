@@ -53,8 +53,7 @@ namespace Haimen_Hospital_System
             {
                 var service = new AdminService(new SqlWarningRepository(), new SqlInfoRequestRepository());
                 service.SendWarning(_admin!.UserId, _found, cmbWarningReason.SelectedItem?.ToString() ?? "", txtWarningMessage.Text, DateTime.Now);
-                (FindForm() as Dashboard)?.SetStatus($"Warning sent to {_found!.Name}");
-                if (FindForm() is Form form) Toast.Show(form, $"Warning sent to {_found!.Name}");
+                (FindForm() as Dashboard)?.SetStatus($"Warning sent to {_found!.Name}");   // the status bar and a toast
                 ClearForm();
             }
             catch (InvalidOperationException ex) { ShowError(ex.Message); }

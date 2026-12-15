@@ -71,6 +71,13 @@ namespace Haimen_Hospital_System
                 btnAttachFiles.Click += (_, _) => AttachFile();
                 btnRemoveAttachment.Click += (_, _) => RemoveAttachment();
             }
+            // Everyone who can see a record can open its files
+            lvEditAttachments.ShowItemToolTips = true;
+            lvEditAttachments.DoubleClick += (_, _) =>
+            {
+                if (lvEditAttachments.SelectedItems.Count > 0 && lvEditAttachments.SelectedItems[0].Tag is Attachment a)
+                    AttachmentOpener.Open(this, a);
+            };
             ShowRecords();
         }
 
@@ -112,7 +119,7 @@ namespace Haimen_Hospital_System
             lvEditAttachments.Items.Clear();
             if (_selected is null) return;
             foreach (var a in _selected.Attachments)
-                lvEditAttachments.Items.Add(new ListViewItem(new[] { a.Name, a.Format.ToUpper(), SizeText(a.SizeBytes), a.Description }) { Tag = a });
+                lvEditAttachments.Items.Add(new ListViewItem(new[] { a.Name, a.Format.ToUpper(), SizeText(a.SizeBytes), a.Description }) { Tag = a, ToolTipText = "Double-click to open" });
         }
 
         public static string SizeText(long bytes) =>

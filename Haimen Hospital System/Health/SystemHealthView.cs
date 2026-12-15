@@ -3,8 +3,7 @@ namespace Haimen_Hospital_System
     /// <summary>
     /// The admin "System Health" page: a header card with the overall status (the worst of every service), when
     /// the page last refreshed and a "Check all" button, above a 2 x 2 grid of HealthIndicator cards.
-    /// The cards run simulated checks for now. A real backend replaces each card's HealthCheck (or calls its
-    /// ApplyResult) and nothing else on this page changes.
+    /// Each card runs a RealHealthCheck (database, registry file, password hashing, attachment storage).
     /// </summary>
     public partial class SystemHealthView : UserControl
     {
@@ -50,14 +49,18 @@ namespace Haimen_Hospital_System
                 return;
             }
 
-            // Simulated probes: each card gets its own profile, interval and (in the designer) thresholds.
-            Simulate(hiDatabase, new SimulatedHealthCheck("Database", 20, 120), 20);
-            Simulate(hiRegistry, new SimulatedHealthCheck("National Registry Lookup", 150, 700, degradedChance: 0.25, failureChance: 0.08), 45);
-            Simulate(hiHashing, new SimulatedHealthCheck("Password Hashing Service", 40, 260), 30);
-            Simulate(hiStorage, new SimulatedHealthCheck("Storage", 30, 400, failureChance: 0.05), 60);
+            // Real probes: each card runs a small piece of the app's own work, on its own interval
+            Watch(hiDatabase, RealHealthCheck.Database(), 20);
+            Watch(hiRegistry, RealHealthCheck.Registry(), 45);
+            Watch(hiHashing, RealHealthCheck.Hashing(), 30);
+            // PBKDF2 with 600,000 rounds is slow on purpose (it slows down password guessing), so a hash plus a verify
+            // normally takes a few hundred ms; the designer's 150 ms warning would show it as degraded all the time
+            hiHashing.WarningThresholdMs = 1200;
+            hiHashing.CriticalThresholdMs = 3000;
+            Watch(hiStorage, RealHealthCheck.Storage(), 60);
         }
 
-        private static void Simulate(HealthIndicator indicator, SimulatedHealthCheck check, int intervalSeconds)
+        private static void Watch(HealthIndicator indicator, IHealthCheck check, int intervalSeconds)
         {
             indicator.HealthCheck = check;
             indicator.CheckIntervalSeconds = intervalSeconds;
@@ -198,9 +201,22 @@ namespace Haimen_Hospital_System
 
         // ---- Life cycle ----
 
-        protected override async void OnVisibleChanged(EventArgs e)
+        protected override void OnVisibleChanged(EventArgs e)
         {
             base.OnVisibleChanged(e);
+            Arrive();
+        }
+
+        // The page can become visible before its window handle exists (it is shown while sliding in);
+        // then the first check starts here instead, once the handle is made
+        protected override void OnHandleCreated(EventArgs e)
+        {
+            base.OnHandleCreated(e);
+            if (Visible) BeginInvoke(Arrive);
+        }
+
+        private async void Arrive()
+        {
             if (Motion.IsDesign(this) || IsDisposed) return;
             _clockTimer.Enabled = Visible;
             if (!Visible || !IsHandleCreated) return;

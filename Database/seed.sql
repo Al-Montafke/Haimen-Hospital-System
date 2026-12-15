@@ -1,7 +1,12 @@
 USE HaimenHospital;
 GO
 
-DECLARE @pw NVARCHAR(200) = N'600000.z94QhLB9DliDwN9o/d6syA==.1vLb1JFy+syrZd/C0RVuWo3+hv2P/nCDoC2dA8zuneY=';
+-- Every demo account's password is Password123!, but each has its own salt, so no two stored hashes match (NFR1)
+DECLARE @pwAdmin   NVARCHAR(200) = N'600000.gvqSenA1yTmD+vLE+xVrkQ==.pli+ovT0oW+i0g4kA6N70A008lWO2blojAwzHVUTnkg=';
+DECLARE @pwRecep   NVARCHAR(200) = N'600000.VXEpvCw5ipNEq2ykAK/Dhw==.Y3SYjWIS2fkfAwiUMMG03UIiopB1Ihh+QkVeEppMPKk=';
+DECLARE @pwDrAmina NVARCHAR(200) = N'600000.oPdz2A13frNvaDogK9opnw==.FYCZ8kv49/JtD9MB0iF2ugQgaWyfRSybjqHW5axtAO4=';
+DECLARE @pwDrOmar  NVARCHAR(200) = N'600000.Ey2ef3A7/Cs67f18jg+UBA==.l0FTBUAyQ/qUvHxNIYDJ3tc8YLzrmIey+NGuP14kB1I=';
+DECLARE @pwSara    NVARCHAR(200) = N'600000.HGQ8SujfCIj0nQfVUc1F9Q==.HAg+A2oytSkFeif8SSiFlqwnpQTjqc3A2TK53STLM1c=';
 
 DECLARE @admin		UNIQUEIDENTIFIER = 'A0000000-0000-0000-0000-000000000001';
 DECLARE @recep		UNIQUEIDENTIFIER = 'B0000000-0000-0000-0000-000000000001';
@@ -12,11 +17,11 @@ DECLARE @yusuf		UNIQUEIDENTIFIER = 'C0000000-0000-0000-0000-000000000002';
 DECLARE @rec1		UNIQUEIDENTIFIER = 'E0000000-0000-0000-0000-000000000001';
 
 INSERT INTO Users (UserId, Role, Name, NationalId, Gender, Email, Birthday, Ethnicity, PasswordHash) VALUES
- (@admin,   N'Admin',        N'Layla Haddad',   N'1985-0314-0001', N'Female', N'admin@haimen.test',     '1985-03-14', N'Emirati',  @pw),
- (@recep,   N'Receptionist', N'Khalid Mansour', N'1992-0702-0002', N'Male',   N'reception@haimen.test', '1992-07-02', N'Jordanian', @pw),
- (@drAmina, N'Doctor',       N'Dr Amina Saleh', N'1980-1121-0003', N'Female', N'amina@haimen.test',     '1980-11-21', N'Emirati',  @pw),
- (@drOmar,  N'Doctor',       N'Dr Omar Farouk', N'1976-0509-0004', N'Male',   N'omar@haimen.test',      '1976-05-09', N'Egyptian', @pw),
- (@sara,    N'Patient',      N'Sara Ahmed',     N'2001-0130-0005', N'Female', N'sara@haimen.test',      '2001-01-30', N'Emirati',  @pw),
+ (@admin,   N'Admin',        N'Layla Haddad',   N'1985-0314-0001', N'Female', N'admin@haimen.test',     '1985-03-14', N'Emirati',  @pwAdmin),
+ (@recep,   N'Receptionist', N'Khalid Mansour', N'1992-0702-0002', N'Male',   N'reception@haimen.test', '1992-07-02', N'Jordanian', @pwRecep),
+ (@drAmina, N'Doctor',       N'Dr Amina Saleh', N'1980-1121-0003', N'Female', N'amina@haimen.test',     '1980-11-21', N'Emirati',  @pwDrAmina),
+ (@drOmar,  N'Doctor',       N'Dr Omar Farouk', N'1976-0509-0004', N'Male',   N'omar@haimen.test',      '1976-05-09', N'Egyptian', @pwDrOmar),
+ (@sara,    N'Patient',      N'Sara Ahmed',     N'2001-0130-0005', N'Female', N'sara@haimen.test',      '2001-01-30', N'Emirati',  @pwSara),
  (@yusuf,   N'Patient',      N'Yusuf Karim',    N'1998-0917-0006', N'Male',   N'yusuf@haimen.test',     '1998-09-17', N'Syrian',   NULL);  -- registered by reception, no password yet
 
 INSERT INTO Doctors (UserId, Speciality, ExperienceYears, Room) VALUES

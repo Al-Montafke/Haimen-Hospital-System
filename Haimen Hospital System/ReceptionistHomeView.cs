@@ -21,7 +21,6 @@ namespace Haimen_Hospital_System
             FlowFit.Apply(flowAppointments);
             FlowFit.Apply(flowDoctors);
             identityBlockHome.ShowPerson("Marta Kowalski", "HMN-R0452", "1990-0127-6628", "Female", "36", "27 Jan 1990", "marta.kowalski@haimen.example", "MK");
-            ExampleData.Fill(flowAppointments.Controls.OfType<AppointmentCardView>(), ExampleData.FrontDeskAppointments);
 
             // The first two tiles count the cards in the lists below; the others are the day's tallies.
             Load += (_, _) =>

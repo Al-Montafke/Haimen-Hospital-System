@@ -35,6 +35,12 @@ namespace Haimen_Hospital_System
             _doctors = new SqlDoctorRepository().GetAll().ToDictionary(d => d.UserId);
             txtSearch.PlaceholderText = "Record ID";
             txtSearch.Box.TextChanged += (_, _) => ShowRecords(txtSearch.Text.Trim());
+            lvDetailAttachments.ShowItemToolTips = true;
+            lvDetailAttachments.DoubleClick += (_, _) =>
+            {
+                if (lvDetailAttachments.SelectedItems.Count > 0 && lvDetailAttachments.SelectedItems[0].Tag is Attachment a)
+                    AttachmentOpener.Open(this, a);
+            };
             ShowRecords("");
         }
 
@@ -74,7 +80,7 @@ namespace Haimen_Hospital_System
 
             lvDetailAttachments.Items.Clear();
             foreach (var a in r.Attachments)
-                lvDetailAttachments.Items.Add(new ListViewItem(new[] { a.Name, a.Format.ToUpper(), PatientRecordView.SizeText(a.SizeBytes), a.Description }));
+                lvDetailAttachments.Items.Add(new ListViewItem(new[] { a.Name, a.Format.ToUpper(), PatientRecordView.SizeText(a.SizeBytes), a.Description }) { Tag = a, ToolTipText = "Double-click to open" });
         }
     }
 }

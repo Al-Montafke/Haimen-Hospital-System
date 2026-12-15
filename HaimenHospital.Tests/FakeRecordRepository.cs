@@ -24,5 +24,6 @@ namespace HaimenHospital.Tests
 
         public void AddAttachment(Attachment attachment, byte[] content) => Files[attachment.AttachmentId] = content;
         public void RemoveAttachment(Guid attachmentId) => Files.Remove(attachmentId);
+        public byte[]? GetAttachmentContent(Guid attachmentId) => Files.GetValueOrDefault(attachmentId);
     }
 }

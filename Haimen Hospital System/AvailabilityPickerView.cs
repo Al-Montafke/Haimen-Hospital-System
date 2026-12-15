@@ -6,6 +6,7 @@ using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
 using HaimenHospital.Core.Models;
+using HaimenHospital.Core.Services;
 
 namespace Haimen_Hospital_System
 {
@@ -31,6 +32,8 @@ namespace Haimen_Hospital_System
             lblprofession.Text = "Surgeon";
         }
 
+        private readonly ToolTip _hoursTip = new();
+
         public void ShowDoctor(Doctor doctor)
         {
             lbldocname.Text = doctor.Name;
@@ -55,8 +58,12 @@ namespace Haimen_Hospital_System
                 else
                 {
                     cards[i].TimeStart = hours.Min(h => h.Start).ToString("HH:mm");
-                    cards[i].TimeEnd = hours.Max(h => h.End).ToString("HH:mm");
+                    cards[i].TimeEnd = hours.Max(h => h.End).ToString("HH:mm") + (hours.Count > 1 ? " *" : "");
                 }
+
+                // Hovering a day shows the real shifts, so a lunch break isn't hidden behind "09:00 to 17:00"
+                _hoursTip.SetToolTip(cards[i], hours.Count == 0 ? "Day off"
+                    : $"Works {AppointmentService.HoursOn(doctor, date.DayOfWeek)}" + (hours.Count > 1 ? " (* has a break)" : ""));
             }
         }
 

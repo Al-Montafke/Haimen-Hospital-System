@@ -53,9 +53,7 @@ namespace Haimen_Hospital_System
             {
                 var service = new AdminService(new SqlWarningRepository(), new SqlInfoRequestRepository());
                 service.RequestUpdate(_admin!.UserId, _found, txtRequestSubject.Text, dtpRequestDue.Value, DateTime.Now);
-                var sent = $"Request sent to {_found!.Name}, due {dtpRequestDue.Value:dd MMM}";
-                (FindForm() as Dashboard)?.SetStatus(sent);
-                if (FindForm() is Form form) Toast.Show(form, sent);
+                (FindForm() as Dashboard)?.SetStatus($"Request sent to {_found!.Name}, due {dtpRequestDue.Value:dd MMM}");
                 ClearForm();
             }
             catch (InvalidOperationException ex) { ShowError(ex.Message); }

@@ -26,6 +26,7 @@ namespace Haimen_Hospital_System
         private readonly Guid? _receptionistId;
         private Doctor? _selectedDoctor;
         private readonly Appointment? _moving;
+        private List<Doctor> _doctors = new();
 
         private readonly RoundedInput txtPatientId = new()
         {
@@ -46,6 +47,7 @@ namespace Haimen_Hospital_System
             _validator = new FormValidator(errorProvider)
                 .Require(txtReason, "Tell us the reason for the visit");
             btnBookConfirm.Click += (_, _) => BookSelected();
+            btnBookCancel.Click += (_, _) => (FindForm() as Dashboard)?.GoHome();
             // Icons and motion (kept out of the designer file on purpose)
             txtSearch.IconGlyph = Theme.Glyph.Search;
             btnBookConfirm.IconGlyph = Theme.Glyph.Check;
@@ -60,7 +62,16 @@ namespace Haimen_Hospital_System
             cmbTime.FormatString = "ddd dd MMM, HH:mm";
             cmbTime.SelectedIndexChanged += (_, _) => ShowSummary();
             txtSearch.PlaceholderText = "Doctor name"; // the designer's sample name is only for the design view
+
+            // Search and sort work like Doctor timings; the items follow the DoctorOrder enum
+            lblFilterBy.Text = "Sort by";
+            cmbFilter.Items.Clear();
+            cmbFilter.Items.AddRange(new object[] { "Name", "Speciality", "Experience", "Working today" });
+            cmbFilter.SelectedIndex = 0;
+            _doctors = new SqlDoctorRepository().GetAll();
             ShowDoctors();
+            txtSearch.TextChanged += (_, _) => ShowDoctors();
+            cmbFilter.SelectedIndexChanged += (_, _) => ShowDoctors();
         }
 
         public BookAppointmentView(Guid userId, Appointment moving) : this(userId)
@@ -68,7 +79,9 @@ namespace Haimen_Hospital_System
             _moving = moving;
             var card = flowDoctors.Controls.OfType<DoctorCardView>().FirstOrDefault(c => c.Doctor?.UserId == moving.DoctorId);
             if (card?.Doctor != null) SelectDoctor(card.Doctor);
-            flowDoctors.Enabled = false;
+            flowDoctors.Enabled = txtSearch.Enabled = cmbFilter.Enabled = false;   // a moved visit keeps its doctor
+            lblPageTitle.Text = "Reschedule an appointment";
+            lblPageSub.Text = $"Choose a new day and time for the visit on {moving.Date:ddd dd MMM, HH:mm}. The doctor and reason stay the same.";
             txtReason.Text = moving.Reason;
             txtReason.ReadOnly = true;
             btnBookConfirm.Text = "Move visit";
@@ -80,6 +93,8 @@ namespace Haimen_Hospital_System
             AddPatientRow();
             _validator.NationalId(txtPatientId);
             btnBookConfirm.Text = "Book for patient";
+            lblPageTitle.Text = "Book for a patient";
+            lblPageSub.Text = "Enter the patient's national ID, pick a doctor and a free time, and note the reason.";
         }
 
         private void AddPatientRow()
@@ -110,22 +125,27 @@ namespace Haimen_Hospital_System
 
         private void ShowDoctors()
         {
-            foreach (var sample in flowDoctors.Controls.OfType<DoctorCardView>().ToList())
+            // Clears the designer's sample cards the first time, and the old results after that
+            foreach (var old in flowDoctors.Controls.OfType<Control>().Where(c => c is DoctorCardView or Label).ToList())
             {
-                flowDoctors.Controls.Remove(sample);
-                sample.Dispose();
+                flowDoctors.Controls.Remove(old);
+                old.Dispose();
             }
 
-            foreach (var doctor in new SqlDoctorRepository().GetAll())
+            var found = AppointmentService.SearchDoctors(
+                _doctors, txtSearch.Text, (DoctorOrder)Math.Max(0, cmbFilter.SelectedIndex), DateTime.Today.DayOfWeek);
+            foreach (var doctor in found)
             {
                 var card = new DoctorCardView();
                 card.Fill(doctor);
                 card.Click += (_, _) => SelectDoctor(card.Doctor!);
                 flowDoctors.Controls.Add(card);
             }
+            if (found.Count == 0)
+                flowDoctors.Controls.Add(new Label { Text = "No doctor has that name", AutoSize = true, Font = Theme.Body });
 
-            var first = flowDoctors.Controls.OfType<DoctorCardView>().FirstOrDefault();
-            if (first?.Doctor != null) SelectDoctor(first.Doctor);
+            // The first doctor is chosen on opening; a search keeps the one already chosen
+            if (_selectedDoctor is null && found.Count > 0) SelectDoctor(found[0]);
         }
         private void SelectDoctor(Doctor doctor)
         {
@@ -226,6 +246,11 @@ namespace Haimen_Hospital_System
                 }
                 else
                 {
+                    // A1 Figure 11: "Confirm new date?" before anything changes
+                    var answer = MessageBox.Show($"Move the visit with {_selectedDoctor.Name} from {_moving.Date:ddd dd MMM, HH:mm} to {slot:ddd dd MMM, HH:mm}?",
+                        "Confirm new date", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                    if (answer != DialogResult.Yes) return;
+
                     service.Reschedule(_moving, _selectedDoctor, slot, DateTime.Now);
                     (FindForm() as Dashboard)?.SetStatus($"Moved to {slot:ddd dd MMM, HH:mm}");
                     btnBookConfirm.Enabled = false;   // one move each time: a second press would move it again

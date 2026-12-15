@@ -76,6 +76,7 @@ namespace Haimen_Hospital_System
             var service = new AppointmentService(new SqlAppointmentRepository());
             var upcoming = service.UpcomingForPatient(patientId, DateTime.Today);
             _upcomingCount = upcoming.Count;
+            noticeReminder.Visible = upcoming.Count > 0;   // "bring a photo ID to your next visit" needs a next visit
             _daysToNextVisit = upcoming.Count == 0 ? 0 : (upcoming.Min(a => a.Date).Date - DateTime.Today).Days;
 
             // Upcoming visits first, then the ones finished in the last 30 days (those can be reviewed)

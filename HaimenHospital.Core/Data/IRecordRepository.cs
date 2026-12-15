@@ -10,5 +10,6 @@ namespace HaimenHospital.Core.Data
         void Update(PatientRecord record);
         void AddAttachment(Attachment attachment, byte[] content);
         void RemoveAttachment(Guid attachmentId);
+        byte[]? GetAttachmentContent(Guid attachmentId);   // null when the file is gone
     }
 }
