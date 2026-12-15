@@ -83,8 +83,12 @@ namespace Haimen_Hospital_System
             // Report Bug opens a dialog, so the sidebar selection stays where it is
             navReportBug.Click += (_, _) =>
             {
-                using var dialog = new ReportBugDialog();
-                dialog.ShowDialog(this);
+                using var dialog = new ReportBugDialog(_user);
+                if (dialog.ShowDialog(this) == DialogResult.OK)
+                {
+                    SetStatus("Report sent. Thank you");
+                    Toast.Show(this, "Report sent. Thank you");
+                }
             };
 
             // ---- Logout: UI only (returns to the Login window). Replace with real sign-out later. ----

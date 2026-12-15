@@ -45,6 +45,29 @@ namespace Haimen_Hospital_System
             lblStatUsersCaption.Text = "OVERDUE REQUESTS";   // the app doesn't track sign-ins, so this tile shows something it knows
             lblStatUsersHint.Text = "Past their due date";
             ShowWarningsAndRequests();
+            ShowBugReports();
+            lvBugReports.DoubleClick += (_, _) => OpenBugReport();
+        }
+
+        private void ShowBugReports()
+        {
+            lvBugReports.Items.Clear();
+            foreach (var bug in new BugReportService(new SqlBugReportRepository()).All())
+            {
+                string status = bug.Status == BugStatus.InProgress ? "In progress" : bug.Status.ToString();
+                var row = new ListViewItem(new[] { bug.Description, bug.ReportedAt.ToString("dd MMM"), status });
+                row.Tag = bug;   // the row keeps its report, so a double-click can open it
+                lvBugReports.Items.Add(row);
+            }
+        }
+
+        // View Bug Status (A1 Figure 17): the admin reads the report and sees its status; nothing is changed here
+        private void OpenBugReport()
+        {
+            if (lvBugReports.SelectedItems.Count == 0 || lvBugReports.SelectedItems[0].Tag is not BugReport bug) return;
+            MessageBox.Show(
+                $"{bug.Description}\n\nReported by {bug.ReporterName} on {bug.ReportedAt:dd MMM yyyy, HH:mm}\nStatus: {lvBugReports.SelectedItems[0].SubItems[2].Text}",
+                "Bug report", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private void ShowWarningsAndRequests()
