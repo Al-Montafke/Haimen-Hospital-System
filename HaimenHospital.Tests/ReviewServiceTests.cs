@@ -69,5 +69,24 @@ namespace HaimenHospital.Tests
             Assert.Equal((4.5, 2), ratings[_doctor]);
             Assert.Equal((2.0, 1), ratings[other]);
         }
+
+        [Fact]
+        public void NewestFirst_OrdersByVisitDate_AndPutsUndatedLast()
+        {
+            var undated = new Review { Stars = 3 };
+            var older = new Review { Stars = 4, VisitDate = new DateTime(2026, 11, 1) };
+            var newer = new Review { Stars = 5, VisitDate = new DateTime(2026, 11, 30) };
+            _reviews.Items.AddRange(new[] { older, undated, newer });
+
+            Assert.Equal(new[] { newer, older, undated }, _service.NewestFirst());
+        }
+
+        [Fact]
+        public void Preview_ShortReview_IsOneLine() =>
+            Assert.Equal("Kind. On time.", ReviewService.Preview("Kind.\nOn time."));
+
+        [Fact]
+        public void Preview_LongReview_IsCutAfter60Characters() =>
+            Assert.Equal(new string('a', 60) + "...", ReviewService.Preview(new string('a', 100)));
     }
 }

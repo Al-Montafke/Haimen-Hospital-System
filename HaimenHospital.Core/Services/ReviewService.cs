@@ -37,6 +37,19 @@ namespace HaimenHospital.Core.Services
             return review;
         }
 
+        // The admin's list. The table has no review date, so "newest" goes by the visit being reviewed
+        public List<Review> NewestFirst() =>
+            _reviews.GetAll()
+                .OrderByDescending(r => r.VisitDate)
+                .ToList();
+
+        // The start of a review, on one line, for a list row
+        public static string Preview(string description)
+        {
+            string line = description.ReplaceLineEndings(" ").Trim();
+            return line.Length <= 60 ? line : line[..60].TrimEnd() + "...";
+        }
+
         // Average stars and number of reviews for each doctor, looked up by the doctor's id
         public Dictionary<Guid, (double Average, int Count)> Ratings() =>
             _reviews.GetAll()

@@ -13,6 +13,8 @@ namespace Haimen_Hospital_System
         /// <summary>One page of the shell: which sidebar item shows it, its breadcrumb text and how to build it.</summary>
         private sealed record PageRef(NavItem Item, string Section, string Title, string TopTitle, Func<Control> Make);
 
+        // The admin's reviews item is made here, not in the designer
+        private readonly NavItem navDoctorReviews = new() { Text = "Doctor Reviews", Indent = 1 };
         private PageRef? _current;      // the page showing now (not counting an error page)
         private bool _showingError;     // an error page is on screen
 
@@ -48,6 +50,12 @@ namespace Haimen_Hospital_System
             navReportBug.IconGlyph = Theme.Glyph.Bug;
             btnlogout.IconGlyph = Theme.Glyph.SignOut;
 
+            // Same size and left edge as the other sub-items; LayoutSidebar places it
+            navDoctorReviews.Size = navSendWarning.Size;
+            navDoctorReviews.Left = navSendWarning.Left;
+            navDoctorReviews.IconGlyph = "\uE734";   // a star
+            sidebar.Controls.Add(navDoctorReviews);
+
             // Who is signed in follows the role
             lblusr.Text = _user.Name;
             lblrole.Text = _role.ToString();
@@ -70,6 +78,7 @@ namespace Haimen_Hospital_System
             WireNav(navSendWarning, "Admin", "Send Warning", "Notices", () => new AdminSendWarningsView());
             WireNav(navRequestInfoUpdate, "Admin", "Request Information Update", "Updates", () => new AdminRequestInformationUpdateView());
             WireNav(navSystemHealth, "Admin", "System Health", "System Health", () => new SystemHealthView());
+            WireNav(navDoctorReviews, "Admin", "Doctor Reviews", "Reviews", () => new AdminReviewsView());
 
             // Report Bug opens a dialog, so the sidebar selection stays where it is
             navReportBug.Click += (_, _) =>
@@ -149,7 +158,7 @@ namespace Haimen_Hospital_System
             {
                 UserRole.Doctor => new[] { navHome, navDoctorTimings, grpPatients, navPatientsSearch, navPatientsMedRecord, navReportBug },
                 UserRole.Receptionist => new[] { navHome, navDoctorTimings, grpAppointments, navBook, grpPatients, navPatientsSearch, navPatientsRegister, navReportBug },
-                UserRole.Admin => new[] { navHome, grpAdmin, navSendWarning, navRequestInfoUpdate, navSystemHealth, navReportBug },
+                UserRole.Admin => new[] { navHome, grpAdmin, navSendWarning, navRequestInfoUpdate, navDoctorReviews, navSystemHealth, navReportBug },
                 _ => new[] { navHome, navMedicalRecord, navDoctorTimings, grpAppointments, navBook, navReportBug },
             };
             foreach (var item in sidebar.Controls.OfType<NavItem>()) item.Visible = false;

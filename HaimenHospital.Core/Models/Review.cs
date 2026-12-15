@@ -12,6 +12,11 @@ namespace HaimenHospital.Core.Models
 
         public string Description { get; set; } = "";
 
+        // Filled in by the repository for the admin's list; not columns of the Reviews table
+        public string DoctorName { get; set; } = "";
+        public string PatientName { get; set; } = "";
+        public DateTime? VisitDate { get; set; }   // the patient's latest completed visit with this doctor
+
         private int _stars;
         public int Stars
         {
