@@ -87,5 +87,13 @@ namespace HaimenHospital.Tests
             Assert.Equal(2048, a.SizeBytes);
             Assert.True(_repo.Files.ContainsKey(a.AttachmentId));
         }
+
+        [Theory]
+        [InlineData(Role.Doctor, true)]
+        [InlineData(Role.Receptionist, false)]
+        [InlineData(Role.Patient, false)]
+        [InlineData(Role.Admin, false)]
+        public void CanEdit_OnlyADoctor(Role role, bool expected) =>
+            Assert.Equal(expected, RecordService.CanEdit(role));
     }
 }

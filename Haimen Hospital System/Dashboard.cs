@@ -136,9 +136,11 @@ namespace Haimen_Hospital_System
         public void OpenRecord(User patient)
         {
             _showingError = false;
-            _current = new PageRef(navPatientsMedRecord, "Patients", "Medical Record", "Charts",
+            // A receptionist has no Medical Record item in the sidebar, so the highlight stays on Search
+            var nav = _role == UserRole.Receptionist ? navPatientsSearch : navPatientsMedRecord;
+            _current = new PageRef(nav, "Patients", "Medical Record", "Charts",
                                    () => new PatientRecordView(_user, patient));
-            sidebar.MoveTo(navPatientsMedRecord);
+            sidebar.MoveTo(nav);
             SetHeader("Patients", "Medical Record", "Charts");
             Motion.SlideIn(pnlContent, _current.Make());
         }

@@ -13,6 +13,9 @@ namespace HaimenHospital.Core.Services
 
         public RecordService(IRecordRepository records) => _records = records;
 
+        // Only a doctor writes or changes medical records; a receptionist may only read them (FR29, NFR3)
+        public static bool CanEdit(Role role) => role == Role.Doctor;
+
         public List<PatientRecord> ForPatient(Guid patientId) => _records.GetForPatient(patientId);
 
         public List<PatientRecord> ForDoctor(Guid doctorId) => _records.GetForDoctor(doctorId);

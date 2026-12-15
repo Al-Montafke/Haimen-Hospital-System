@@ -34,21 +34,43 @@ namespace Haimen_Hospital_System
         private Guid _doctorId;
         private Guid _patientId;
         private PatientRecord? _selected;   // null = the next Save creates a new record
+        private bool _readOnly;             // true for anyone who isn't a doctor (a receptionist)
 
-        public PatientRecordView(User doctor, User patient) : this()
+        public PatientRecordView(User viewer, User patient) : this()
         {
-            _doctorId = doctor.UserId;
+            _doctorId = viewer.UserId;
             _patientId = patient.UserId;
             identityBlockPatient.ShowUser(patient);
 
-            var btnNewRecord = new ModernButton { Text = "New record", Variant = ButtonVariant.Ghost,
-                                                  Size = btnRemoveAttachment.Size, Margin = btnRemoveAttachment.Margin };
-            btnNewRecord.Click += (_, _) => SelectRecord(null);
-            flowEditButtons.Controls.Add(btnNewRecord);
+            // Only a doctor writes records (FR29, NFR3). Anyone else gets the same page, read only:
+            // no edit buttons are wired at all, and the text boxes can't be typed in
+            _readOnly = !RecordService.CanEdit(viewer.Role);
+            if (_readOnly)
+            {
+                flowEditButtons.Visible = false;
+                lblPageSub.Text = "Read this patient's records. Only a doctor can change them.";
+                lblEditDiagnosesCaption.Text = "Diagnoses";
+                lblEditNotesCaption.Text = "Notes";
+                lblEditPrescriptionCaption.Text = "Prescription";
+                lblEditAttachmentsCaption.Text = "Attachments";
+                foreach (var box in new[] { txtEditDiagnoses, txtEditPrescription, txtEditNotes })
+                {
+                    var back = box.BackColor;   // ReadOnly turns a TextBox grey; keep the theme's colour
+                    box.ReadOnly = true;
+                    box.BackColor = back;
+                }
+            }
+            else
+            {
+                var btnNewRecord = new ModernButton { Text = "New record", Variant = ButtonVariant.Ghost,
+                                                      Size = btnRemoveAttachment.Size, Margin = btnRemoveAttachment.Margin };
+                btnNewRecord.Click += (_, _) => SelectRecord(null);
+                flowEditButtons.Controls.Add(btnNewRecord);
 
-            btnSaveRecord.Click += (_, _) => SaveRecord();
-            btnAttachFiles.Click += (_, _) => AttachFile();
-            btnRemoveAttachment.Click += (_, _) => RemoveAttachment();
+                btnSaveRecord.Click += (_, _) => SaveRecord();
+                btnAttachFiles.Click += (_, _) => AttachFile();
+                btnRemoveAttachment.Click += (_, _) => RemoveAttachment();
+            }
             ShowRecords();
         }
 
@@ -76,7 +98,9 @@ namespace Haimen_Hospital_System
         private void SelectRecord(PatientRecord? record)
         {
             _selected = record;
-            lblEditCaption.Text = record is null ? "New record" : $"Update record of {record.Date:dd MMM yyyy}";
+            lblEditCaption.Text = _readOnly
+                ? (record is null ? "No records yet" : $"Record of {record.Date:dd MMM yyyy} (view only)")
+                : (record is null ? "New record" : $"Update record of {record.Date:dd MMM yyyy}");
             txtEditDiagnoses.Text = record?.Diagnoses ?? "";
             txtEditPrescription.Text = record?.Prescription ?? "";
             txtEditNotes.Text = record?.Notes ?? "";
