@@ -56,6 +56,16 @@ public class SqlUserRepository : IUserRepository
         return (int)command.ExecuteScalar()!;
     }
 
+    public void UpdatePasswordHash(Guid userId, string passwordHash)
+    {
+        using var connection = Db.Open();
+        using var command = new SqlCommand(
+            "UPDATE Users SET PasswordHash = @passwordHash WHERE UserId = @id", connection);
+        command.Parameters.AddWithValue("@passwordHash", passwordHash);
+        command.Parameters.AddWithValue("@id", userId);
+        command.ExecuteNonQuery();
+    }
+
     public List<User> GetNewestPatients(int count)
     {
         using var connection = Db.Open();

@@ -50,8 +50,8 @@ namespace Haimen_Hospital_System
             => Rule(c, () => c.Text.Trim().Length >= length, message ?? ("Enter at least " + length + " characters"));
 
         /// <summary>At least 8 characters with a letter and a digit.</summary>
-        public FormValidator Password(Control c, string message = "Use 8+ characters with a letter and a number")
-            => Rule(c, () => c.Text.Length >= 8 && c.Text.Any(char.IsLetter) && c.Text.Any(char.IsDigit), message);
+        public FormValidator Password(Control c, string message = HaimenHospital.Core.Services.PasswordRules.Message)
+            => Rule(c, () => HaimenHospital.Core.Services.PasswordRules.IsStrong(c.Text), message);
 
         /// <summary>The second control must repeat the first (confirm-password). The message shows on the second.</summary>
         public FormValidator Matches(Control a, Control b, string message = "The two values do not match")

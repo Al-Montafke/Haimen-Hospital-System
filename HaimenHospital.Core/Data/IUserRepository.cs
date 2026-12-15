@@ -10,6 +10,7 @@ public interface IUserRepository
     bool EmailExists(string email);
     bool NationalIdExists(string nationalId);
     void Add(User user);
+    void UpdatePasswordHash(Guid userId, string passwordHash);
     User? GetByNationalId(string nationalId);
     List<User> GetNewestPatients(int count);
 }

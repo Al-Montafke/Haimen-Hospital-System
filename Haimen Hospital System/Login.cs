@@ -55,7 +55,8 @@ namespace Haimen_Hospital_System
             lnklblforgot.LinkClicked += (_, _) =>
             {
                 using var dialog = new ResetPasswordDialog();
-                dialog.ShowDialog(this);
+                if (dialog.ShowDialog(this) == DialogResult.OK)
+                    Toast.Show(this, "Password changed. Sign in with your new password");
             };
         }
 
