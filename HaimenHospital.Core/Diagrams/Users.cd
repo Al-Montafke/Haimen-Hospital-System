@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="HaimenHospital.Core.Models.User">
+    <Position X="4" Y="0.5" Width="2" />
+    <TypeIdentifier>
+      <FileName>Models\User.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="HaimenHospital.Core.Models.Patient">
+    <Position X="0.5" Y="4.25" Width="1.75" />
+    <TypeIdentifier>
+      <FileName>Models\Patient.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="HaimenHospital.Core.Models.Doctor">
+    <Position X="2.75" Y="4.25" Width="2" />
+    <TypeIdentifier>
+      <FileName>Models\Doctor.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="HaimenHospital.Core.Models.Receptionist">
+    <Position X="5.25" Y="4.25" Width="1.75" />
+    <TypeIdentifier>
+      <FileName>Models\Receptionist.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="HaimenHospital.Core.Models.Admin">
+    <Position X="7.5" Y="4.25" Width="1.75" />
+    <TypeIdentifier>
+      <FileName>Models\Admin.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Enum Name="HaimenHospital.Core.Models.Role">
+    <Position X="7.5" Y="0.5" Width="1.75" />
+    <TypeIdentifier>
+      <FileName>Models\Enums.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

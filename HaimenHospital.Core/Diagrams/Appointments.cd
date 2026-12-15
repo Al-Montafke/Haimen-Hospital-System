@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="HaimenHospital.Core.Services.AppointmentService">
+    <Position X="0.5" Y="0.5" Width="2.75" />
+    <TypeIdentifier>
+      <FileName>Services\AppointmentService.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Field Name="_appointments" />
+    </ShowAsAssociation>
+  </Class>
+  <Interface Name="HaimenHospital.Core.Data.IAppointmentRepository">
+    <Position X="4.5" Y="0.5" Width="2.25" />
+    <TypeIdentifier>
+      <FileName>Data\IAppointmentRepository.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Class Name="HaimenHospital.Core.Data.SqlAppointmentRepository">
+    <Position X="4.5" Y="4" Width="2.25" />
+    <TypeIdentifier>
+      <FileName>Data\SqlAppointmentRepository.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="HaimenHospital.Core.Models.Appointment">
+    <Position X="8" Y="0.5" Width="2.25" />
+    <TypeIdentifier>
+      <FileName>Models\Appointment.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>
