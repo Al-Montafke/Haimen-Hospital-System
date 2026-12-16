@@ -112,7 +112,7 @@ namespace HaimenHospital.Core.Services
         public Appointment Book(Guid patientId, Doctor doctor, DateTime slot, string reason, DateTime now, Guid? bookedBy = null)
         {
             if (string.IsNullOrWhiteSpace(reason))
-                throw new InvalidOperationException("Tell us the reaosn for the visit");
+                throw new InvalidOperationException("Tell us the reason for the visit");
 
             if (!FreeSlots(doctor, slot, now).Contains(slot))
                 throw new InvalidOperationException("That time is no longer free. Please pick another");
