@@ -29,7 +29,7 @@ namespace Haimen_Hospital_System
         private List<PatientRecord> _records = new();
         private Dictionary<Guid, Doctor> _doctors = new();
 
-        public MedicalRecordListView(User patient) : this()
+        public MedicalRecordListView(User patient, Guid? openRecord = null) : this()
         {
             _records = new RecordService(new SqlRecordRepository()).ForPatient(patient.UserId);
             _doctors = new SqlDoctorRepository().GetAll().ToDictionary(d => d.UserId);
@@ -42,6 +42,7 @@ namespace Haimen_Hospital_System
                     AttachmentOpener.Open(this, a);
             };
             ShowRecords("");
+            if (_records.FirstOrDefault(r => r.RecordId == openRecord) is PatientRecord chosen) ShowDetails(chosen);
         }
 
         private void ShowRecords(string filter)
@@ -65,6 +66,7 @@ namespace Haimen_Hospital_System
 
         private void ShowDetails(PatientRecord r)
         {
+            foreach (var card in flowRecords.Controls.OfType<RecordCardView>()) card.MarkSelected(card.RecordId == r.RecordId);
             if (_doctors.TryGetValue(r.DoctorId, out var doctor))
             {
                 lblDetailName.Text = doctor.Name;

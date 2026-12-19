@@ -194,6 +194,12 @@ namespace Haimen_Hospital_System
             Motion.SlideIn(pnlContent, make());
         }
 
+        // The patient home's Book, View all and Select buttons open the same pages as the sidebar
+        public void OpenBook() => OpenPage(navBook, "Appointments", "Book", "Visits", () => new BookAppointmentView(_user.UserId));
+
+        public void OpenMyRecords(Guid? recordId = null) =>
+            OpenPage(navMedicalRecord, "Dashboard", "Medical Record", "Health", () => new MedicalRecordListView(_user, recordId));
+
         // A page's Cancel or Back button: slide back to this user's home
         public void GoHome() => OpenPage(navHome, "Dashboard", "Home", "", HomeView);
 

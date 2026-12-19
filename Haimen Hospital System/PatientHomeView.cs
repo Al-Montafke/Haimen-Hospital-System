@@ -1,6 +1,7 @@
 ﻿using HaimenHospital.Core.Data;
 using HaimenHospital.Core.Models;
 using HaimenHospital.Core.Services;
+using Microsoft.Data.SqlClient;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -45,6 +46,9 @@ namespace Haimen_Hospital_System
         {
             ShowProfile(user);
             _patientId = user.UserId;
+            btnBookAppointment.Click += (_, _) => (FindForm() as Dashboard)?.OpenBook();
+            btnViewAllRecords.Click += (_, _) => (FindForm() as Dashboard)?.OpenMyRecords();
+            btnRequestUpdate.Visible = false;   // patients can't ask for changes in this version
             ShowNotices(user.UserId);
             ShowAppointments(user.UserId);
             ShowRecords(user.UserId);
@@ -141,6 +145,10 @@ namespace Haimen_Hospital_System
             {
                 if (FindForm() is Form form) Toast.Show(form, ex.Message, isError: true);
             }
+            catch (SqlException)
+            {
+                if (FindForm() is Form form) Toast.Show(form, "Can't reach the database. Is LocalDB running?", isError: true);
+            }
         }
 
         private void ShowRecords(Guid patientId)
@@ -154,6 +162,7 @@ namespace Haimen_Hospital_System
             {
                 var card = new RecordCardView();
                 card.Fill(record);
+                card.Click += (_, _) => (FindForm() as Dashboard)?.OpenMyRecords(record.RecordId);
                 pnlRecords.Controls.Add(card);
             }
         }

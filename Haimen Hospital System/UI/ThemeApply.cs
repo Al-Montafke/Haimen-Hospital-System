@@ -1,3 +1,5 @@
+using System.Reflection;
+
 namespace Haimen_Hospital_System
 {
     public static partial class Theme
@@ -35,6 +37,10 @@ namespace Haimen_Hospital_System
 
             if (!isRoot || c is not Form) ReplaceFont(c);
 
+            // Panels, cards and labels draw off-screen first, so they never flash while something moves
+            if (ours || c is ScrollableControl or Label)
+                DoubleBufferedProperty?.SetValue(c, true);
+
             switch (c)
             {
                 case LinkLabel link:
@@ -66,6 +72,9 @@ namespace Haimen_Hospital_System
             if (c is RoundedInput) return; // its inner TextBox is styled by the control itself
             foreach (Control child in c.Controls) ApplyTo(child, isRoot: false);
         }
+
+        private static readonly PropertyInfo? DoubleBufferedProperty =
+            typeof(Control).GetProperty("DoubleBuffered", BindingFlags.Instance | BindingFlags.NonPublic);
 
         private static void StyleButton(Button b)
         {

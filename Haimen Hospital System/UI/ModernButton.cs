@@ -13,12 +13,31 @@ namespace Haimen_Hospital_System
     {
         private readonly Tween _hover = new(0f);
         private readonly Tween _press = new(0f);
+        private readonly Tween _recolour = new(1f);   // 0 = the colours before a variant change, 1 = the new ones
+        private Color _oldFill, _oldFore;
         private ButtonVariant _variant = ButtonVariant.Primary;
         private int _radius = 11;
         private string _iconGlyph = "";
 
         [DefaultValue(ButtonVariant.Primary)]
-        public ButtonVariant Variant { get => _variant; set { _variant = value; Invalidate(); } }
+        public ButtonVariant Variant
+        {
+            get => _variant;
+            set
+            {
+                if (_variant == value) return;
+                var (rest, hot, text, textHot, _) = Palette();
+                _oldFill = Theme.Lerp(rest, hot, _hover.Value);
+                _oldFore = Theme.Lerp(text, textHot, _hover.Value);
+                _variant = value;
+                if (IsHandleCreated && Visible && !Motion.IsDesign(this))
+                {
+                    _recolour.Snap(0f);
+                    _recolour.To(1f, 200);
+                }
+                Invalidate();
+            }
+        }
 
         [DefaultValue(11)]
         public int Radius { get => _radius; set { _radius = value; Invalidate(); } }
@@ -38,6 +57,7 @@ namespace Haimen_Hospital_System
             Size = new Size(120, 40);
             _hover.Changed += (_, _) => Invalidate();
             _press.Changed += (_, _) => Invalidate();
+            _recolour.Changed += (_, _) => Invalidate();
         }
 
         // Colours for the current variant: resting fill, hover fill, text, text on hover.
@@ -66,6 +86,11 @@ namespace Haimen_Hospital_System
             var (rest, hot, text, textHot, border) = Palette();
             Color fill = Theme.Lerp(rest, hot, _hover.Value);
             Color fore = Theme.Lerp(text, textHot, _hover.Value);
+            if (_recolour.Value < 1f)
+            {
+                fill = Theme.Lerp(_oldFill, fill, _recolour.Value);
+                fore = Theme.Lerp(_oldFore, fore, _recolour.Value);
+            }
 
             if (!Enabled)
             {
@@ -119,7 +144,7 @@ namespace Haimen_Hospital_System
 
         protected override void Dispose(bool disposing)
         {
-            if (disposing) { _hover.Dispose(); _press.Dispose(); }
+            if (disposing) { _hover.Dispose(); _press.Dispose(); _recolour.Dispose(); }
             base.Dispose(disposing);
         }
     }

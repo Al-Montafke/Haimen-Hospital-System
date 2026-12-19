@@ -90,6 +90,9 @@ namespace Haimen_Hospital_System
             if (!upcoming) btnrviw.Left = btnresched.Left;   // alone on the card, so it takes the first place
         }
 
+        // The doctor's card: only the patient or the desk can cancel or move a visit
+        public void ShowOnly() => btnresched.Visible = btncncl.Visible = btnrviw.Visible = btnComplete.Visible = false;
+
         // The front desk's card: no patient actions, only Complete once the visit has started
         public void ShowDeskActions(DateTime now)
         {

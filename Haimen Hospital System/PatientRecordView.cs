@@ -105,6 +105,7 @@ namespace Haimen_Hospital_System
         private void SelectRecord(PatientRecord? record)
         {
             _selected = record;
+            foreach (var card in flowRecords.Controls.OfType<RecordCardView>()) card.MarkSelected(card.RecordId == record?.RecordId);
             lblEditCaption.Text = _readOnly
                 ? (record is null ? "No records yet" : $"Record of {record.Date:dd MMM yyyy} (view only)")
                 : (record is null ? "New record" : $"Update record of {record.Date:dd MMM yyyy}");
@@ -152,6 +153,8 @@ namespace Haimen_Hospital_System
                 (FindForm() as Dashboard)?.SetStatus($"Attached {dialog.FileName}");
             }
             catch (InvalidOperationException ex) { ShowError(ex.Message); }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { ShowError("That file can't be read. Is it open in another app?"); }
+            catch (SqlException) { ShowError("Can't reach the database. Is LocalDB running?"); }
         }
 
         private void RemoveAttachment()
@@ -162,9 +165,13 @@ namespace Haimen_Hospital_System
                 ShowError("Choose an attachment to remove");
                 return;
             }
-            Records().RemoveAttachment(_selected, attachment);
-            ShowAttachments();
-            (FindForm() as Dashboard)?.SetStatus($"Removed {attachment.Name}");
+            try
+            {
+                Records().RemoveAttachment(_selected, attachment);
+                ShowAttachments();
+                (FindForm() as Dashboard)?.SetStatus($"Removed {attachment.Name}");
+            }
+            catch (SqlException) { ShowError("Can't reach the database. Is LocalDB running?"); }
         }
 
         private void ShowError(string message)

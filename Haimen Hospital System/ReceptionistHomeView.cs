@@ -1,6 +1,7 @@
 ﻿using HaimenHospital.Core.Data;
 using HaimenHospital.Core.Models;
 using HaimenHospital.Core.Services;
+using Microsoft.Data.SqlClient;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -84,6 +85,10 @@ namespace Haimen_Hospital_System
             {
                 if (FindForm() is Form form) Toast.Show(form, ex.Message, isError: true);
             }
+            catch (SqlException)
+            {
+                if (FindForm() is Form form) Toast.Show(form, "Can't reach the database. Is LocalDB running?", isError: true);
+            }
         }
 
         private void ShowDoctorsOnDuty()
@@ -103,6 +108,7 @@ namespace Haimen_Hospital_System
 
                 var card = new DoctorCardView();
                 card.Fill(doctor);
+                card.ShowOnly();   // a list to read; booking is on the Book page
                 flowDoctors.Controls.Add(card);
                 _freeToday += service.FreeSlots(doctor, DateTime.Today, DateTime.Now).Count;
             }

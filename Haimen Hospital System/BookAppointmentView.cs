@@ -146,10 +146,20 @@ namespace Haimen_Hospital_System
 
             // The first doctor is chosen on opening; a search keeps the one already chosen
             if (_selectedDoctor is null && found.Count > 0) SelectDoctor(found[0]);
+            MarkSelectedCard();
         }
+
+        private void MarkSelectedCard()
+        {
+            foreach (var card in flowDoctors.Controls.OfType<DoctorCardView>())
+                card.MarkSelected(card.Doctor?.UserId == _selectedDoctor?.UserId);
+        }
+
         private void SelectDoctor(Doctor doctor)
         {
+            if (_selectedDoctor?.UserId == doctor.UserId) return;   // already chosen: keep the day and time picked
             _selectedDoctor = doctor;
+            MarkSelectedCard();
             availabilityPicker.ShowDoctor(doctor);
             cmbTime.Items.Clear();
             ShowSummary();

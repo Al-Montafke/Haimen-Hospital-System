@@ -25,6 +25,7 @@ namespace Haimen_Hospital_System
             }
             catch (InvalidOperationException ex) { if (form != null) Toast.Show(form, ex.Message, isError: true); }
             catch (SqlException) { if (form != null) Toast.Show(form, "Can't reach the database. Is LocalDB running?", isError: true); }
+            catch (IOException) { if (form != null) Toast.Show(form, "That file is already open. Close it first", isError: true); }
             catch (Win32Exception) { if (form != null) Toast.Show(form, $"No app on this computer opens .{attachment.Format} files", isError: true); }
         }
     }

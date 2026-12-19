@@ -104,6 +104,16 @@ namespace Haimen_Hospital_System
             }
         }
 
+        /// <summary>The card whose record is showing says "Selected", so the user can see which one is open.</summary>
+        public void MarkSelected(bool selected)
+        {
+            btnChooseRecord.Text = selected ? "Selected" : "Select";
+            btnChooseRecord.Variant = selected ? ButtonVariant.Primary : ButtonVariant.Soft;
+        }
+
+        /// <summary>For lists where there is nothing to open: no button.</summary>
+        public void ShowOnly() => btnChooseRecord.Visible = false;
+
         // A patient's list names the doctor; a doctor's list passes "Patient" to name the patient
         public void Fill(PatientRecord r, string personCaption = "Doctor")
         {

@@ -2,6 +2,7 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
+using System.Runtime.InteropServices;
 
 namespace Haimen_Hospital_System
 {
@@ -79,16 +80,20 @@ namespace Haimen_Hospital_System
             return false;
         }
 
-        /// <summary>Window fades from 0 to 1 opacity when it is first shown.</summary>
-        public static void FadeIn(Form form, int milliseconds = 200)
+        /// <summary>Window fades from 0 to 1 opacity when it is first shown, then runs done.</summary>
+        public static void FadeIn(Form form, int milliseconds = 200, Action? done = null)
         {
-            if (IsDesign(form) || !SystemInformation.UIEffectsEnabled) return;
+            if (IsDesign(form) || !SystemInformation.UIEffectsEnabled)
+            {
+                if (done != null) form.Shown += (_, _) => done();
+                return;
+            }
             form.Opacity = 0;
             form.Shown += (_, _) =>
             {
                 var tween = new Tween(0f);
                 tween.Changed += (_, _) => form.Opacity = Math.Clamp(tween.Value, 0f, 1f);
-                tween.Completed += (_, _) => { form.Opacity = 1; };
+                tween.Completed += (_, _) => { form.Opacity = 1; done?.Invoke(); };
                 form.FormClosed += (_, _) => tween.Dispose();
                 tween.To(1f, milliseconds);
             };
@@ -139,27 +144,36 @@ namespace Haimen_Hospital_System
             bool animate = !IsDesign(host) && host.IsHandleCreated && host.Visible && host.Width > 0 && host.Height > 0
                            && SystemInformation.UIEffectsEnabled;
 
-            Bitmap? oldShot = null;
-            if (animate && old != null) oldShot = Snapshot(old);
+            if (!animate)
+            {
+                Swap(host, old, view);
+                old?.Dispose();
+                return;
+            }
 
+            // The new page is built while the host's painting is off, so the old page stays on screen
+            // until the slide is ready. Without this the half-built page shows, control by control.
+            SlideOverlay? overlay = null;
+            Painting.Pause(host);
+            try
+            {
+                Bitmap? oldShot = old != null ? Snapshot(old) : null;
+                Swap(host, old, view);
+                overlay = new SlideOverlay(oldShot, Snapshot(view), Theme.BackgroundOf(host), old) { Dock = DockStyle.Fill };
+                host.Controls.Add(overlay);
+                overlay.BringToFront();
+            }
+            finally { Painting.Resume(host); }
+            overlay.Start();
+        }
+
+        private static void Swap(Control host, Control? old, Control view)
+        {
             host.SuspendLayout();
             if (old != null) host.Controls.Remove(old);
             view.Dock = DockStyle.Fill;
             host.Controls.Add(view);
             host.ResumeLayout(true);
-
-            if (!animate)
-            {
-                old?.Dispose();
-                oldShot?.Dispose();
-                return;
-            }
-
-            var newShot = Snapshot(view);
-            var overlay = new SlideOverlay(oldShot, newShot, Theme.BackgroundOf(host), old) { Dock = DockStyle.Fill };
-            host.Controls.Add(overlay);
-            overlay.BringToFront();
-            overlay.Start();
         }
 
         internal static Bitmap Snapshot(Control c)
@@ -167,6 +181,31 @@ namespace Haimen_Hospital_System
             var bmp = new Bitmap(Math.Max(1, c.Width), Math.Max(1, c.Height));
             c.DrawToBitmap(bmp, new Rectangle(Point.Empty, bmp.Size));
             return bmp;
+        }
+    }
+
+    /// <summary>Stops a control and everything in it from painting while it changes, then paints it once.</summary>
+    internal static class Painting
+    {
+        private const int WM_SETREDRAW = 0x000B;
+        private const uint RDW_INVALIDATE = 0x0001, RDW_ALLCHILDREN = 0x0080, RDW_UPDATENOW = 0x0100;
+
+        [DllImport("user32.dll")]
+        private static extern IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr wParam, IntPtr lParam);
+
+        [DllImport("user32.dll")]
+        private static extern bool RedrawWindow(IntPtr hWnd, IntPtr rect, IntPtr region, uint flags);
+
+        public static void Pause(Control c)
+        {
+            if (c.IsHandleCreated) SendMessage(c.Handle, WM_SETREDRAW, IntPtr.Zero, IntPtr.Zero);
+        }
+
+        public static void Resume(Control c)
+        {
+            if (!c.IsHandleCreated) return;
+            SendMessage(c.Handle, WM_SETREDRAW, (IntPtr)1, IntPtr.Zero);
+            RedrawWindow(c.Handle, IntPtr.Zero, IntPtr.Zero, RDW_INVALIDATE | RDW_ALLCHILDREN | RDW_UPDATENOW);
         }
     }
 
@@ -196,7 +235,13 @@ namespace Haimen_Hospital_System
             if (_finished) return;
             _finished = true;
             _tween.Dispose();
-            Parent?.Controls.Remove(this);
+            if (Parent is Control host)
+            {
+                // Uncover the real page in one go: its last slide frame stays until every control has painted
+                Painting.Pause(host);
+                try { host.Controls.Remove(this); }
+                finally { Painting.Resume(host); }
+            }
             _oldView?.Dispose();
             _old?.Dispose();
             _new.Dispose();

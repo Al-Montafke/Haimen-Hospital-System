@@ -55,6 +55,7 @@ namespace Haimen_Hospital_System
 
             btnResetConfirm.Text = "Send code";
             btnResetConfirm.Click += (_, _) => Confirm();
+            btnResetCancel.DialogResult = DialogResult.Cancel;
             // A code belongs to one email, so changing the email starts again
             txtResetEmail.TextChanged += (_, _) => { if (_codeSent) ShowCodeStage(false); };
 

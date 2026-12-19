@@ -1,6 +1,7 @@
 using HaimenHospital.Core.Data;
 using HaimenHospital.Core.Models;
 using HaimenHospital.Core.Services;
+using Microsoft.Data.SqlClient;
 
 namespace Haimen_Hospital_System
 {
@@ -83,6 +84,11 @@ namespace Haimen_Hospital_System
             catch (InvalidOperationException ex)
             {
                 Toast.Show(owner, ex.Message, isError: true);
+                return false;
+            }
+            catch (SqlException)
+            {
+                Toast.Show(owner, "Can't reach the database. Is LocalDB running?", isError: true);
                 return false;
             }
 

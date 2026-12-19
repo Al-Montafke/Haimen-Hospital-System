@@ -9,6 +9,7 @@ namespace Haimen_Hospital_System
         private readonly Label lblDetails = new() { AutoSize = true, Margin = new Padding(0, 0, 0, 10) };
         private readonly List<Doctor> _doctors;
         private ListView? _week;
+        private Doctor? _shown;
 
         public DoctorTimingsView()
         {
@@ -74,10 +75,20 @@ namespace Haimen_Hospital_System
 
             if (found.Count == 0)
                 flowDoctors.Controls.Add(new Label { Text = "No doctor has that name", AutoSize = true, Font = Theme.Body });
+            MarkSelectedCard();
+        }
+
+        private void MarkSelectedCard()
+        {
+            foreach (var card in flowDoctors.Controls.OfType<DoctorCardView>())
+                card.MarkSelected(card.Doctor?.UserId == _shown?.UserId);
         }
 
         private void SelectDoctor(Doctor doctor)
         {
+            if (_shown?.UserId == doctor.UserId) return;   // already showing
+            _shown = doctor;
+            MarkSelectedCard();
             availabilityPicker.ShowDoctor(doctor);
             lblDetails.Text = $"{doctor.Name}, {doctor.Speciality}. {doctor.ExperienceYears} years' experience, room R{doctor.Room}.\n"
                 + $"Works: {AppointmentService.WeeklyHours(doctor)}";

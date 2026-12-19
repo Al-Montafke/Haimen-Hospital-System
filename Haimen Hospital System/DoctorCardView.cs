@@ -26,6 +26,27 @@ namespace Haimen_Hospital_System
             picDoctor.Initials = Avatar.InitialsOf(doctor.Name);
 
         }
+
+        /// <summary>The card whose doctor is showing says "Selected", so the user can see which one is chosen.</summary>
+        public void MarkSelected(bool selected)
+        {
+            btnChooseDoctor.Text = selected ? "Selected" : "Select";
+            btnChooseDoctor.Variant = selected ? ButtonVariant.Primary : ButtonVariant.Soft;
+        }
+
+        /// <summary>For lists where there is nothing to choose: no button and no hand cursor.</summary>
+        public void ShowOnly()
+        {
+            btnChooseDoctor.Visible = false;
+            UseNormalCursor(this);
+        }
+
+        private static void UseNormalCursor(Control c)
+        {
+            c.Cursor = Cursors.Default;
+            foreach (Control child in c.Controls) UseNormalCursor(child);
+        }
+
         public DoctorCardView()
         {
             InitializeComponent();

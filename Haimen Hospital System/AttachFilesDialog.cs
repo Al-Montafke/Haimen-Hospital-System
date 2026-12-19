@@ -23,6 +23,7 @@ namespace Haimen_Hospital_System
                 .Require(txtFilePath, "Choose a file to attach")
                 .Require(txtFileName, "Enter a file name");
             btnAttachConfirm.Click += (_, _) => { if (_validator.Validate()) DialogResult = DialogResult.OK; };
+            btnAttachCancel.DialogResult = DialogResult.Cancel;
             btnBrowse.Click += (_, _) => Browse();
             txtFileName.ReadOnly = true;
             txtFileFormat.ReadOnly = true;

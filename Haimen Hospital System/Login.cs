@@ -65,10 +65,13 @@ namespace Haimen_Hospital_System
             var dashboard = new Dashboard(user);
             dashboard.FormClosed += (_, _) =>
             {
+                Enabled = true;
                 if (dashboard.LoggedOut) Show(); // Logout returns here; closing the window ends the app
                 else Close();
             };
-            Hide();
+            // The dashboard paints while it is invisible and fades in over this window, which hides after that
+            Enabled = false;   // a double-click on Login must not open two dashboards
+            Motion.FadeIn(dashboard, 220, done: () => { Hide(); Enabled = true; });
             dashboard.Show();
         }
 

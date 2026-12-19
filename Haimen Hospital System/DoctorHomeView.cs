@@ -76,6 +76,7 @@ namespace Haimen_Hospital_System
             {
                 var card = new RecordCardView();
                 card.Fill(record, "Patient");
+                card.ShowOnly();   // records are opened from Patients, Medical Record
                 flowRecords.Controls.Add(card);
                 flowRecords.Controls.SetChildIndex(card, position++);
             }
@@ -97,6 +98,7 @@ namespace Haimen_Hospital_System
             {
                 var card = new AppointmentCardView();
                 card.Fill(appointment, "Patient");
+                card.ShowOnly();
                 flowAppointments.Controls.Add(card);
                 flowAppointments.Controls.SetChildIndex(card, position++);
             }
