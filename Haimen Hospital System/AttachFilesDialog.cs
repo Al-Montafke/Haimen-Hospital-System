@@ -28,6 +28,7 @@ namespace Haimen_Hospital_System
             txtFileName.ReadOnly = true;
             txtFileFormat.ReadOnly = true;
             txtFileSize.ReadOnly = true;
+            txtFileDescription.MaxLength = 500;   // the Description column's size
             txtFilePath.IconGlyph = Theme.Glyph.Document;
             btnAttachConfirm.IconGlyph = Theme.Glyph.Add;
             Motion.FadeIn(this);

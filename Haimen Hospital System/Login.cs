@@ -66,6 +66,7 @@ namespace Haimen_Hospital_System
             dashboard.FormClosed += (_, _) =>
             {
                 Enabled = true;
+                txtpasslog.Text = "";   // the next person must not find the last one's password typed in
                 if (dashboard.LoggedOut) Show(); // Logout returns here; closing the window ends the app
                 else Close();
             };

@@ -47,7 +47,7 @@ namespace Haimen_Hospital_System
 
         private void ShowRecords(string filter)
         {
-            foreach (var old in flowRecords.Controls.OfType<RecordCardView>().ToList())
+            foreach (var old in flowRecords.Controls.Cast<Control>().ToList())
             {
                 flowRecords.Controls.Remove(old);
                 old.Dispose();
@@ -61,7 +61,15 @@ namespace Haimen_Hospital_System
                 card.Click += (_, _) => ShowDetails(record);
                 flowRecords.Controls.Add(card);
             }
+            // Nothing to show: hide the details, or the page would keep the last record (or the designer's sample one)
+            pnlDetails.Visible = shown.Count > 0;
             if (shown.Count > 0) ShowDetails(shown[0]);
+            else flowRecords.Controls.Add(new Label
+            {
+                Text = _records.Count == 0 ? "You have no medical records yet" : "No record has that ID",
+                AutoSize = true,
+                Font = Theme.Body,
+            });
         }
 
         private void ShowDetails(PatientRecord r)

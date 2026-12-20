@@ -50,6 +50,7 @@ namespace Haimen_Hospital_System
             btnBookCancel.Click += (_, _) => (FindForm() as Dashboard)?.GoHome();
             // Icons and motion (kept out of the designer file on purpose)
             txtSearch.IconGlyph = Theme.Glyph.Search;
+            txtReason.MaxLength = 500;   // the Reason column's size
             btnBookConfirm.IconGlyph = Theme.Glyph.Check;
             FlowFit.Apply(flowDoctors);
         }
